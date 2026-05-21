@@ -7,4 +7,4 @@ int main(){
 }
 
 alo 123, ê mi rảnh không.
-1234
+Ê tối ni đi ăn không
