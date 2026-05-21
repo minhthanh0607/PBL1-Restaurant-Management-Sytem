@@ -5,4 +5,5 @@ int main(){
     cout <<"thu 123 " << endl;
     return 0;
 }
-dmm
+
+alo 123, ê mi rảnh không.
