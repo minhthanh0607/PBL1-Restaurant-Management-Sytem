@@ -1,37 +1,40 @@
-ý tưởng:
--Bách       Ↄ
-    bố cục class{
-        class Món ăn{
+# Ý tưởng:
+    1. bố cục class: 
+        * class Món ăn{
             mã món
             tên món
             giá tiền
             mô tả
         }
-        class bàn ăn{
+        * class bàn ăn{
             số của bàn
             trạng thái (trống, đang có khác, đã đặt trước) dùng enum
         }
-        class đơn hàng{ //lưu danh sách các món khách gọi
+        ** Nên để bàn ăn quản lí đơn hàng **
+        * class đơn hàng{ //lưu danh sách các món khách gọi
             mã đơn hàng
             ...
         }
-        class nhân viên và quản lý đc kế thừa từ người
-    }
-    Tính năng{
+        * class nhân viên và quản lý đc kế thừa từ người
+    2. Tính năng:
         Cho nhân viên:
-            +Hiển thị danh sách bàn. Có người thì màu đỏ, đã đặt trc thì màu vàng, ko ng thì màu xanh
-            +Nhập số bàn - hiện menu - nhập món
-            +Chuyển bàn: vd chuyển từ bàn số 3 đến bàn số 6
-            +Thanh toán (và xuất file bill.txt nếu đc)
+            + Hiển thị danh sách bàn. Có người thì màu đỏ, đã đặt trc thì màu vàng, bàn trống thì màu xanh (link hướng dẫn đổi màu chữ: https://gemini.google.com/share/014ed31e5913)
+            + Nhập số bàn - hiện menu - nhập món
+            + Chuyển bàn: vd chuyển từ bàn số 3 đến bàn số 6
+            + Thanh toán (và xuất file bill.txt nếu đc)
+            + Tính tổng doanh thu trong ngày.
+        Cho Khách hàng:
+            + Đặt bàn
+            + Gọi món
+            + Gọi phục vụ
         Cho quản lý:
             +Đăng nhập vào hệ thống, nhập pass để vào
             +Thêm/xóa món ăn, đổi giá
             +Tính tổng thu đc trong ngày, giữ liệu phải lưu vào file txt để giữ lại sau khi tắt chương trình
             +Chấm công, thêm/xóa nhân viên
-    }
+    
     Lưu ý code{
         +giải phóng bộ nhớ của bàn ăn khi đã ăn xong
         ...
     }
-
--Ken
+    * Chức năng thanh toán: tạo mã QR, in QR lên màn hình -> Hệ thống đang chờ thanh toán... Bấm Enter sau khi đã chuyển khoản thành công (kiểu nhân viên bấm xác nhận đã thanh toán)
