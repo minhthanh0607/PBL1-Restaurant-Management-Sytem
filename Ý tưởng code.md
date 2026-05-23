@@ -27,6 +27,7 @@
             + Đặt bàn
             + Gọi món
             + Gọi phục vụ
+            + Đánh giá
         Cho quản lý:
             +Đăng nhập vào hệ thống, nhập pass để vào
             +Thêm/xóa món ăn, đổi giá
