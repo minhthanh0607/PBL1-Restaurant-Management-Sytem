@@ -23,6 +23,7 @@
             + Chuyển bàn: vd chuyển từ bàn số 3 đến bàn số 6
             + Thanh toán (và xuất file bill.txt nếu đc)
             + Tính tổng doanh thu trong ngày.
+            + Cho nhập mã giảm giá nếu khách hàng có. Trừ vào bill.
         Cho Khách hàng:
             + Đặt bàn
             + Gọi món
@@ -39,3 +40,5 @@
         ...
     }
     * Chức năng thanh toán: tạo mã QR, in QR lên màn hình -> Hệ thống đang chờ thanh toán... Bấm Enter sau khi đã chuyển khoản thành công (kiểu nhân viên bấm xác nhận đã thanh toán)
+    * Lưu tất cả xuống file. Dữ liệu món ăn, danh sách nhân viên, tổng số bill, tổng doanh thu.
+    * Che mật khẩu khi đăng nhập dành cho quản lí và nhân viên.
