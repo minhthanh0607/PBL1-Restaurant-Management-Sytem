@@ -4,6 +4,7 @@
 #include <vector>
 #include <iostream>
 #include <chrono>
+#include <conio.h>
 using namespace std;
 using namespace std::chrono;
 
@@ -57,12 +58,12 @@ class KhachHang : public people{
             return *this;
         }
         void doimatkhau() override{
-            cout <<"==============================ĐỔI MẬT KHẨU==============================" << endl;
+            cout <<"-------------------------------ĐỔI MẬT KHẨU-------------------------------" << endl;
             string mk;
             cout <<"Nhập mật khẩu cũ của bạn: "; getline(cin,mk);
             cin.ignore();
-            while(mk != this->getMK){
-                n -= 1;
+            while(mk != this->getMK()){
+                int n -= 1;
                 cout <<"Mật khẩu không chính xác. Vui lòng nhập lại (bạn còn " << n << " lần thử): ";
                 getline(cin, mk);
                 if(n <= 0){
@@ -72,7 +73,7 @@ class KhachHang : public people{
                         cout <<"\rVui lòng thử lại sau: " << i << "giây..." << flush;
                         this_thread::sleep_for(seconds(1));
                     }
-                    
+
                 }
             }
         }
