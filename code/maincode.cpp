@@ -64,25 +64,26 @@ class KhachHang : public people{
             cout <<"Bạn có chắc chắn muốn đổi mật khẩu không? (1.Đồng ý, 2.Không đồng ý): "; 
             do{
                 cin >> k;
+                cin.ignore();
                 if(k == 1){
                     int n = 3;
                     cout <<"Nhập mật khẩu cũ của bạn: "; getline(cin,mk);
-                    cin.ignore();
                     while(mk != this->getMK()){
-                         n -= 1;
-                        cout <<"Mật khẩu không chính xác. Vui lòng nhập lại (bạn còn " << n << " lần thử): ";
-                        getline(cin, mk);
+                        n -= 1;
                         if(n <= 0){
-                            int thoi_gian_khoa = 180;
+                            int thoi_gian_khoa = 10;
                             cout <<"Bạn đã nhập sai quá nhiều lần" << endl;
                             for(int i = thoi_gian_khoa; i > 0; i--){
-                                cout <<"\rVui lòng thử lại sau: " << i << "giây..." << flush;
+                                cout <<"\rVui lòng thử lại sau: " << i << " giây..." << flush;
                                 this_thread::sleep_for(seconds(1));
                             }
+                            n = 2;
                             cout <<"\nĐã hết thời gian khoá. Bạn có thể nhập lại mật khẩu (Vui lòng ấn 'x' để thoát): ";
                             getline(cin,mk);
                             if(mk == "x") return;
                         }
+                        cout <<"Mật khẩu không chính xác. Vui lòng nhập lại (bạn còn " << n << " lần thử): ";
+                        getline(cin, mk);
                     }
                     string mkmoi, mkxacnhan;
                     cout <<"Nhập mật khẩu mới: "; getline(cin,mkmoi);
@@ -108,6 +109,13 @@ class KhachHang : public people{
                     cout <<"---------------Thao tác không hợp lệ----------" << endl;
                     cout <<"Vui lòng nhập lại (1.Đồng ý, 2.Không đồng ý): ";
                 }
-            }while(k != 1 || k != 2);
+            }while(k != 1 && k != 2);
         }
 };
+
+int main(){
+    KhachHang kh1;
+    kh1.changeMK("1234");
+    kh1.doimatkhau();
+    
+}
