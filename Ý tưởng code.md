@@ -42,3 +42,4 @@
     * Chức năng thanh toán: tạo mã QR, in QR lên màn hình -> Hệ thống đang chờ thanh toán... Bấm Enter sau khi đã chuyển khoản thành công (kiểu nhân viên bấm xác nhận đã thanh toán)
     * Lưu tất cả xuống file. Dữ liệu món ăn, danh sách nhân viên, tổng số bill, tổng doanh thu.
     * Che mật khẩu khi đăng nhập dành cho quản lí và nhân viên. (Link hướng dẫn: https://gemini.google.com/share/4fe2f546abdd)
+    * Tạo tài khoản cho quản lí, nhân viên, khách hàng (tích điểm, chỉ cho quản lí hoặc nhân viên quản lí)
