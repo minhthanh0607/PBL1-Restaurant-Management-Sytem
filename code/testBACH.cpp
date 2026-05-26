@@ -94,3 +94,14 @@ class QuanLy : public people{
 
 };
 
+void displayMENU(){
+    cout<<"                                      +--------------MENU--------------+"<<endl;
+	cout<<"                                      |         1. Dang nhap           |"<<endl;
+	cout<<"                                      |         2. Dang ki             |"<<endl;
+    cout<<"                                      |         3. Thoat phan mem      |"<<endl;
+	cout<<"                                      +--------------------------------+"<<endl;
+}
+
+int main(){
+
+}
