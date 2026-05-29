@@ -104,13 +104,13 @@ class KhachHang : public people{
         int getDiem(){
             return diem;
         }
-        // friend istream& operator >>(istream& in, KhachHang &khac){
-        //     string mk;
-        //     cout <<"Nhap uID: "; in >> khac.uID;
-        //     cout <<"Nhap mk: "; in >> mk;
-        //     khac.changeMK(mk);
-        //     return in;
-        // }
+        friend istream& operator >>(istream& in, KhachHang &khac){
+            string mk;
+            cout <<"Nhap uID: "; in >> khac.uID;
+            cout <<"Nhap mk: "; in >> mk;
+            khac.changeMK(mk);
+            return in;
+        }
         KhachHang& operator =(const KhachHang kh1){
             ten = kh1.ten;
             tuoi = kh1.tuoi;
