@@ -18,14 +18,17 @@ class people{
         string password;
         long long phone;
     public:
+        string getTen(){
+            return ten;
+        }
+        long long getuID(){
+            return uID;
+        }
+        bool checkMK(string mk){
+            return password == mk;
+        }
         void changeMK(string mk){
             password = mk;
-        }
-        string getMK(){
-            return password;
-        }
-        virtual void doimatkhau(){
-            cout <<"Đổi mật khẩu không thành công vì không thể xác định danh tính!!!" << endl;
         }
         virtual void thongtin(){
             cout << left << setw(30) << "1. Họ và Tên: " << ten << endl;
@@ -38,26 +41,7 @@ class people{
             else cout <<"Nu" << endl;
             cout << left << setw(30) << "5. Số điện thoại: " << phone << endl;
         }
-};
-
-class KhachHang : public people{
-    private:
-        int diem;
-    public:
-        int getDiem(){
-            return diem;
-        }
-        friend istream& operator >>(istream&, KhachHang khac);
-        KhachHang& operator =(const KhachHang kh1){
-            ten = kh1.ten;
-            tuoi = kh1.tuoi;
-            uID = kh1.uID;
-            gioitinh = kh1.gioitinh;
-            phone = kh1.phone;
-            diem = kh1.diem;
-            return *this;
-        }
-        void doimatkhau() override{
+        void doimatkhau(){
             cout <<"-------------------------------ĐỔI MẬT KHẨU-------------------------------" << endl;
             string mk;
             int k;
@@ -68,12 +52,12 @@ class KhachHang : public people{
                 if(k == 1){
                     int n = 3;
                     cout <<"Nhập mật khẩu cũ của bạn: "; getline(cin,mk);
-                    while(mk != this->getMK()){
+                    while(checkMK(mk)){
                         n -= 1;
                         if(n <= 0){
                             int thoi_gian_khoa = 10;
                             cout <<"Bạn đã nhập sai quá nhiều lần" << endl;
-                            for(int i = thoi_gian_khoa; i > 0; i--){
+                            for(int i = thoi_gian_khoa; i >= 0; i--){
                                 cout <<"\rVui lòng thử lại sau: " << i << " giây..." << flush;
                                 this_thread::sleep_for(seconds(1));
                             }
@@ -110,6 +94,25 @@ class KhachHang : public people{
                     cout <<"Vui lòng nhập lại (1.Đồng ý, 2.Không đồng ý): ";
                 }
             }while(k != 1 && k != 2);
+        }
+};
+
+class KhachHang : public people{
+    private:
+        int diem;
+    public:
+        int getDiem(){
+            return diem;
+        }
+        friend istream& operator >>(istream&, KhachHang khac);
+        KhachHang& operator =(const KhachHang kh1){
+            ten = kh1.ten;
+            tuoi = kh1.tuoi;
+            uID = kh1.uID;
+            gioitinh = kh1.gioitinh;
+            phone = kh1.phone;
+            diem = kh1.diem;
+            return *this;
         }
 };
 
@@ -153,6 +156,128 @@ class MonAN : public DonHang{
     public:
 };
 
+long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vector<QuanLy> quanly){
+    cout <<"=====================DANG NHAP=====================" << endl;
+    long long id;
+    string pw;
+    int n = 0;
+    int k = 3;
+    do{
+        if(n >= 1){
+            cout <<"Ban nhap thong tin khong chinh xac!!! Moi ban nhap lai:" << endl;
+        }
+        cout <<"Moi ban nhap ID nguoi dung: "; cin >> id;
+            cin.ignore();
+        cout <<"Moi ban nhap mat khau: "; getline(cin,pw);
+        //Nếu id là id của nhân viên => Check nhân viên
+        if(id >= 200000 && id <= 299999){
+            for(int i = 0; i < nhanvien.size(); i++){
+                if(id == nhanvien[i].getuID() && nhanvien[i].checkMK(pw) == true){
+                    cout <<"===============Chao" << nhanvien[i].getTen() << "==============" << endl;
+                    return id;
+                }
+                else if(id == nhanvien[i].getuID() && nhanvien[i].checkMK(pw) == false){
+                    while(nhanvien[i].checkMK(pw) == false){
+                        k -= 1;
+                        if(k <= 0){
+                            int thoi_gian_khoa = 10;
+                            cout <<"Ban da nhap sai qua nhieu lan" << endl;
+                            for(int i = thoi_gian_khoa; i >= 0; i--){
+                                cout <<"\rVui long thu lai sau: " << i << " giay..." << flush;
+                                this_thread::sleep_for(seconds(1));
+                            }
+                            k = 2;
+                            cout <<"\nDa het thoi gian khoa. Ban co the nhap lai mat khau (Neu muon quay lai Menu dang nhap vui long an 'x'): ";
+                            getline(cin,pw);
+                            if(pw == "x") return 0;
+                            else if(nhanvien[i].checkMK(pw) == true){
+                                cout <<"===============Chao mung" << nhanvien[i].getTen() << "==============" << endl;
+                                return id;
+                            }
+                        }
+                        cout <<"Ban da nhap sai mat khau!!! Moi ban nhap lai." << endl;
+                        cout <<"Ban chi con " << k <<" lan thu!!!" << endl;
+                        cout <<"Moi ban nhap lai mat khau: "; getline(cin,pw);
+                    }
+                    cout <<"===============Chao" << nhanvien[i].getTen() << "==============" << endl;
+                    return id;
+                }
+            }
+        }
+        //Nếu id là quản lí => Check quản lí
+        else if(id >= 300000 && id <= 399999){
+            for(int i = 0; i < quanly.size(); i++){
+                if(id == quanly[i].getuID() && quanly[i].checkMK(pw)){
+                    cout <<"===============Chao" << quanly[i].getTen() << "==============" << endl;
+                    return id;
+                }
+                else if(id == quanly[i].getuID() && quanly[i].checkMK(pw) == false){
+                    while(quanly[i].checkMK(pw) == false){
+                        k -= 1;
+                        if(k <= 0){
+                            int thoi_gian_khoa = 10;
+                            cout <<"Ban da nhap sai qua nhieu lan" << endl;
+                            for(int i = thoi_gian_khoa; i >= 0; i--){
+                                cout <<"\rVui long thu lai sau: " << i << " giay..." << flush;
+                                this_thread::sleep_for(seconds(1));
+                            }
+                            k = 2;
+                            cout <<"\nDa het thoi gian khoa. Ban co the nhap lai mat khau (Neu muon quay lai Menu dang nhap vui long an 'x'): ";
+                            getline(cin,pw);
+                            if(pw == "x") return 0;
+                            else if(quanly[i].checkMK(pw) == true){
+                                cout <<"===============Chao mung" << quanly[i].getTen() << "==============" << endl;
+                                return id;
+                            }
+                        }
+                        cout <<"Ban da nhap sai mat khau!!! Moi ban nhap lai." << endl;
+                        cout <<"Ban chi con " << k <<" lan thu!!!" << endl;
+                        cout <<"Moi ban nhap lai mat khau: "; getline(cin,pw);
+                    }
+                    cout <<"===============Chao" << quanly[i].getTen() << "==============" << endl;
+                    return id;
+                }
+            }
+        }
+        //Nếu id của Khách hàng => Check khách hàng
+        else if(id >= 100000 && id <= 199999){
+            for(int i = 0; i < khachhang.size(); i++){
+                if(id == khachhang[i].getuID() && khachhang[i].checkMK(pw)){
+                    cout <<"===============Chao" << khachhang[i].getTen() << "==============" << endl;
+                    return id;
+                }
+                else if(id == khachhang[i].getuID() && khachhang[i].checkMK(pw) == false){
+                    while(khachhang[i].checkMK(pw) == false){
+                        k -= 1;
+                        if(k <= 0){
+                            int thoi_gian_khoa = 10;
+                            cout <<"Ban da nhap sai qua nhieu lan" << endl;
+                            for(int i = thoi_gian_khoa; i >= 0; i--){
+                                cout <<"\rVui long thu lai sau: " << i << " giay..." << flush;
+                                this_thread::sleep_for(seconds(1));
+                            }
+                            k = 2;
+                            cout <<"\nDa het thoi gian khoa. Ban co the nhap lai mat khau (Neu muon quay lai Menu dang nhap vui long an 'x'): ";
+                            getline(cin,pw);
+                            if(pw == "x") return 0;
+                            else if(khachhang[i].checkMK(pw) == true){
+                                cout <<"===============Chao mung" << khachhang[i].getTen() << "==============" << endl;
+                                return id;
+                            }
+                        }
+                        cout <<"Ban da nhap sai mat khau!!! Moi ban nhap lai." << endl;
+                        cout <<"Ban chi con " << k <<" lan thu!!!" << endl;
+                        cout <<"Moi ban nhap lai mat khau: "; getline(cin,pw);
+                    }
+                    cout <<"===============Chao mung" << khachhang[i].getTen() << "==============" << endl;
+                    return id;
+                }
+            }
+        }
+        n++;
+    }while(n >= 1);
+    return 0;
+}
 int main(){
     KhachHang kh1;
     kh1.changeMK("1234");
