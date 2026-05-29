@@ -24,9 +24,6 @@ class people{
         string getMK(){
             return password;
         }
-        virtual void doimatkhau(){
-            cout <<"Đổi mật khẩu không thành công vì không thể xác định danh tính!!!" << endl;
-        }
         virtual void thongtin(){
             cout << left << setw(30) << "1. Họ và Tên: " << ten << endl;
             cout << left << setw(30) << "2. Tuoi: " << tuoi << endl;
@@ -38,26 +35,7 @@ class people{
             else cout <<"Nu" << endl;
             cout << left << setw(30) << "5. Số điện thoại: " << phone << endl;
         }
-};
-
-class KhachHang : public people{
-    private:
-        int diem;
-    public:
-        int getDiem(){
-            return diem;
-        }
-        friend istream& operator >>(istream&, KhachHang khac);
-        KhachHang& operator =(const KhachHang kh1){
-            ten = kh1.ten;
-            tuoi = kh1.tuoi;
-            uID = kh1.uID;
-            gioitinh = kh1.gioitinh;
-            phone = kh1.phone;
-            diem = kh1.diem;
-            return *this;
-        }
-        void doimatkhau() override{
+        void doimatkhau(){
             cout <<"-------------------------------ĐỔI MẬT KHẨU-------------------------------" << endl;
             string mk;
             int k;
@@ -110,6 +88,25 @@ class KhachHang : public people{
                     cout <<"Vui lòng nhập lại (1.Đồng ý, 2.Không đồng ý): ";
                 }
             }while(k != 1 && k != 2);
+        }
+};
+
+class KhachHang : public people{
+    private:
+        int diem;
+    public:
+        int getDiem(){
+            return diem;
+        }
+        friend istream& operator >>(istream&, KhachHang khac);
+        KhachHang& operator =(const KhachHang kh1){
+            ten = kh1.ten;
+            tuoi = kh1.tuoi;
+            uID = kh1.uID;
+            gioitinh = kh1.gioitinh;
+            phone = kh1.phone;
+            diem = kh1.diem;
+            return *this;
         }
 };
 
