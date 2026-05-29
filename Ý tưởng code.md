@@ -8,7 +8,7 @@
         }
         * class bàn ăn{
             số của bàn
-            trạng thái (trống, đang có khác, đã đặt trước) dùng enum
+            trạng thái (trống, đang có khách, đã đặt trước) dùng enum
         }
         ** Nên để bàn ăn quản lí đơn hàng **
         * class đơn hàng{ //lưu danh sách các món khách gọi
@@ -43,3 +43,5 @@
     * Lưu tất cả xuống file. Dữ liệu món ăn, danh sách nhân viên, tổng số bill, tổng doanh thu.
     * Che mật khẩu khi đăng nhập dành cho quản lí và nhân viên. (Link hướng dẫn: https://gemini.google.com/share/4fe2f546abdd)
     * Tạo tài khoản cho quản lí, nhân viên, khách hàng (tích điểm, chỉ cho quản lí hoặc nhân viên quản lí)
+    * Làm thêm cái gọi thêm món
+    * Có thể thêm loại bàn ăn VIP PRO

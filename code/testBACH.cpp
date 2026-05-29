@@ -80,19 +80,44 @@ class KhachHang : public people{
 
 class NhanVien : public people{
     private:
-        float luongCoBan;
-        int soCaLamViec;
-        bool trangThaiLamViec;
+        float LuongCoBan;
+        int SoCaLamViec;
+        bool TrangThaiLamViec;
     public:
 
 };
 
 class QuanLy : public people{
     private:
-        float luongCung;
+        float LuongCung;
     public:
 
 };
+
+enum State{trong=1, DangCoKhach=2, DaDatTruoc=3};
+
+class BanAn{
+    private:
+        int SoBan;
+        State TrangThai; //trong=1, DangCoKhach=2, DaDatTruoc=3
+    public:
+};
+
+class DonHang{
+    private:
+        float TongGiaTien;
+        int IDDonHang;
+    public:
+};
+
+class MonAN : public DonHang{
+    private:
+        int IDMon;
+        string TenMon;
+        float GiaTien;
+    public:
+};
+
 
 void displayMENU(){
     cout<<"                                      +--------------MENU--------------+"<<endl;
