@@ -4,6 +4,7 @@
 #include <vector>
 #include <iostream>
 #include <chrono>
+#include <conio.h>
 using namespace std;
 using namespace std::chrono;
 
@@ -43,7 +44,7 @@ class KhachHang : public people{
     private:
         int diem;
     public:
-        void getDiem(){
+        int getDiem(){
             return diem;
         }
         friend istream& operator >>(istream&, KhachHang khac);
@@ -57,24 +58,58 @@ class KhachHang : public people{
             return *this;
         }
         void doimatkhau() override{
-            cout <<"==============================ĐỔI MẬT KHẨU==============================" << endl;
+            cout <<"-------------------------------ĐỔI MẬT KHẨU-------------------------------" << endl;
             string mk;
-            cout <<"Nhập mật khẩu cũ của bạn: "; getline(cin,mk);
-            cin.ignore();
-            while(mk != this->getMK){
-                n -= 1;
-                cout <<"Mật khẩu không chính xác. Vui lòng nhập lại (bạn còn " << n << " lần thử): ";
-                getline(cin, mk);
-                if(n <= 0){
-                    int thoi_gian_khoa = 180;
-                    cout <<"Bạn đã nhập sai quá nhiều lần" << endl;
-                    for(int i = thoi_gian_khoa; i > 0; i--){
-                        cout <<"\rVui lòng thử lại sau: " << i << "giây..." << flush;
-                        this_thread::sleep_for(seconds(1));
+            int k;
+            cout <<"Bạn có chắc chắn muốn đổi mật khẩu không? (1.Đồng ý, 2.Không đồng ý): "; 
+            do{
+                cin >> k;
+                cin.ignore();
+                if(k == 1){
+                    int n = 3;
+                    cout <<"Nhập mật khẩu cũ của bạn: "; getline(cin,mk);
+                    while(mk != this->getMK()){
+                        n -= 1;
+                        if(n <= 0){
+                            int thoi_gian_khoa = 10;
+                            cout <<"Bạn đã nhập sai quá nhiều lần" << endl;
+                            for(int i = thoi_gian_khoa; i > 0; i--){
+                                cout <<"\rVui lòng thử lại sau: " << i << " giây..." << flush;
+                                this_thread::sleep_for(seconds(1));
+                            }
+                            n = 2;
+                            cout <<"\nĐã hết thời gian khoá. Bạn có thể nhập lại mật khẩu (Vui lòng ấn 'x' để thoát): ";
+                            getline(cin,mk);
+                            if(mk == "x") return;
+                        }
+                        cout <<"Mật khẩu không chính xác. Vui lòng nhập lại (bạn còn " << n << " lần thử): ";
+                        getline(cin, mk);
                     }
-                    
+                    string mkmoi, mkxacnhan;
+                    cout <<"Nhập mật khẩu mới: "; getline(cin,mkmoi);
+                    cout <<"Xác nhận lại mật khẩu mới: "; getline(cin,mkxacnhan);
+                    if(mkmoi == mkxacnhan){
+                        changeMK(mkxacnhan);
+                    }
+                    else{
+                        while(mkmoi != mkxacnhan){
+                            cout <<"Mật khẩu không khớp. Vui lòng nhập lại!!!" << endl;
+                            cout <<"Nhập mật khẩu mới: "; getline(cin,mkmoi);
+                            cout <<"Xác nhận lại mật khẩu mới: "; getline(cin,mkxacnhan);
+                        }
+                    }
+                    cout <<"---------------------ĐỔI MẬT KHẨU THÀNH CÔNG---------------------" <<endl;
                 }
-            }
+                else if(k == 2){
+                    cout <<"Vui lòng ấn ENTER để quay lại Menu chức năng!";
+                    getch();
+                    return;
+                }
+                else{
+                    cout <<"---------------Thao tác không hợp lệ----------" << endl;
+                    cout <<"Vui lòng nhập lại (1.Đồng ý, 2.Không đồng ý): ";
+                }
+            }while(k != 1 && k != 2);
         }
 };
 
@@ -103,14 +138,14 @@ class BanAn{
     public:
 };
 
-class DonHang{
+class DonHang : public BanAn{
     private:
         float TongGiaTien;
         int IDDonHang;
     public:
 };
 
-class MonAN : public DonHang{
+class MonAn : public DonHang{
     private:
         int IDMon;
         string TenMon;
@@ -119,5 +154,9 @@ class MonAN : public DonHang{
 };
 
 int main(){
-
+    vector<KhachHang> kh;
+    vector<NhanVien> nv;
+    vector<QuanLy> ql;
+    vector<MonAn> mon;
+    
 }

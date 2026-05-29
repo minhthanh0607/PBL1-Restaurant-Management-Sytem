@@ -45,3 +45,4 @@
     * Tạo tài khoản cho quản lí, nhân viên, khách hàng (tích điểm, chỉ cho quản lí hoặc nhân viên quản lí)
     * Làm thêm cái gọi thêm món
     * Có thể thêm loại bàn ăn VIP PRO
+    * Khi order hệ thống sẽ cập nhập độ ưu tiên cho bàn gọi món trước
