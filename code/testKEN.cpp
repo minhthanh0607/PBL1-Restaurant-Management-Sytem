@@ -18,18 +18,43 @@ class people{
         string password;
         long long phone;
     public:
+        void changeMK(string mk){
+            password = mk;
+        }
+        void setten(string ten){
+            this-> ten;
+        }
+        void settuoi(int tuoi){
+            this-> tuoi;
+        }
+        void setuID(long long uID){
+            this-> uID;
+        }
+        void setgioitinh(Kieugioitinh gioitinh){
+            this-> gioitinh;
+        }
+        void setphone(long long phone){
+            this-> phone;
+        }
         string getTen(){
             return ten;
+        }
+        int getTuoi(){
+            return tuoi;
         }
         long long getuID(){
             return uID;
         }
+        Kieugioitinh getGioitinh(){
+            return gioitinh;
+        }
+        long long getPhone(){
+            return phone;
+        }
         bool checkMK(string mk){
             return password == mk;
         }
-        void changeMK(string mk){
-            password = mk;
-        }
+        
         virtual void thongtin(){
             cout << left << setw(30) << "1. Ho va Ten: " << ten << endl;
             cout << left << setw(30) << "2. Tuoi: " << tuoi << endl;
