@@ -55,17 +55,11 @@ class people{
         string getMK(){
             return password;
         }
-        int getTuoi(){
-            return tuoi;
-        }
         long long getuID(){
             return uID;
         }
         bool checkMK(string mk){
             return password == mk;
-        }
-        void changeMK(string mk){
-            password = mk;
         }
         virtual void thongtin(){
             cout << left << setw(30) << "1. Ho va Ten: " << ten << endl;
