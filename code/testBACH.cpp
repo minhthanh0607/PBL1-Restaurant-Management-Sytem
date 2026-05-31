@@ -216,12 +216,51 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
         cout<<"-------------------Ban dang ki tai khoan khach hang thanh cong-------------------\n";
     }
     if(k==2){
-
+        NhanVien nv_temp;
+        if(nv.size() == 0) {
+            long long t = 100000;
+            nv_temp.setuID(t);
+        } else if(nv.size() != 0) {
+            long long t= nv[nv.size()-1].getuID() + 1;
+            nv_temp.setuID(t);
+        }
+        cout<<"0.ID dang nhap cua ban la:"<<nv_temp.getuID()<<endl;
+        cin.ignore();
+        cout<<"1.Nhap ten nguoi dung: "; string a;
+        getline(cin,a); nv_temp.setten(a);
+        cout<<"2.Nhap tuoi: "; int b;
+        cin >> b; nv_temp.settuoi(b);
+        cout<<"3.Nhap gioi tinh(Nam=1/Nu=2): "; int c;
+        cin >> c; nv_temp.setgioitinh((Kieugioitinh)c);
+        cout<<"4.Nhap SDT: ";long long d;
+        cin >> d; nv_temp.setphone(d); cin.ignore();
+        cout<<"5.Nhap mat khau: ";
+        getline(cin,mk); nv_temp.changeMK(mk);
+        cout<<"-------------------Ban dang ki tai khoan khach hang thanh cong-------------------\n";
     }
     if(k==3){
-
+        QuanLy ql_temp;
+        if(ql.size() == 0) {
+            long long t = 100000;
+            ql_temp.setuID(t);
+        } else if(ql.size() != 0) {
+            long long t= ql[ql.size()-1].getuID() + 1;
+            ql_temp.setuID(t);
+        }
+        cout<<"0.ID dang nhap cua ban la:"<<ql_temp.getuID()<<endl;
+        cin.ignore();
+        cout<<"1.Nhap ten nguoi dung: "; string a;
+        getline(cin,a); ql_temp.setten(a);
+        cout<<"2.Nhap tuoi: "; int b;
+        cin >> b; ql_temp.settuoi(b);
+        cout<<"3.Nhap gioi tinh(Nam=1/Nu=2): "; int c;
+        cin >> c; ql_temp.setgioitinh((Kieugioitinh)c);
+        cout<<"4.Nhap SDT: ";long long d;
+        cin >> d; ql_temp.setphone(d); cin.ignore();
+        cout<<"5.Nhap mat khau: ";
+        getline(cin,mk); ql_temp.changeMK(mk);
+        cout<<"-------------------Ban dang ki tai khoan khach hang thanh cong-------------------\n";
     }
-
 }
 
 int main(){
