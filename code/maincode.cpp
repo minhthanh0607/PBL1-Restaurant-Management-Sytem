@@ -8,18 +8,55 @@
 using namespace std;
 using namespace std::chrono;
 
+enum Kieugioitinh{Nam = 1, Nu = 2};
+
 class people{
     protected:
         string ten;
         int tuoi;
         long long uID;
-        enum Kieugioitinh{Nam = 1, Nu = 2};
         Kieugioitinh gioitinh;
         string password;
         long long phone;
     public:
+        void changeMK(string mk){
+            password = mk;
+        }
+        void setten(string ten){
+            this-> ten;
+        }
+        void settuoi(int tuoi){
+            this-> tuoi;
+        }
+        void setuID(long long uID){
+            this-> uID;
+        }
+        void setgioitinh(Kieugioitinh gioitinh){
+            this-> gioitinh;
+        }
+        void setphone(long long phone){
+            this-> phone;
+        }
         string getTen(){
             return ten;
+        }
+        int getTuoi(){
+            return tuoi;
+        }
+        long long getuID(){
+            return uID;
+        }
+        Kieugioitinh getGioitinh(){
+            return gioitinh;
+        }
+        long long getPhone(){
+            return phone;
+        }
+        string getMK(){
+            return password;
+        }
+        int getTuoi(){
+            return tuoi;
         }
         long long getuID(){
             return uID;
@@ -31,7 +68,7 @@ class people{
             password = mk;
         }
         virtual void thongtin(){
-            cout << left << setw(30) << "1. Họ và Tên: " << ten << endl;
+            cout << left << setw(30) << "1. Ho va Ten: " << ten << endl;
             cout << left << setw(30) << "2. Tuoi: " << tuoi << endl;
             cout << left << setw(30) << "3. uID: " << uID << endl;
             cout << left << setw(30) << "4. Gioi tinh: ";
@@ -39,59 +76,59 @@ class people{
                 cout <<"Nam" << endl;
             }
             else cout <<"Nu" << endl;
-            cout << left << setw(30) << "5. Số điện thoại: " << phone << endl;
+            cout << left << setw(30) << "5. So dien thoai: " << phone << endl;
         }
         void doimatkhau(){
-            cout <<"-------------------------------ĐỔI MẬT KHẨU-------------------------------" << endl;
+            cout <<"-------------------------------DOI MAT KHAU-------------------------------" << endl;
             string mk;
             int k;
-            cout <<"Bạn có chắc chắn muốn đổi mật khẩu không? (1.Đồng ý, 2.Không đồng ý): "; 
+            cout <<"Ban co chac chan muon doi mat khau khong? (1.Dong y, 2.Khong dong y): "; 
             do{
                 cin >> k;
                 cin.ignore();
                 if(k == 1){
                     int n = 3;
-                    cout <<"Nhập mật khẩu cũ của bạn: "; getline(cin,mk);
-                    while(checkMK(mk)){
+                    cout <<"Nhap mat khau cu cua ban: "; getline(cin,mk);
+                    while(mk != this->getMK()){
                         n -= 1;
                         if(n <= 0){
                             int thoi_gian_khoa = 10;
-                            cout <<"Bạn đã nhập sai quá nhiều lần" << endl;
-                            for(int i = thoi_gian_khoa; i >= 0; i--){
-                                cout <<"\rVui lòng thử lại sau: " << i << " giây..." << flush;
+                            cout <<"Ban da nhap sai qua nhieu lan" << endl;
+                            for(int i = thoi_gian_khoa; i > 0; i--){
+                                cout <<"\rVui long thu lai sau: " << i << " giay..." << flush;
                                 this_thread::sleep_for(seconds(1));
                             }
                             n = 2;
-                            cout <<"\nĐã hết thời gian khoá. Bạn có thể nhập lại mật khẩu (Vui lòng ấn 'x' để thoát): ";
+                            cout <<"\nDa het thoi gian khoa. Ban co the nhap lai mat khau (Vui long an 'x' de thoat): ";
                             getline(cin,mk);
                             if(mk == "x") return;
                         }
-                        cout <<"Mật khẩu không chính xác. Vui lòng nhập lại (bạn còn " << n << " lần thử): ";
+                        cout <<"Mat khau khong chinh xac. Vui long nhap lai (ban con " << n << " lan thu): ";
                         getline(cin, mk);
                     }
                     string mkmoi, mkxacnhan;
-                    cout <<"Nhập mật khẩu mới: "; getline(cin,mkmoi);
-                    cout <<"Xác nhận lại mật khẩu mới: "; getline(cin,mkxacnhan);
+                    cout <<"Nhap mat khau moi: "; getline(cin,mkmoi);
+                    cout <<"Xac nhan lai mat khau moi: "; getline(cin,mkxacnhan);
                     if(mkmoi == mkxacnhan){
                         changeMK(mkxacnhan);
                     }
                     else{
                         while(mkmoi != mkxacnhan){
-                            cout <<"Mật khẩu không khớp. Vui lòng nhập lại!!!" << endl;
-                            cout <<"Nhập mật khẩu mới: "; getline(cin,mkmoi);
-                            cout <<"Xác nhận lại mật khẩu mới: "; getline(cin,mkxacnhan);
+                            cout <<"Mat khau khong khop. Vui long nhap lai!!!" << endl;
+                            cout <<"Nhap mat khau moi: "; getline(cin,mkmoi);
+                            cout <<"Xac nhan lai mat khau moi: "; getline(cin,mkxacnhan);
                         }
                     }
-                    cout <<"---------------------ĐỔI MẬT KHẨU THÀNH CÔNG---------------------" <<endl;
+                    cout <<"---------------------DOI MAT KHAU THANH CONG---------------------" <<endl;
                 }
                 else if(k == 2){
-                    cout <<"Vui lòng ấn ENTER để quay lại Menu chức năng!";
+                    cout <<"Vui long an ENTER de quay lai Menu chuc nang!";
                     getch();
                     return;
                 }
                 else{
-                    cout <<"---------------Thao tác không hợp lệ----------" << endl;
-                    cout <<"Vui lòng nhập lại (1.Đồng ý, 2.Không đồng ý): ";
+                    cout <<"---------------Thao tac khong hop le----------" << endl;
+                    cout <<"Vui long nhap lai (1.Dong y, 2.Khong dong y): ";
                 }
             }while(k != 1 && k != 2);
         }
@@ -148,7 +185,7 @@ class DonHang{
     public:
 };
 
-class MonAN : public DonHang{
+class MonAn : public DonHang{
     private:
         int IDMon;
         string TenMon;
