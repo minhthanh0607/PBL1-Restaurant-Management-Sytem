@@ -23,19 +23,19 @@ class people{
             password = mk;
         }
         void setten(string ten){
-            this-> ten;
+            this-> ten = ten;
         }
         void settuoi(int tuoi){
-            this-> tuoi;
+            this-> tuoi = tuoi;
         }
         void setuID(long long uID){
-            this-> uID;
+            this-> uID = uID;
         }
         void setgioitinh(Kieugioitinh gioitinh){
-            this-> gioitinh;
+            this-> gioitinh = gioitinh;
         }
         void setphone(long long phone){
-            this-> phone;
+            this-> phone = phone;
         }
         string getTen(){
             return ten;

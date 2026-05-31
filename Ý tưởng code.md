@@ -46,3 +46,4 @@
     * Làm thêm cái gọi thêm món
     * Có thể thêm loại bàn ăn VIP PRO
     * Khi order hệ thống sẽ cập nhập độ ưu tiên cho bàn gọi món trước
+    ** Nếu gán cho mỗi khách hàng là mỗi id (thêm khách thì id + 1). Rứa nếu tới 199999 ròi thì răn
