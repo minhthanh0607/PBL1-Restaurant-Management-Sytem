@@ -17,7 +17,7 @@ class people{
         long long uID;
         Kieugioitinh gioitinh;
         string password;
-        long long phone;
+        string phone;
     public:
         void changeMK(string mk){
             password = mk;
@@ -34,7 +34,7 @@ class people{
         void setgioitinh(Kieugioitinh gioitinh){
             this-> gioitinh = gioitinh;
         }
-        void setphone(long long phone){
+        void setphone(string phone){
             this-> phone = phone;
         }
         string getTen(){
@@ -43,13 +43,10 @@ class people{
         int getTuoi(){
             return tuoi;
         }
-        long long getuID(){
-            return uID;
-        }
         Kieugioitinh getGioitinh(){
             return gioitinh;
         }
-        long long getPhone(){
+        string getPhone(){
             return phone;
         }
         string getMK(){
@@ -335,7 +332,7 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
         cin >> b; kh_temp.settuoi(b);
         cout<<"3.Nhap gioi tinh(Nam=1/Nu=2): "; int c;
         cin >> c; kh_temp.setgioitinh((Kieugioitinh)c);
-        cout<<"4.Nhap SDT: ";long long d;
+        cout<<"4.Nhap SDT: ";string d;
         cin >> d; kh_temp.setphone(d); cin.ignore();
         cout<<"5.Nhap mat khau: ";
         getline(cin,mk); kh_temp.changeMK(mk);
@@ -358,7 +355,7 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
         cin >> b; nv_temp.settuoi(b);
         cout<<"3.Nhap gioi tinh(Nam=1/Nu=2): "; int c;
         cin >> c; nv_temp.setgioitinh((Kieugioitinh)c);
-        cout<<"4.Nhap SDT: ";long long d;
+        cout<<"4.Nhap SDT: ";string d;
         cin >> d; nv_temp.setphone(d); cin.ignore();
         cout<<"5.Nhap mat khau: ";
         getline(cin,mk); nv_temp.changeMK(mk);
@@ -381,7 +378,7 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
         cin >> b; ql_temp.settuoi(b);
         cout<<"3.Nhap gioi tinh(Nam=1/Nu=2): "; int c;
         cin >> c; ql_temp.setgioitinh((Kieugioitinh)c);
-        cout<<"4.Nhap SDT: ";long long d;
+        cout<<"4.Nhap SDT: ";string d;
         cin >> d; ql_temp.setphone(d); cin.ignore();
         cout<<"5.Nhap mat khau: ";
         getline(cin,mk); ql_temp.changeMK(mk);
