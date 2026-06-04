@@ -55,6 +55,9 @@ class people{
         bool checkMK(string mk){
             return password == mk;
         }
+        long long getuID(){
+            return uID;
+        }
         virtual void thongtin(){
             cout << left << setw(30) << "1. Ho va Ten: " << ten << endl;
             cout << left << setw(30) << "2. Tuoi: " << tuoi << endl;
