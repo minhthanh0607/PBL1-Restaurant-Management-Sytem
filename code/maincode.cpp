@@ -55,9 +55,6 @@ class people{
         string getMK(){
             return password;
         }
-        long long getuID(){
-            return uID;
-        }
         bool checkMK(string mk){
             return password == mk;
         }
@@ -390,6 +387,7 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
         getline(cin,mk); ql_temp.changeMK(mk);
         cout<<"-------------------Ban dang ki tai khoan khach hang thanh cong-------------------\n";
     }
+    
 }
 int main(){
     KhachHang kh1;
