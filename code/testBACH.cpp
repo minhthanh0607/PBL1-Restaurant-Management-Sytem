@@ -23,28 +23,25 @@ class people{
             password = mk;
         }
         void setten(string ten){
-            this-> ten;
+            this-> ten = ten;
         }
         void settuoi(int tuoi){
-            this-> tuoi;
+            this-> tuoi = tuoi;
         }
         void setuID(long long uID){
-            this-> uID;
+            this-> uID = uID;
         }
         void setgioitinh(Kieugioitinh gioitinh){
-            this-> gioitinh;
+            this-> gioitinh = gioitinh;
         }
         void setphone(long long phone){
-            this-> phone;
+            this-> phone = phone;
         }
         string getTen(){
             return ten;
         }
         int getTuoi(){
             return tuoi;
-        }
-        long long getuID(){
-            return uID;
         }
         Kieugioitinh getGioitinh(){
             return gioitinh;
@@ -55,17 +52,11 @@ class people{
         string getMK(){
             return password;
         }
-        int getTuoi(){
-            return tuoi;
-        }
         long long getuID(){
             return uID;
         }
         bool checkMK(string mk){
             return password == mk;
-        }
-        void changeMK(string mk){
-            password = mk;
         }
         virtual void thongtin(){
             cout << left << setw(30) << "1. Ho va Ten: " << ten << endl;
@@ -349,6 +340,9 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
         cout<<"5.Nhap mat khau: ";
         getline(cin,mk); kh_temp.changeMK(mk);
         cout<<"-------------------Ban dang ki tai khoan khach hang thanh cong-------------------\n";
+        ghifileKHACHHANG(kh_temp);
+        kh.push_back(kh_temp);
+        return kh_temp.getuID();
     }
     if(k==2){
         NhanVien nv_temp;
@@ -372,6 +366,9 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
         cout<<"5.Nhap mat khau: ";
         getline(cin,mk); nv_temp.changeMK(mk);
         cout<<"-------------------Ban dang ki tai khoan khach hang thanh cong-------------------\n";
+        ghifileNHANVIEN(nv_temp);
+        nv.push_back(nv_temp);
+        return nv_temp.getuID();
     }
     if(k==3){
         QuanLy ql_temp;
@@ -395,11 +392,73 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
         cout<<"5.Nhap mat khau: ";
         getline(cin,mk); ql_temp.changeMK(mk);
         cout<<"-------------------Ban dang ki tai khoan khach hang thanh cong-------------------\n";
-    }
+        ghifileQUANLY(ql_temp);
+        ql.push_back(ql_temp);
+        return ql_temp.getuID();
+    } while(true);
 }
+
+void ghifileKHACHHANG(KhachHang &kh){
+    ifstream in;
+    ofstream out;
+    out.open("khachhang.txt", ios::app);
+    if(out.is_open()){
+        out<<left<<setw(6)<<kh.getuID() <<" | "<<left<<setw(25)<<kh.getTen()<<" | "<<left<<setw(3)<<kh.getTuoi()<<" | "
+            <<left<<setw(3)<<kh.getGioitinh()<<" | "<<left<<setw(15)<<kh.getMK()<<" | "<<left<<setw(10)<<kh.getPhone()<<" | ";
+
+        out<<endl;
+        out.close();
+        cout << "~-Da ghi khach hang vao file-~\n";
+    } else {
+        cout << "~-Khong the mo file khachhang.txt de ghi-~\n";
+    }
+    out.close();
+}
+
+void ghifileNHANVIEN(NhanVien &nv){
+    ifstream in;
+    ofstream out;
+    out.open("nhanvien.txt", ios::app);
+    if(out.is_open()){
+        out<<left<<setw(6)<<nv.getuID() <<" | "<<left<<setw(25)<<nv.getTen()<<" | "<<left<<setw(3)<<nv.getTuoi()<<" | "
+            <<left<<setw(3)<<nv.getGioitinh()<<" | "<<left<<setw(15)<<nv.getMK()<<" | "<<left<<setw(10)<<nv.getPhone()<<" | ";
+
+        out<<endl;
+        out.close();
+        cout << "~-Da ghi nhan vieng vao file-~\n";
+    } else {
+        cout << "~-Khong the mo file nhanvien.txt de ghi-~\n";
+    }
+    out.close();
+}
+
+void ghifileQUANLY(QuanLy &ql){
+    ifstream in;
+    ofstream out;
+    out.open("quanly.txt", ios::app);
+    if(out.is_open()){
+        out<<left<<setw(6)<<ql.getuID() <<" | "<<left<<setw(25)<<ql.getTen()<<" | "<<left<<setw(3)<<ql.getTuoi()<<" | "
+            <<left<<setw(3)<<ql.getGioitinh()<<" | "<<left<<setw(15)<<ql.getMK()<<" | "<<left<<setw(10)<<ql.getPhone()<<" | ";
+
+        out<<endl;
+        out.close();
+        cout << "~-Da ghi quan ly vao file-~\n";
+    } else {
+        cout << "~-Khong the mo file quanly.txt de ghi-~\n";
+    }
+    out.close();
+}
+
 int main(){
-    KhachHang kh1;
-    kh1.changeMK("1234");
-    kh1.doimatkhau();
-    
+    vector<KhachHang> kh;
+    vector<NhanVien> nv;
+    vector<QuanLy> ql;
+    KhachHang k;
+    NhanVien n;
+    QuanLy q;
+    kh.push_back(k);
+    nv.push_back(n);
+    ql.push_back(q);
+    dangky(kh, nv, ql);
+    return 0;
 }
