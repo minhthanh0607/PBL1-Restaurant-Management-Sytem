@@ -183,14 +183,17 @@ class MonAn : public DonHang{
         string TenMon;
         long long GiaTien;
     public:
-        int setIDmon(int IDmon){
+        void setIDmon(int IDMon){
             this->IDMon = IDMon;
         }
-        string setTenMon(string TenMon){
+        void setTenMon(string TenMon){
             this->TenMon = TenMon;
         }
-        long long setGiaTien(long long GiaTien){
+        void setGiaTien(long long GiaTien){
             this->GiaTien = GiaTien;
+        }
+        int getIDMon(){
+            return IDMon;
         }
 };
 
@@ -431,6 +434,64 @@ void docfileMonAn(vector<MonAn> &thucdon){
     doc.close();
 }
 
+void ghifileMonAn(vector<MonAn> &thucdon){
+    int n = 1;
+    string ten;
+    long long gia;
+    MonAn temp;
+    while(n != 0){
+        cout <<"-------------------- Chon loai mon an --------------------" << endl;
+        cout <<"1. Khai vi" << endl;
+        cout <<"2. Mon chinh" << endl;
+        cout <<"3. Trang mieng" << endl;
+        cout << setfill('-') << setw(58) << "-" << endl;
+        cout <<"0. Huy / Quay lai" << endl;
+        cout <<"Nhap lua chon: "; cin >> n;
+        if (n == 0) break; // Thoát nếu người dùng bấm 0
+        while (n < 1 || n > 3) {
+            cout << "Lua chon khong hop le. Vui long nhap lai!" << endl;
+            cout <<"Neu muon huy / quay lai, vui long nhap '0'!" << endl;
+            cout <<"Nhap lua chon: ";
+            cin >> n;
+            if(n == 0) break; // Thoát nếu người dùng bấm 0
+        }
+        if(n == 0) break;
+        int min_bound = n * 100;
+        int max_bound = min_bound + 99;
+        int n_max = min_bound - 1;  
+        for(auto it = thucdon.begin(); it != thucdon.end(); it++){
+            if(it->getIDMon() > max_bound) break; // Nếu ID vượt quá giới hạn, dừng vòng lặp
+            else if(it->getIDMon() >= min_bound){
+                    n_max = it->getIDMon();
+            }
+        }
+        temp.setIDmon(n_max + 1);
+        cout <<"ID mon an moi se la: " << temp.getIDMon() << endl;
+        cout <<"Nhap ten mon an: "; cin.ignore(); getline(cin, ten); temp.setTenMon(ten);
+        cout <<"Nhap gia tien (Don vi: VND): "; cin >> gia; temp.setGiaTien(gia);
+        
+        bool check = false;
+        
+        for(auto it = thucdon.begin(); it != thucdon.end(); it++){
+            if(it->getIDMon() > temp.getIDMon()){
+                thucdon.insert(it, temp);
+                check = true;
+                break;
+            }
+        }
+        if(check == false){
+            thucdon.push_back(temp);
+        }
+        cout << "------ Da them mon an vao thuc don thanh cong! ------\n\n";
+        cout <<"Ban co muon tiep tuc them mon an vao thuc don khong? (1. Co, 0. Khong): "; cin >> n;
+        while(n != 0 && n != 1){
+            cout << "Lua chon khong hop le. Vui long nhap lai!" << endl;
+            cout <<"Ban co muon tiep tuc them mon an vao thuc don khong? (1. Co, 0. Khong): "; cin >> n;
+        }
+        system("cls");
+        this_thread::sleep_for(seconds(2));
+    }
+}
 void hienthiMenu(people nguoi){
     system("cls");
     string pad = "                              "; 
