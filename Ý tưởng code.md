@@ -46,3 +46,4 @@
     * Làm thêm cái gọi thêm món
     * Có thể thêm loại bàn ăn VIP PRO
     * Khi order hệ thống sẽ cập nhập độ ưu tiên cho bàn gọi món trước
+    * Sửa lại, chỉ đọc file khi bắt đầu hàm main. Không đọc file ở trong các hàm
