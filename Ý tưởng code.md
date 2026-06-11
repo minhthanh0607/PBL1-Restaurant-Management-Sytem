@@ -61,3 +61,4 @@
         docfileKH
         docfileNV
         docfileQL
+    * Sửa lại, chỉ đọc file khi bắt đầu hàm main. Không đọc file ở trong các hàm

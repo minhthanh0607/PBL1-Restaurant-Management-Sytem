@@ -1,0 +1,13 @@
+100| Hoi |80000
+101| Toi |70000
+102| Khoai Tay Chien |50000
+200| Mam |100000
+201| Steak |150000
+202| Nghien |70000
+203| Ca Hoi Ap Chao Sot Chanh Day |150000
+204| Tom Hum Pho Mai Dut Lo |180000
+205| Bao Ngu Uc Sot Me |200000
+300| Chocolate |40000
+301| Panacotta |40000
+302| Cream Brulee |50000
+303| Lava Chocolate Cake |60000
