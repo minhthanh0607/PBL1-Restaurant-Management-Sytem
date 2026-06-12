@@ -5,15 +5,15 @@
 #include <iostream>
 #include <chrono>
 #include <conio.h>
+#include <sstream> //để dùng stringstream
 #include <iomanip>  // Bắt buộc phải có cái này cho setw, setfill
 #include <cstdlib>  // Cho lệnh system("cls")
-#include <thread>   // Cho sleep_for
-#include <windows.h> // Cho Sleep
-#include <sstream>  // Cho stringstream
-#include <string>
 using namespace std;
 using namespace std::chrono;
 
+const string RESET = "\033[0m"; // Màu mặc định của hệ thống
+const string RED = "\033[31m";
+const string GREEN = "\033[32m";
 enum Kieugioitinh{Nam = 1, Nu = 2};
 
 class people{
@@ -167,13 +167,40 @@ class QuanLy : public people{
 
 };
 
-enum State{trong=1, DangCoKhach=2, DaDatTruoc=3};
-
+enum State{Trong=1, DangCoKhach=2};
+struct ThongTinDatBan{
+    string TenKhachHang;
+    string GioDatBan;
+    string SDT;
+};
 class BanAn{
     private:
         int SoBan;
-        State TrangThai; //trong=1, DangCoKhach=2, DaDatTruoc=3
+        int suchua;
+        State TrangThai; //trong=1, DangCoKhach=2
+        vector<ThongTinDatBan> dsGioDat;
     public:
+        int getSoBan(){
+            return SoBan;
+        }
+        State getTrangThai(){
+            return TrangThai;
+        }
+        void setSoBan(int SoBan){
+            this->SoBan = SoBan;
+        }
+        void setTrangThai(State TrangThai){
+            this->TrangThai = TrangThai;
+        }
+        vector<ThongTinDatBan> getdsGioDat(){
+            return dsGioDat;
+        }
+        void themKhachDatTruoc(ThongTinDatBan &khach_temp){
+            dsGioDat.push_back(khach_temp);
+        }
+        int getSuchua(){
+            return suchua;
+        }
 };
 
 class DonHang{
@@ -226,7 +253,7 @@ long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vecto
         if(id >= 200000 && id <= 299999){
             for(int i = 0; i < nhanvien.size(); i++){
                 if(id == nhanvien[i].getuID() && nhanvien[i].checkMK(pw) == true){
-                    cout <<"===============Chao" << nhanvien[i].getTen() << "==============" << endl;
+                    cout <<"===============Chao " << nhanvien[i].getTen() << "==============" << endl;
                     return id;
                 }
                 else if(id == nhanvien[i].getuID() && nhanvien[i].checkMK(pw) == false){
@@ -244,7 +271,7 @@ long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vecto
                             getline(cin,pw);
                             if(pw == "x") return 0;
                             else if(nhanvien[i].checkMK(pw) == true){
-                                cout <<"===============Chao mung" << nhanvien[i].getTen() << "==============" << endl;
+                                cout <<"===============Chao mung " << nhanvien[i].getTen() << "==============" << endl;
                                 return id;
                             }
                         }
@@ -252,13 +279,13 @@ long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vecto
                         cout <<"Ban chi con " << k <<" lan thu!!!" << endl;
                         cout <<"Moi ban nhap lai mat khau: "; getline(cin,pw);
                     }
-                    cout <<"===============Chao" << nhanvien[i].getTen() << "==============" << endl;
+                    cout <<"===============Chao " << nhanvien[i].getTen() << "==============" << endl;
                     return id;
                 }
             }
         }
         //Nếu id là quản lí => Check quản lí
-        else if(id >= 300000 && id <= 399999){
+        else if(id >= 100000 && id <= 199999){
             for(int i = 0; i < quanly.size(); i++){
                 if(id == quanly[i].getuID() && quanly[i].checkMK(pw)){
                     cout <<"===============Chao" << quanly[i].getTen() << "==============" << endl;
@@ -293,7 +320,7 @@ long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vecto
             }
         }
         //Nếu id của Khách hàng => Check khách hàng
-        else if(id >= 100000 && id <= 199999){
+        else if(id >= 300000){
             for(int i = 0; i < khachhang.size(); i++){
                 if(id == khachhang[i].getuID() && khachhang[i].checkMK(pw)){
                     cout <<"===============Chao" << khachhang[i].getTen() << "==============" << endl;
@@ -331,6 +358,52 @@ long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vecto
     }while(n >= 1);
     return 0;
 }
+
+void ghifileKHACHHANG(KhachHang &kh){
+    ifstream in;
+    ofstream out;
+    out.open("khachhang.txt", ios::app);
+    if(out.is_open()){
+        out<<kh.getuID() <<"|"<<kh.getTen()<<"|"<<kh.getTuoi()<<"|"<<kh.getGioitinh()<<"|"<<kh.getMK()<<"|"<<kh.getPhone()<<"|";
+        out<<endl;
+        out.close();
+        cout << "~-Da ghi khach hang vao file-~\n";
+    } else {
+        cout << "~-Khong the mo file khachhang.txt de ghi-~\n";
+    }
+    out.close();
+}
+
+void ghifileNHANVIEN(NhanVien &nv){
+    ifstream in;
+    ofstream out;
+    out.open("nhanvien.txt", ios::app);
+    if(out.is_open()){
+    out<<nv.getuID() <<"|"<<nv.getTen()<<"|"<<nv.getTuoi()<<"|"<<nv.getGioitinh()<<"|"<<nv.getMK()<<"|"<<nv.getPhone()<<"|";
+        out<<endl;
+        out.close();
+        cout << "~-Da ghi nhan vieng vao file-~\n";
+    } else {
+        cout << "~-Khong the mo file nhanvien.txt de ghi-~\n";
+    }
+    out.close();
+}
+
+void ghifileQUANLY(QuanLy &ql){
+    ifstream in;
+    ofstream out;
+    out.open("quanly.txt", ios::app);
+    if(out.is_open()){
+        out<<ql.getuID() <<"|"<<ql.getTen()<<"|"<<ql.getTuoi()<<"|"<<ql.getGioitinh()<<"|"<<ql.getMK()<<"|"<<ql.getPhone()<<"|";
+        out<<endl;
+        out.close();
+        cout << "~-Da ghi quan ly vao file-~\n";
+    } else {
+        cout << "~-Khong the mo file quanly.txt de ghi-~\n";
+    }
+    out.close();
+}
+
 long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql){
     cout<<"---------------------------------------DANG KI---------------------------------------"<<endl;
     cout<<"Ban muon dang ky tai khoan :\n";
@@ -346,7 +419,7 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
     if(k==1){
         KhachHang kh_temp;
         if(kh.size() == 0) {
-            long long t = 100000;
+            long long t = 300000;
             kh_temp.setuID(t);
         } else if(kh.size() != 0) {
             long long t= kh[kh.size()-1].getuID() + 1;
@@ -365,11 +438,41 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
         cout<<"5.Nhap mat khau: ";
         getline(cin,mk); kh_temp.changeMK(mk);
         cout<<"-------------------Ban dang ki tai khoan khach hang thanh cong-------------------\n";
+        ghifileKHACHHANG(kh_temp);
+        kh.push_back(kh_temp);
+        return kh_temp.getuID();
     }
     if(k==2){
         NhanVien nv_temp;
+        bool check = false;
+        int n = 0;
+        do{
+            cout <<"Vui long nhap ma xac thuc (nhap 'x' de thoat): "; string maxacthuc;
+            cin >> maxacthuc;
+            if(maxacthuc == "NV2026"){
+                check = true;
+            }
+            else if(maxacthuc == "x"){
+                cout <<"Dang ky that bai." << endl;
+                return -1;
+            }
+            else{
+                cout <<"Ma xac thuc khong chinh xac!!! Vui long nhap lai." << endl;
+                n++;
+                cout <<"Ban chi con " << 3 - n << " lan thu!!!" << endl;
+                if(n >= 3){
+                    int thoi_gian_khoa = 10;
+                    cout <<"Ban da nhap sai qua nhieu lan" << endl;
+                    for(int i = thoi_gian_khoa; i >= 0; i--){
+                        cout <<"\rVui long thu lai sau: " << i << " giay..." << flush;
+                        this_thread::sleep_for(seconds(1));
+                    }
+                    n = 0;
+                }
+            }
+        }while(check == false);
         if(nv.size() == 0) {
-            long long t = 100000;
+            long long t = 200000;
             nv_temp.setuID(t);
         } else if(nv.size() != 0) {
             long long t= nv[nv.size()-1].getuID() + 1;
@@ -388,10 +491,13 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
         cout<<"5.Nhap mat khau: ";
         getline(cin,mk); nv_temp.changeMK(mk);
         cout<<"-------------------Ban dang ki tai khoan khach hang thanh cong-------------------\n";
+        ghifileNHANVIEN(nv_temp);
+        nv.push_back(nv_temp);
+        return nv_temp.getuID();
     }
     if(k==3){
         QuanLy ql_temp;
-        if(ql.size() == 0) {
+        if(ql.size() == 1) {
             long long t = 100000;
             ql_temp.setuID(t);
         } else if(ql.size() != 0) {
@@ -411,9 +517,151 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
         cout<<"5.Nhap mat khau: ";
         getline(cin,mk); ql_temp.changeMK(mk);
         cout<<"-------------------Ban dang ki tai khoan khach hang thanh cong-------------------\n";
+        ghifileQUANLY(ql_temp);
+        ql.push_back(ql_temp);
+        return ql_temp.getuID();
+    } while(true);
+}
+
+bool docfileKH(vector<KhachHang> &kh){
+    ifstream in;
+    in.open("khachhang.txt", ios::in);
+    if(in.is_open()){
+        string dong;
+        while(getline(in,dong)){
+            stringstream ss(dong);
+            string ten, tuoi, uID, gioitinh, phone, password;
+            if(dong.empty()) continue;
+            if(getline(ss,uID,'|') && getline(ss,ten,'|') && getline(ss,tuoi,'|') && getline(ss,gioitinh,'|') && getline(ss,password,'|') && getline(ss,phone,'|')){
+                KhachHang temp;
+                temp.setuID(stoll(uID));
+                temp.setten(ten);
+                temp.settuoi(stoi(tuoi));
+                temp.setgioitinh((Kieugioitinh)stoi(gioitinh));
+                temp.changeMK(password);
+                temp.setphone(phone);
+                kh.push_back(temp);
+            }
+        }
+        cout<<"Da doc file khach hang thanh cong!\n";
+        in.close();
+        return true;
+    } else {
+        return false;
     }
 }
 
+bool docfileNV(vector<NhanVien> &nv){
+    ifstream in;
+    in.open("nhanvien.txt", ios::in);
+    if(in.is_open()){
+        string dong;
+        while(getline(in,dong)){
+            stringstream ss(dong);
+            string ten, tuoi, uID, gioitinh, phone, password;
+            if(dong.empty()) continue;
+            if(getline(ss,uID,'|') && getline(ss,ten,'|') && getline(ss,tuoi,'|') && getline(ss,gioitinh,'|') && getline(ss,password,'|') && getline(ss,phone,'|')){
+                NhanVien temp;
+                temp.setuID(stoll(uID));
+                temp.setten(ten);
+                temp.settuoi(stoi(tuoi));
+                temp.setgioitinh((Kieugioitinh)stoi(gioitinh));
+                temp.changeMK(password);
+                temp.setphone(phone);
+                nv.push_back(temp);
+            }
+        }
+    }
+    else{
+        return false;
+    }
+    in.close();
+    return true;
+}
+
+bool docfileQL(vector<QuanLy> &ql){
+    ifstream in;
+    in.open("quanly.txt", ios::in);
+    if(in.is_open()){
+        string dong;
+        while(getline(in,dong)){
+            stringstream ss(dong);
+            string ten, tuoi, uID, gioitinh, phone, password;
+            if(dong.empty()) continue;
+            if(getline(ss,uID,'|') && getline(ss,ten,'|') && getline(ss,tuoi,'|') && getline(ss,gioitinh,'|') && getline(ss,password,'|') && getline(ss,phone,'|')){
+                QuanLy temp;
+                temp.setuID(stoll(uID));
+                temp.setten(ten);
+                temp.settuoi(stoi(tuoi));
+                temp.setgioitinh((Kieugioitinh)stoi(gioitinh));
+                temp.changeMK(password);
+                temp.setphone(phone);
+                ql.push_back(temp);
+            }
+        }
+    }
+    else{
+            return false;
+    }
+    in.close();
+    return true;
+}
+
+bool docfileMonAn(vector<MonAn> &thucdon){
+    fstream doc; 
+    int n;
+    string temp, line;
+    doc.open("ThucDon.txt", ios::in);
+    if(doc.is_open()){
+        while(getline(doc,line)){
+            stringstream ss(line);
+            n = 0;
+            string IDMon, TenMon, GiaTien;
+            MonAn monan_temp;
+            getline(ss, IDMon, '|');
+            getline(ss, TenMon, '|');
+            getline(ss, GiaTien);
+            monan_temp.setIDMon(stoi(IDMon));
+            monan_temp.setTenMon(TenMon);
+            monan_temp.setGiaTien(stoll(GiaTien));
+            thucdon.push_back(monan_temp);
+        }
+    }
+
+    else{
+        return false;
+    }
+    doc.close();
+    return true;
+}
+
+bool ghifileMonAn(vector<MonAn> &thucdon){
+    int n = 1;
+    string ten;
+    long long gia;
+    MonAn temp;
+    fstream ghi;
+    ghi.open("ThucDon.txt", ios::out);
+    if(ghi.is_open()){
+        cout <<"Da mo file Thuc Don thanh cong!" << endl;
+        for(auto it = thucdon.begin(); it != thucdon.end(); it++){
+            ghi << it->getIDMon() << "|" << it->getTenMon() << "|" << it->getGiaTien() << endl;
+        }
+    }
+    else{
+        return false;
+    }
+    ghi.close();
+    return true;
+}
+
+void firstdisplay(){
+    cout<<"                                      +--------------MENU--------------+"<<endl;
+	cout<<"                                      |         1. Dang nhap           |"<<endl;
+	cout<<"                                      |         2. Dang ky             |"<<endl;
+    cout<<"                                      |         3. Thoat phan mem      |"<<endl;
+	cout<<"                                      +--------------------------------+"<<endl;
+}
 string formatMoney(long long money) {
     string s = to_string(money);
     int n = s.length();
@@ -465,51 +713,7 @@ void hienthiMenu(const vector<MonAn> &thucdon){
     cout << "\n" << pad << "+" << setfill('-') << setw(total_width - 2) << "" << "+\n";
     cout << setfill(' '); // Reset mặc định hệ thống
 }
-void docfileMonAn(vector<MonAn> &thucdon){
-    fstream doc; 
-    int n;
-    string temp, line;
-    doc.open("D:\\GitHub\\PBL1\\ThucDon.txt", ios::in);
-    if(doc.is_open()){
-        cout <<"Da doc file Thuc Don thanh cong!" << endl;
-        while(getline(doc,line)){
-            stringstream ss(line);
-            n = 0;
-            string IDMon, TenMon, GiaTien;
-            MonAn monan_temp;
-            getline(ss, IDMon, '|');
-            getline(ss, TenMon, '|');
-            getline(ss, GiaTien);
-            monan_temp.setIDMon(stoi(IDMon));
-            monan_temp.setTenMon(TenMon);
-            monan_temp.setGiaTien(stoll(GiaTien));
-            thucdon.push_back(monan_temp);
-        }
-    }
-    else{
-        cout <<"Doc file khong thanh cong!" << endl;
-    }
-    doc.close();
-}
-void ghifileMonAn(vector<MonAn> &thucdon){
-    int n = 1;
-    string ten;
-    long long gia;
-    MonAn temp;
-    fstream ghi;
-    ghi.open("D:\\GitHub\\PBL1\\ThucDon.txt", ios::out);
-    if(ghi.is_open()){
-        cout <<"Da mo file Thuc Don thanh cong!" << endl;
-        for(auto it = thucdon.begin(); it != thucdon.end(); it++){
-            ghi << it->getIDMon() << "|" << it->getTenMon() << "|" << it->getGiaTien() << endl;
-        }
-        cout <<"Da ghi file Thuc Don thanh cong!" << endl;
-    }
-    else{
-        cout <<"Ghi file khong thanh cong!" << endl;
-    }
-    ghi.close();
-}
+
 void quanlithucdon(vector<MonAn> &thucdon){
     int n = 1;
     string ten;
@@ -612,10 +816,122 @@ void quanlithucdon(vector<MonAn> &thucdon){
         }
     }
 }
+int timeToMinutes(string timeStr) {
+    int pos = timeStr.find(':');
+    while(pos == string::npos){
+        cout <<"Nhap sai dinh dang thoi gian. Vui long nhap lai (hh:mm): ";
+        cin >> timeStr;
+        pos = timeStr.find(':');
+    }
+    int hours = stoi(timeStr.substr(0, pos));
+    int minutes = stoi(timeStr.substr(pos + 1));
+    return hours * 60 + minutes;
+}
+string minutesToTime(int totalMinutes) {
+    int hours = totalMinutes / 60;
+    int minutes = totalMinutes % 60;
+    string hStr = (hours < 10) ? "0" + to_string(hours) : to_string(hours);
+    string mStr = (minutes < 10) ? "0" + to_string(minutes) : to_string(minutes);
+    return hStr + ":" + mStr;
+}
 
+bool docfileBanAn(vector<BanAn> &banan){
+    fstream doc;
+    doc.open("BanAn.txt", ios::in);
+    if(doc.is_open()){
+        string temp;
+        while(getline(doc,temp)){
+            stringstream ss(temp);
+            string SoBan, TrangThai, GioDat, TenKhachHang, SDT;
+            BanAn banan_temp;
+            int n = 0;
+            getline(ss, SoBan, '|');
+            getline(ss, TrangThai, '|');
+            while(getline(ss, GioDat, '-')){
+                getline(ss,TenKhachHang,'-');
+                getline(ss,SDT,'|');
+                ThongTinDatBan khach_temp;
+                khach_temp.GioDatBan = GioDat;
+                khach_temp.TenKhachHang = TenKhachHang;
+                khach_temp.SDT = SDT;
+                banan_temp.themKhachDatTruoc(khach_temp);
+            }
+            banan_temp.setSoBan(stoi(SoBan));
+            banan_temp.setTrangThai((State)stoi(TrangThai));
+            banan.push_back(banan_temp);
+        }
+        doc.close();
+        return true;
+    }
+    else{
+        return false;
+    }
+}
+bool ghifileBanAn(vector<BanAn> &banan){
+    fstream ghi;
+    ghi.open("BanAn.txt", ios::out);
+    if(ghi.is_open()){
+        for(auto it = banan.begin(); it != banan.end(); it++){
+            ghi <<it->getSoBan() << '|' << it->getSuchua() <<'|' << (int)it->getTrangThai() << '|';
+            for(int i = 0; i < it->getdsGioDat().size(); i++){
+                ghi << it->getdsGioDat()[i].GioDatBan <<"-"<< it->getdsGioDat()[i].TenKhachHang << '-' << it->getdsGioDat()[i].SDT;
+                if(i != it->getdsGioDat().size() - 1){
+                    ghi << '|';
+                }
+            }
+            ghi << endl;
+        }
+        ghi.close();
+        return true;
+    }
+    else{
+        return false;
+    }
+}
+void quanlyBanAn(vector<BanAn> &banan){
+    docfileBanAn(banan);
+    cout <<"-------------------- Quan Ly Ban An --------------------" << endl;
+    cout <<"1. Xep ban tai cho." << endl;
+    cout <<"2. Nhan lich dat truoc." << endl;
+    cout <<"3. Cap nhat trang thai ban." << endl;
+    cout <<"0. Thoat / Quay lai." << endl;
+    int choice;
+    switch(choice){
+        case 1:{
+            system("cls");
+            cout <<"-------------------- Xep Ban Tai Cho --------------------" << endl;
+            cout <<"--------------------Danh Sach Ban An ----------------" << endl;
+            
+            system("cls");
+            break;
+        }
+        case 2:{
+            
+        }
+        case 3:{
+
+        }
+    }
+}
 int main(){
-    KhachHang kh1;
-    kh1.changeMK("1234");
-    kh1.doimatkhau();
-    
+    vector<KhachHang> kh; docfileKH(kh);
+    vector<NhanVien> nv; docfileNV(nv);
+    vector<QuanLy> ql; docfileQL(ql);
+    vector<MonAn> thucdon; docfileMonAn(thucdon);
+    firstdisplay();
+    int k;
+    do{
+            cout<<"                                     NHAP LUA CHON CUA BAN (1 HOAC 2 HOAC 3): ";
+            cin>>k;
+    }while(k!=1 && k!=2 && k!=3);
+    if(k==1){
+        dangnhap(kh,nv,ql);
+    }
+    if(k==2){
+        dangky(kh, nv, ql);
+    }
+    if(k==3){
+        return 0;
+    }
+    return 0;
 }

@@ -11,6 +11,9 @@
 using namespace std;
 using namespace std::chrono;
 
+const string RESET = "\033[0m"; // Màu mặc định của hệ thống
+const string RED = "\033[31m";
+const string GREEN = "\033[32m";
 enum Kieugioitinh{Nam = 1, Nu = 2};
 
 class people{
@@ -164,13 +167,40 @@ class QuanLy : public people{
 
 };
 
-enum State{trong=1, DangCoKhach=2, DaDatTruoc=3};
-
+enum State{Trong=1, DangCoKhach=2};
+struct ThongTinDatBan{
+    string TenKhachHang;
+    string GioDatBan;
+    string SDT;
+};
 class BanAn{
     private:
         int SoBan;
-        State TrangThai; //trong=1, DangCoKhach=2, DaDatTruoc=3
+        int suchua;
+        State TrangThai; //trong=1, DangCoKhach=2
+        vector<ThongTinDatBan> dsGioDat;
     public:
+        int getSoBan(){
+            return SoBan;
+        }
+        State getTrangThai(){
+            return TrangThai;
+        }
+        void setSoBan(int SoBan){
+            this->SoBan = SoBan;
+        }
+        void setTrangThai(State TrangThai){
+            this->TrangThai = TrangThai;
+        }
+        vector<ThongTinDatBan> getdsGioDat(){
+            return dsGioDat;
+        }
+        void themKhachDatTruoc(ThongTinDatBan &khach_temp){
+            dsGioDat.push_back(khach_temp);
+        }
+        int getSuchua(){
+            return suchua;
+        }
 };
 
 class DonHang{
@@ -493,7 +523,7 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
     } while(true);
 }
 
-void docfileKH(vector<KhachHang> &kh){
+bool docfileKH(vector<KhachHang> &kh){
     ifstream in;
     in.open("khachhang.txt", ios::in);
     if(in.is_open()){
@@ -515,10 +545,13 @@ void docfileKH(vector<KhachHang> &kh){
         }
         cout<<"Da doc file khach hang thanh cong!\n";
         in.close();
-    } else cout<<"Khong the mo file khach hang.\n";
+        return true;
+    } else {
+        return false;
+    }
 }
 
-void docfileNV(vector<NhanVien> &nv){
+bool docfileNV(vector<NhanVien> &nv){
     ifstream in;
     in.open("nhanvien.txt", ios::in);
     if(in.is_open()){
@@ -538,12 +571,15 @@ void docfileNV(vector<NhanVien> &nv){
                 nv.push_back(temp);
             }
         }
-        cout<<"Da doc file nhan vien thanh cong!\n";
-        in.close();
-    } else cout<<"Khong the mo file nhan vien.\n";
+    }
+    else{
+        return false;
+    }
+    in.close();
+    return true;
 }
 
-void docfileQL(vector<QuanLy> &ql){
+bool docfileQL(vector<QuanLy> &ql){
     ifstream in;
     in.open("quanly.txt", ios::in);
     if(in.is_open()){
@@ -563,9 +599,60 @@ void docfileQL(vector<QuanLy> &ql){
                 ql.push_back(temp);
             }
         }
-        cout<<"Da doc file quan ly thanh cong!\n";
-        in.close();
-    } else cout<<"Khong the mo file quan ly.\n";
+    }
+    else{
+            return false;
+    }
+    in.close();
+    return true;
+}
+
+bool docfileMonAn(vector<MonAn> &thucdon){
+    fstream doc; 
+    int n;
+    string temp, line;
+    doc.open("ThucDon.txt", ios::in);
+    if(doc.is_open()){
+        while(getline(doc,line)){
+            stringstream ss(line);
+            n = 0;
+            string IDMon, TenMon, GiaTien;
+            MonAn monan_temp;
+            getline(ss, IDMon, '|');
+            getline(ss, TenMon, '|');
+            getline(ss, GiaTien);
+            monan_temp.setIDMon(stoi(IDMon));
+            monan_temp.setTenMon(TenMon);
+            monan_temp.setGiaTien(stoll(GiaTien));
+            thucdon.push_back(monan_temp);
+        }
+    }
+
+    else{
+        return false;
+    }
+    doc.close();
+    return true;
+}
+
+bool ghifileMonAn(vector<MonAn> &thucdon){
+    int n = 1;
+    string ten;
+    long long gia;
+    MonAn temp;
+    fstream ghi;
+    ghi.open("ThucDon.txt", ios::out);
+    if(ghi.is_open()){
+        cout <<"Da mo file Thuc Don thanh cong!" << endl;
+        for(auto it = thucdon.begin(); it != thucdon.end(); it++){
+            ghi << it->getIDMon() << "|" << it->getTenMon() << "|" << it->getGiaTien() << endl;
+        }
+    }
+    else{
+        return false;
+    }
+    ghi.close();
+    return true;
 }
 
 void firstdisplay(){
@@ -626,51 +713,7 @@ void hienthiMenu(const vector<MonAn> &thucdon){
     cout << "\n" << pad << "+" << setfill('-') << setw(total_width - 2) << "" << "+\n";
     cout << setfill(' '); // Reset mặc định hệ thống
 }
-void docfileMonAn(vector<MonAn> &thucdon){
-    fstream doc; 
-    int n;
-    string temp, line;
-    doc.open("D:\\GitHub\\PBL1\\ThucDon.txt", ios::in);
-    if(doc.is_open()){
-        cout <<"Da doc file Thuc Don thanh cong!" << endl;
-        while(getline(doc,line)){
-            stringstream ss(line);
-            n = 0;
-            string IDMon, TenMon, GiaTien;
-            MonAn monan_temp;
-            getline(ss, IDMon, '|');
-            getline(ss, TenMon, '|');
-            getline(ss, GiaTien);
-            monan_temp.setIDMon(stoi(IDMon));
-            monan_temp.setTenMon(TenMon);
-            monan_temp.setGiaTien(stoll(GiaTien));
-            thucdon.push_back(monan_temp);
-        }
-    }
-    else{
-        cout <<"Doc file khong thanh cong!" << endl;
-    }
-    doc.close();
-}
-void ghifileMonAn(vector<MonAn> &thucdon){
-    int n = 1;
-    string ten;
-    long long gia;
-    MonAn temp;
-    fstream ghi;
-    ghi.open("D:\\GitHub\\PBL1\\ThucDon.txt", ios::out);
-    if(ghi.is_open()){
-        cout <<"Da mo file Thuc Don thanh cong!" << endl;
-        for(auto it = thucdon.begin(); it != thucdon.end(); it++){
-            ghi << it->getIDMon() << "|" << it->getTenMon() << "|" << it->getGiaTien() << endl;
-        }
-        cout <<"Da ghi file Thuc Don thanh cong!" << endl;
-    }
-    else{
-        cout <<"Ghi file khong thanh cong!" << endl;
-    }
-    ghi.close();
-}
+
 void quanlithucdon(vector<MonAn> &thucdon){
     int n = 1;
     string ten;
@@ -773,15 +816,112 @@ void quanlithucdon(vector<MonAn> &thucdon){
         }
     }
 }
+int timeToMinutes(string timeStr) {
+    int pos = timeStr.find(':');
+    while(pos == string::npos){
+        cout <<"Nhap sai dinh dang thoi gian. Vui long nhap lai (hh:mm): ";
+        cin >> timeStr;
+        pos = timeStr.find(':');
+    }
+    int hours = stoi(timeStr.substr(0, pos));
+    int minutes = stoi(timeStr.substr(pos + 1));
+    return hours * 60 + minutes;
+}
+string minutesToTime(int totalMinutes) {
+    int hours = totalMinutes / 60;
+    int minutes = totalMinutes % 60;
+    string hStr = (hours < 10) ? "0" + to_string(hours) : to_string(hours);
+    string mStr = (minutes < 10) ? "0" + to_string(minutes) : to_string(minutes);
+    return hStr + ":" + mStr;
+}
 
+bool docfileBanAn(vector<BanAn> &banan){
+    fstream doc;
+    doc.open("BanAn.txt", ios::in);
+    if(doc.is_open()){
+        string temp;
+        while(getline(doc,temp)){
+            stringstream ss(temp);
+            string SoBan, TrangThai, GioDat, TenKhachHang, SDT;
+            BanAn banan_temp;
+            int n = 0;
+            getline(ss, SoBan, '|');
+            getline(ss, TrangThai, '|');
+            while(getline(ss, GioDat, '-')){
+                getline(ss,TenKhachHang,'-');
+                getline(ss,SDT,'|');
+                ThongTinDatBan khach_temp;
+                khach_temp.GioDatBan = GioDat;
+                khach_temp.TenKhachHang = TenKhachHang;
+                khach_temp.SDT = SDT;
+                banan_temp.themKhachDatTruoc(khach_temp);
+            }
+            banan_temp.setSoBan(stoi(SoBan));
+            banan_temp.setTrangThai((State)stoi(TrangThai));
+            banan.push_back(banan_temp);
+        }
+        doc.close();
+        return true;
+    }
+    else{
+        return false;
+    }
+}
+bool ghifileBanAn(vector<BanAn> &banan){
+    fstream ghi;
+    ghi.open("BanAn.txt", ios::out);
+    if(ghi.is_open()){
+        for(auto it = banan.begin(); it != banan.end(); it++){
+            ghi <<it->getSoBan() << '|' << it->getSuchua() <<'|' << (int)it->getTrangThai() << '|';
+            for(int i = 0; i < it->getdsGioDat().size(); i++){
+                ghi << it->getdsGioDat()[i].GioDatBan <<"-"<< it->getdsGioDat()[i].TenKhachHang << '-' << it->getdsGioDat()[i].SDT;
+                if(i != it->getdsGioDat().size() - 1){
+                    ghi << '|';
+                }
+            }
+            ghi << endl;
+        }
+        ghi.close();
+        return true;
+    }
+    else{
+        return false;
+    }
+}
+void quanlyBanAn(vector<BanAn> &banan){
+    docfileBanAn(banan);
+    cout <<"-------------------- Quan Ly Ban An --------------------" << endl;
+    cout <<"1. Xep ban tai cho." << endl;
+    cout <<"2. Nhan lich dat truoc." << endl;
+    cout <<"3. Cap nhat trang thai ban." << endl;
+    cout <<"0. Thoat / Quay lai." << endl;
+    int choice;
+    switch(choice){
+        case 1:{
+            system("cls");
+            cout <<"-------------------- Xep Ban Tai Cho --------------------" << endl;
+            cout <<"--------------------Danh Sach Ban An ----------------" << endl;
+            
+            system("cls");
+            break;
+        }
+        case 2:{
+            
+        }
+        case 3:{
+
+        }
+    }
+}
 int main(){
     vector<KhachHang> kh; docfileKH(kh);
-    vector<NhanVien> nv;
-    vector<QuanLy> ql;
+    vector<NhanVien> nv; docfileNV(nv);
+    vector<QuanLy> ql; docfileQL(ql);
+    vector<MonAn> thucdon; docfileMonAn(thucdon);
     firstdisplay();
     int k;
     do{
-            cout<<"                                     -NHAP LUA CHON CUA BAN (1 HOAC 2 HOAC 3): ";
+            cout<<"                                     NHAP LUA CHON CUA BAN (1 HOAC 2 HOAC 3): ";
             cin>>k;
     }while(k!=1 && k!=2 && k!=3);
     if(k==1){
