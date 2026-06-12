@@ -174,12 +174,66 @@ struct ThongTinDatBan{
     string GioDatBan;
     string SDT;
 };
+
+class MonAn{
+    private:
+        int IDMon;
+        string TenMon;
+        long long GiaTien;
+    public:
+        void setIDMon(int IDMon){
+            this->IDMon = IDMon;
+        }
+        void setTenMon(string TenMon){
+            this->TenMon = TenMon;
+        }
+        void setGiaTien(long long GiaTien){
+            this->GiaTien = GiaTien;
+        }
+        int getIDMon() const{
+            return IDMon;
+        }
+        string getTenMon() const{
+            return TenMon;
+        }
+        long long getGiaTien() const    {
+            return GiaTien;
+        }
+};
+
+class DonHang{
+    private:
+        float TongGiaTien;
+        int IDDonHang;
+        vector<MonAn> danhsachMonAn;
+    public:
+        DonHang(){
+            TongGiaTien=0;
+            IDDonHang=0;
+        }
+        void themMon(const MonAn& mon) {
+            danhsachMonAn.push_back(mon);
+            TongGiaTien += mon.getGiaTien();
+        }
+        long long getTongGiaTien() {
+            return TongGiaTien;
+        }
+        vector<MonAn> getDanhsachMonAn() {
+            return danhsachMonAn;
+        }
+        void xoaDonHang() {
+            danhsachMonAn.clear();
+            TongGiaTien = 0;
+        }
+};
+
 class BanAn{
     private:
         int SoBan;
         int SucChua;
         State TrangThai; //Trong=1, DangCoKhach=2
         vector<ThongTinDatBan> dsGioDat;
+        DonHang DHhientai;
     public:
         int getSoBan(){
             return SoBan;
@@ -205,38 +259,15 @@ class BanAn{
         void setSucChua(int SucChua){
             this-> SucChua = SucChua;
         }
-};
-
-class DonHang{
-    private:
-        float TongGiaTien;
-        int IDDonHang;
-    public:
-};
-
-class MonAn : public DonHang{
-    private:
-        int IDMon;
-        string TenMon;
-        long long GiaTien;
-    public:
-        void setIDMon(int IDMon){
-            this->IDMon = IDMon;
+        DonHang getDonHang() {
+            return DHhientai;
         }
-        void setTenMon(string TenMon){
-            this->TenMon = TenMon;
+        void goiMonChoBan(const MonAn& mon) {
+            DHhientai.themMon(mon);
         }
-        void setGiaTien(long long GiaTien){
-            this->GiaTien = GiaTien;
-        }
-        int getIDMon() const{
-            return IDMon;
-        }
-        string getTenMon() const{
-            return TenMon;
-        }
-        long long getGiaTien() const    {
-            return GiaTien;
+        void donBan() {
+            TrangThai = (State)1;       // chuyển bàn thành trống
+            DHhientai.xoaDonHang();  // vứt bỏ đơn hàng cũ
         }
 };
 
@@ -1115,6 +1146,164 @@ void quanlyBanAn(vector<BanAn> &banan){
         }
     }
 }
+
+void goiMon(vector<BanAn> &DSban, const vector<MonAn> &thucdon){
+    int soban;
+    cout << "---------------CHUC NANG GOI MON---------------\n";
+    if(DSban.empty()) {
+        for(int i = 1; i <= 20; i++){
+            BanAn ban;
+            ban.setSoBan(i);
+            ban.setTrangThai((State)1);
+            DSban.push_back(ban);
+        }
+    }
+    do{
+        cout << "Nhap so ban muon goi mon(1-20): ";
+        cin >> soban;
+    } while(!(soban>=1 && soban<=20));
+    DSban[soban-1].setTrangThai((State)2);
+    hienthiMenu(thucdon);
+    string luachon;
+    cout << "\n*** BAT DAU GOI MON CHO BAN SO " << soban << " ***\n";
+    while(true){
+        cout << "Nhap ID mon an muon goi (Nhap 'x' hoac 'X' de dung): ";
+        cin >> luachon;
+        if(luachon == "x" || luachon == "X"){
+            break; 
+        }
+        try {
+            int idMon = stoi(luachon); 
+            bool timThay = false;
+            
+            for(auto it = thucdon.begin(); it != thucdon.end(); it++){
+                if(it->getIDMon() == idMon){
+                    DSban[soban-1].goiMonChoBan(*it);
+                    cout << " -> Da them [" << it->getTenMon() << "] vao ban " << soban << "!\n";
+                    timThay = true;
+                    break;
+                }
+            }
+            if(!timThay){
+                cout << " -> Khong tim thay mon an co ID: " << idMon << " trong thuc don!\n";
+            }
+        } 
+        catch (const invalid_argument& e) {
+            cout << " -> Loi: Vui long chi nhap ID (so) hoac chu 'x' de thoat!\n";
+        }
+    }
+    cout << "\n=> Goi mon hoan tat cho ban so " << soban << "!\n";
+    cout << "=> Tong tien tam tinh hien tai: " 
+         << formatMoney(DSban[soban-1].getDonHang().getTongGiaTien()) << " VND\n";
+}
+
+void thanhToan(vector<BanAn> &DSban) {
+    int soban;
+    cout << "\n--------------- CHUC NANG THANH TOAN ---------------\n";
+    
+    // Đảm bảo vector DSban đã được khởi tạo giống hàm gọi món
+    if(DSban.empty()) {
+        cout << "=> He thong chua co du lieu ban an!\n";
+        return;
+    }
+
+    cout << "Nhap so ban muon thanh toan (1-20): ";
+    cin >> soban;
+    
+    if (soban < 1 || soban > 20) {
+        cout << "=> So ban khong hop le!\n";
+        return;
+    }
+
+    // Lấy tham chiếu trực tiếp đến bàn để sửa dữ liệu
+    BanAn &banChon = DSban[soban - 1];
+
+    // Kiểm tra xem bàn có đang trống không
+    if (banChon.getTrangThai() == Trong) {
+        cout << "=> Ban so " << soban << " hien dang TRONG, khong co hoa don de thanh toan!\n";
+        return;
+    }
+
+    DonHang dh = banChon.getDonHang();
+    vector<MonAn> dsMon = dh.getDanhsachMonAn();
+
+    if (dsMon.empty()) {
+        cout << "=> Ban so " << soban << " dang co khach nhung chua goi mon nao!\n";
+        banChon.donBan(); // Khách vào ngồi chơi rồi về -> dọn bàn
+        return;
+    }
+
+    // --- BẮT ĐẦU IN HOA ĐƠN ---
+    system("cls"); // Xóa màn hình cho Bill hiển thị đẹp nhất
+    string pad = "                              "; 
+    int width = 52; // Độ rộng của Bill
+    
+    cout << "\n";
+    cout << pad << setfill('=') << setw(width) << "" << endl;
+    cout << setfill(' ');
+    cout << pad << "|              NHA HANG DANG CAP                   |\n";
+    cout << pad << "|               HOA DON THANH TOAN                 |\n";
+    cout << pad << setfill('=') << setw(width) << "" << endl;
+    cout << setfill(' ');
+    
+    cout << pad << "  Ban so: " << soban << "\n";
+    cout << pad << setfill('-') << setw(width) << "" << endl;
+    cout << setfill(' ');
+    
+    // Tiêu đề các cột
+    cout << pad << left << setw(27) << "  Ten Mon" 
+         << right << setw(5) << "SL" 
+         << right << setw(18) << "Thanh Tien  " << "\n";
+    cout << pad << setfill('-') << setw(width) << "" << endl;
+    cout << setfill(' ');
+
+    // Logic duyệt và gộp các món giống nhau
+    vector<string> tenMonDaIn;
+    for (int i = 0; i < dsMon.size(); i++) {
+        bool daIn = false;
+        // Kiểm tra xem món này đã được tính gộp chưa
+        for (string ten : tenMonDaIn) {
+            if (ten == dsMon[i].getTenMon()) {
+                daIn = true;
+                break;
+            }
+        }
+
+        // Nếu món chưa in, bắt đầu đếm số lượng và tính tiền gộp
+        if (!daIn) {
+            int soLuong = 0;
+            long long thanhTien = 0;
+            for (int j = 0; j < dsMon.size(); j++) {
+                if (dsMon[j].getTenMon() == dsMon[i].getTenMon()) {
+                    soLuong++;
+                    thanhTien += dsMon[j].getGiaTien();
+                }
+            }
+            tenMonDaIn.push_back(dsMon[i].getTenMon()); // Đánh dấu đã in
+            
+            // In dòng món ăn (Dùng hàm formatMoney có sẵn của bố)
+            cout << pad << "  " << left << setw(25) << dsMon[i].getTenMon() 
+                 << right << setw(5) << soLuong 
+                 << right << setw(16) << formatMoney(thanhTien) + "d" << "\n";
+        }
+    }
+
+    // In tổng kết
+    cout << pad << setfill('-') << setw(width) << "" << endl;
+    cout << setfill(' ');
+    cout << pad << left << setw(34) << "  TONG CONG: " 
+         << right << setw(16) << formatMoney(dh.getTongGiaTien()) + "d" << "\n";
+    cout << pad << setfill('=') << setw(width) << "" << endl;
+    cout << setfill(' ');
+    cout << pad << "          CAM ON QUY KHACH VA HEN GAP LAI!          \n";
+    cout << pad << setfill('=') << setw(width) << "" << endl;
+    cout << setfill(' '); // Reset trạng thái lề
+
+    // Thanh toán xong thì gọi hàm dọn bàn
+    banChon.donBan();
+    cout << "\n=> Da thanh toan thanh cong va don dep xong ban so " << soban << "!\n";
+}
+
 int main(){
     vector<KhachHang> kh; docfileKH(kh);
     vector<NhanVien> nv; docfileNV(nv);
