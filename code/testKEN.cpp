@@ -8,6 +8,7 @@
 #include <sstream> //để dùng stringstream
 #include <iomanip>  // Bắt buộc phải có cái này cho setw, setfill
 #include <cstdlib>  // Cho lệnh system("cls")
+#include <algorithm> // Cho hàm sort
 using namespace std;
 using namespace std::chrono;
 
@@ -176,8 +177,8 @@ struct ThongTinDatBan{
 class BanAn{
     private:
         int SoBan;
-        int suchua;
-        State TrangThai; //trong=1, DangCoKhach=2
+        int SucChua;
+        State TrangThai; //Trong=1, DangCoKhach=2
         vector<ThongTinDatBan> dsGioDat;
     public:
         int getSoBan(){
@@ -198,8 +199,11 @@ class BanAn{
         void themKhachDatTruoc(ThongTinDatBan &khach_temp){
             dsGioDat.push_back(khach_temp);
         }
-        int getSuchua(){
-            return suchua;
+        int getSucChua(){
+            return SucChua;
+        }
+        void setSucChua(int SucChua){
+            this-> SucChua = SucChua;
         }
 };
 
@@ -842,10 +846,11 @@ bool docfileBanAn(vector<BanAn> &banan){
         string temp;
         while(getline(doc,temp)){
             stringstream ss(temp);
-            string SoBan, TrangThai, GioDat, TenKhachHang, SDT;
+            string SoBan, TrangThai, GioDat, TenKhachHang, SDT, SucChua;
             BanAn banan_temp;
             int n = 0;
             getline(ss, SoBan, '|');
+            getline(ss, SucChua, '|');
             getline(ss, TrangThai, '|');
             while(getline(ss, GioDat, '-')){
                 getline(ss,TenKhachHang,'-');
@@ -858,6 +863,7 @@ bool docfileBanAn(vector<BanAn> &banan){
             }
             banan_temp.setSoBan(stoi(SoBan));
             banan_temp.setTrangThai((State)stoi(TrangThai));
+            banan_temp.setSucChua(stoi(SucChua));
             banan.push_back(banan_temp);
         }
         doc.close();
@@ -872,9 +878,9 @@ bool ghifileBanAn(vector<BanAn> &banan){
     ghi.open("BanAn.txt", ios::out);
     if(ghi.is_open()){
         for(auto it = banan.begin(); it != banan.end(); it++){
-            ghi <<it->getSoBan() << '|' << it->getSuchua() <<'|' << (int)it->getTrangThai() << '|';
+            ghi <<it->getSoBan() << '|' << it->getSucChua() <<'|' << (int)it->getTrangThai() << '|';
             for(int i = 0; i < it->getdsGioDat().size(); i++){
-                ghi << it->getdsGioDat()[i].GioDatBan <<"-"<< it->getdsGioDat()[i].TenKhachHang << '-' << it->getdsGioDat()[i].SDT;
+                ghi << it->getdsGioDat()[i].GioDatBan <<"-" << it->getdsGioDat()[i].TenKhachHang << "-" << it->getdsGioDat()[i].SDT;
                 if(i != it->getdsGioDat().size() - 1){
                     ghi << '|';
                 }
@@ -888,28 +894,224 @@ bool ghifileBanAn(vector<BanAn> &banan){
         return false;
     }
 }
+string getRealTime(){
+    time_t t = time(0);
+    tm* now = localtime(&t);
+    // Lôi trực tiếp từng con số ra xài
+    int gio = now->tm_hour;   // Lấy giờ (0-23)
+    int phut = now->tm_min;   // Lấy phút (0-59)
+    int totalMinutes = gio * 60 + phut;
+    return minutesToTime(totalMinutes);
+}
 void quanlyBanAn(vector<BanAn> &banan){
     docfileBanAn(banan);
-    cout <<"-------------------- Quan Ly Ban An --------------------" << endl;
-    cout <<"1. Xep ban tai cho." << endl;
-    cout <<"2. Nhan lich dat truoc." << endl;
-    cout <<"3. Cap nhat trang thai ban." << endl;
-    cout <<"0. Thoat / Quay lai." << endl;
-    int choice;
-    switch(choice){
-        case 1:{
-            system("cls");
-            cout <<"-------------------- Xep Ban Tai Cho --------------------" << endl;
-            cout <<"--------------------Danh Sach Ban An ----------------" << endl;
-            
-            system("cls");
-            break;
-        }
-        case 2:{
-            
-        }
-        case 3:{
+    int choice = -1; // Đặt bừa 1 số khác 0 để nó chui vô được vòng while
 
+    while(choice != 0){
+        system("cls"); // Chạy xong mỗi vòng thì xóa màn hình in lại Menu cho đẹp
+        cout <<"-------------------- Quan Ly Ban An --------------------" << endl;
+        cout <<"1. Xep ban tai cho." << endl;
+        cout <<"2. Nhan lich dat truoc." << endl;
+        cout <<"3. Cap nhat trang thai ban." << endl;
+        cout <<"0. Thoat / Quay lai." << endl;
+        cout <<"Nhap lua chon cua ban: "; cin >> choice;
+
+        switch(choice){
+            case 1:{
+                system("cls");
+                int ThoiGianVao = timeToMinutes(getRealTime());
+                int ThoiGianRa = ThoiGianVao + 150;
+                cout <<"Hien tai la: " << getRealTime() << endl;
+                cout <<"-------------------- Xep Ban Tai Cho --------------------" << endl;
+                cout <<"---------------- Danh Sach Ban An Con Trong -------------" << endl;
+                for(auto it = banan.begin(); it != banan.end(); it++){
+                    if(it->getTrangThai() == 1){
+                        bool hopLe = true;
+                        vector<ThongTinDatBan> DSdattruoc = it->getdsGioDat();
+                        for(int i = 0; i < DSdattruoc.size(); i++){
+                            int ThoiGianDatTruoc = timeToMinutes(DSdattruoc[i].GioDatBan);
+                            int ThoiGianDatXong = ThoiGianDatTruoc + 150;
+                            if(ThoiGianVao < ThoiGianDatXong && ThoiGianRa > ThoiGianDatTruoc){
+                                hopLe = false; break; 
+                            }
+                        }
+                        if(hopLe){
+                            cout << GREEN << " - Ban " << it->getSoBan() << " (Suc chua: " << it->getSucChua() << " Nguoi)" << RESET << endl;
+                        }
+                    }
+                }
+                int SoBan;
+                string GioVao, TenKhachHang, SDT;
+                ThongTinDatBan khach_moi;
+                cout <<"\nKhach hang ngoi ban nao? (Nhap so ban, Nhan 0 de huy): "; cin >> SoBan;
+                if(SoBan == 0) break; // Khúc ni cho người ta đường lui nếu lỡ bấm lộn
+
+                cout <<"Nhap ten cua Khach Hang: "; cin.ignore(); getline(cin,TenKhachHang); // <--- VÁ LỖI TRÔI LỆNH
+                cout <<"Nhap SDT cua Khach Hang: "; getline(cin,SDT);
+                khach_moi.TenKhachHang = TenKhachHang;
+                khach_moi.SDT = SDT;
+                khach_moi.GioDatBan = getRealTime();
+                
+                for(auto it = banan.begin(); it != banan.end(); it++){
+                    if(it->getSoBan() == SoBan){
+                        it->themKhachDatTruoc(khach_moi);
+                        it->setTrangThai(DangCoKhach);
+                        ghifileBanAn(banan); // Xếp xong thì phải lưu file kẻo mất dữ liệu!
+                    }
+                }
+                cout << GREEN << "====== DA XEP BAN THANH CONG! ======" << RESET << endl;
+                system("pause"); // Dừng màn hình lại cho người ta đọc chữ đã rồi hẵng qua vòng mới
+                break;
+            }
+            case 2:{
+                system("cls");
+                cout <<"-------------------- NHAN LICH DAT BAN TRONG NGAY --------------------" << endl;
+                // ... (Phần hiển thị khung giờ trống của mi y nguyên, ta không đụng vô) ...
+                cout << left << setw(22) << "SO BAN (SUC CHUA)" << "| KHUNG GIO CON TRONG (17:00 -> 23:00)" << endl;
+                cout << setfill('-') << setw(80) << "-" << setfill(' ') << endl;
+                
+                int GioMoCua = timeToMinutes("17:00");   
+                int GioDongCua = timeToMinutes("23:00"); 
+
+                for(auto it = banan.begin(); it != banan.end(); it++){
+                    string tenBan = "Ban " + to_string(it->getSoBan()) + " (" + to_string(it->getSucChua()) + " Nguoi)";
+                    cout << left << setw(22) << tenBan << "| ";
+                    vector<ThongTinDatBan> DSdattruoc = it->getdsGioDat();
+
+                    sort(DSdattruoc.begin(), DSdattruoc.end(), [](const ThongTinDatBan& a, const ThongTinDatBan& b) {
+                        return a.GioDatBan < b.GioDatBan; 
+                    });
+
+                    int thoiGianHienTai = GioMoCua;
+
+                    if(DSdattruoc.empty()){
+                        cout << GREEN << "[" << minutesToTime(GioMoCua) << " -> " << minutesToTime(GioDongCua) << "]" << RESET << endl;
+                    }
+                    else {
+                        for(int i = 0; i < DSdattruoc.size(); i++){
+                            int GioKhachDen = timeToMinutes(DSdattruoc[i].GioDatBan);
+                            int GioKhachVe = GioKhachDen + 150; 
+                            if(thoiGianHienTai < GioKhachDen){
+                                cout << GREEN << "[" << minutesToTime(thoiGianHienTai) << " -> " << minutesToTime(GioKhachDen) << "] " << RESET;
+                            }
+                            if (thoiGianHienTai < GioKhachVe) {
+                                thoiGianHienTai = GioKhachVe;
+                            }
+                        }
+                        if(thoiGianHienTai < GioDongCua){
+                            cout << GREEN << "[" << minutesToTime(thoiGianHienTai) << " -> " << minutesToTime(GioDongCua) << "]" << RESET;
+                        }
+                        cout << endl;
+                    }
+                }
+                cout << setfill('-') << setw(80) << "-" << setfill(' ') << endl;
+
+                int banChon;
+                string GioDat_Moi, TenKhach_Moi, SDT_Moi;
+                
+                auto it_ban = banan.end();
+                while(it_ban == banan.end()){
+                    cout << "\nNhap So Ban khach muon dat (Nhan 0 de huy): "; cin >> banChon;
+                    if(banChon == 0) break;
+                    for(auto it = banan.begin(); it != banan.end(); it++){
+                        if(it->getSoBan() == banChon){
+                            it_ban = it;
+                            break;
+                        }
+                    }
+                    if(it_ban == banan.end()){
+                        cout <<"So ban khong ton tai! Vui long nhap lai!" << endl;
+                    }
+                    else break;
+                }
+                if(banChon == 0) break;
+
+                cout << "Nhap Gio khach den (hh:mm): "; cin >> GioDat_Moi;
+                int pos = GioDat_Moi.find(':');
+                while(pos == string::npos){
+                    cout <<"Nhap sai dinh dang thoi gian. Vui long nhap lai (hh:mm): ";
+                    cin >> GioDat_Moi;
+                    pos = GioDat_Moi.find(':');
+                }
+                
+                int GioMoi_Vao = timeToMinutes(GioDat_Moi);
+                int GioMoi_Ra = GioMoi_Vao + 150;
+                if(GioMoi_Vao < GioMoCua || GioMoi_Ra > GioDongCua) {
+                    cout << RED << "Gio dat nam ngoai thoi gian hoat dong (17:00 - 23:00) hoac khach ngoi qua gio dong cua!" << RESET << endl;
+                    system("pause");
+                    break;
+                }
+
+                bool hopLe = true;
+                vector<ThongTinDatBan> DSKiemTra = it_ban->getdsGioDat();
+                for(int i = 0; i < DSKiemTra.size(); i++){
+                    int GioCu_Vao = timeToMinutes(DSKiemTra[i].GioDatBan);
+                    int GioCu_Ra = GioCu_Vao + 150;
+
+                    if(GioMoi_Vao < GioCu_Ra && GioMoi_Ra > GioCu_Vao){
+                        hopLe = false;
+                        break;
+                    }
+                }
+
+                if(hopLe == false){
+                    cout << RED << "Khung gio nay bi trung voi khach khac! Vui long chon gio/ban khac." << RESET << endl;
+                }
+                else {
+                    cout << "Nhap Ten khach hang: "; cin.ignore(); getline(cin, TenKhach_Moi);
+                    cout << "Nhap So dien thoai: "; cin >> SDT_Moi;
+
+                    ThongTinDatBan khach_moi;
+                    khach_moi.GioDatBan = GioDat_Moi;
+                    khach_moi.TenKhachHang = TenKhach_Moi;
+                    khach_moi.SDT = SDT_Moi;
+
+                    it_ban->themKhachDatTruoc(khach_moi);
+                    ghifileBanAn(banan);
+                    cout << GREEN << "------ DA DAT BAN THANH CONG! ------" << RESET << endl;
+                }
+                system("pause");
+                break;
+            }
+            case 3:{
+                system("cls");
+                int SoBan;
+                cout <<"Nhap so ban ma ban muon chinh sua: "; cin >> SoBan;
+                bool check = false;
+                for(auto it = banan.begin(); it != banan.end(); it++){
+                    if(it->getSoBan() == SoBan){
+                        int trangthai;
+                        cout <<"Nhap trang thai ban muon cap nhat cho Ban so " << SoBan <<": (1.Trong, 2. Dang Co Khach, 0. Huy/Quay lai) "; cin >> trangthai;
+                        if(trangthai == 0){
+                            cout <<"----- CAP NHAT TRANG THAI KHONG THANH CONG! -----\n";
+                            break;
+                        }
+                        it->setTrangThai((State)trangthai);
+                        check = true;
+                    }
+                }
+                while(!check){
+                    cout <<"So ban khong ton tai!" << endl;
+                    cout <<"Vui long nhap lai so ban (nhap 0 de huy): "; cin >> SoBan;
+                    if(SoBan == 0) break;
+
+                    for(auto it = banan.begin(); it != banan.end(); it++){
+                        if(it->getSoBan() == SoBan){
+                            int trangthai;
+                            cout <<"Nhap trang thai ban muon cap nhat cho Ban so " << SoBan <<": (1.Trong, 2. Dang Co Khach, 0. Huy/Quay lai) "; cin >> trangthai;
+                            if(trangthai == 0){
+                                cout <<"----- CAP NHAT TRANG THAI KHONG THANH CONG! -----\n";
+                                break;
+                            }
+                            it->setTrangThai((State)trangthai);
+                            check = true;
+                        }
+                    }
+                }
+                ghifileBanAn(banan); // Lưu file sau khi cập nhật
+                system("pause");
+                break;
+            }
         }
     }
 }
@@ -918,20 +1120,6 @@ int main(){
     vector<NhanVien> nv; docfileNV(nv);
     vector<QuanLy> ql; docfileQL(ql);
     vector<MonAn> thucdon; docfileMonAn(thucdon);
-    firstdisplay();
-    int k;
-    do{
-            cout<<"                                     NHAP LUA CHON CUA BAN (1 HOAC 2 HOAC 3): ";
-            cin>>k;
-    }while(k!=1 && k!=2 && k!=3);
-    if(k==1){
-        dangnhap(kh,nv,ql);
-    }
-    if(k==2){
-        dangky(kh, nv, ql);
-    }
-    if(k==3){
-        return 0;
-    }
-    return 0;
+    vector<BanAn> banan;
+    quanlyBanAn(banan);
 }

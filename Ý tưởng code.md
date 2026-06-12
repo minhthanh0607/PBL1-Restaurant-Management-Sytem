@@ -53,6 +53,7 @@
 
 
 
+
     Bach:
         ghifileKHACHHANG
         ghifileNHANVIEN
@@ -62,3 +63,4 @@
         docfileNV
         docfileQL
     * Sửa lại, chỉ đọc file khi bắt đầu hàm main. Không đọc file ở trong các hàm
+    * Làm thêm hàm setup bàn, kiểu thêm bàn, chỉnh sửa sức chứa, hoặc xóa bàn
