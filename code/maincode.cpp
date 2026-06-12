@@ -414,6 +414,33 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
     }
     if(k==2){
         NhanVien nv_temp;
+        bool check = false;
+        int n = 0;
+        do{
+            cout <<"Vui long nhap ma xac thuc (nhap 'x' de thoat): "; string maxacthuc;
+            cin >> maxacthuc;
+            if(maxacthuc == "NV2026"){
+                check = true;
+            }
+            else if(maxacthuc == "x"){
+                cout <<"Dang ky that bai." << endl;
+                return -1;
+            }
+            else{
+                cout <<"Ma xac thuc khong chinh xac!!! Vui long nhap lai." << endl;
+                n++;
+                cout <<"Ban chi con " << 3 - n << " lan thu!!!" << endl;
+                if(n >= 3){
+                    int thoi_gian_khoa = 10;
+                    cout <<"Ban da nhap sai qua nhieu lan" << endl;
+                    for(int i = thoi_gian_khoa; i >= 0; i--){
+                        cout <<"\rVui long thu lai sau: " << i << " giay..." << flush;
+                        this_thread::sleep_for(seconds(1));
+                    }
+                    n = 0;
+                }
+            }
+        }while(check == false);
         if(nv.size() == 0) {
             long long t = 200000;
             nv_temp.setuID(t);
