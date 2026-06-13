@@ -45,6 +45,7 @@ DONE        +Thêm/xóa món ăn, đổi giá
     * Có thể thêm loại bàn ăn VIP PRO
     * Khi order hệ thống sẽ cập nhập độ ưu tiên cho bàn gọi món trước
     ** Nếu gán cho mỗi khách hàng là mỗi id (thêm khách thì id + 1). Rứa nếu tới 199999 ròi thì răn
+     ** Mật khẩu xác nhận để đăng kí tài khoản dành cho NV và QL là NV2026
     Bach:
         ghifileKHACHHANG
         ghifileNHANVIEN
