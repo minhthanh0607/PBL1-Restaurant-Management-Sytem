@@ -11,3 +11,4 @@
 301| Panacotta |40000
 302| Cream Brulee |50000
 303| Lava Chocolate Cake |60000
+304|Dua Hau|15000
