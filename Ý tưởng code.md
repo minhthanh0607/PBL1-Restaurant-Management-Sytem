@@ -57,7 +57,7 @@ DONE        +Thêm/xóa món ăn, đổi giá
         goimon
     * Sửa lại, chỉ đọc file khi bắt đầu hàm main. Không đọc file ở trong các hàm
     * Làm thêm hàm setup bàn, kiểu thêm bàn, chỉnh sửa sức chứa, hoặc xóa bàn
-
+    ** Mật khẩu xác nhận để đăng kí tài khoản dành cho NV và QL là NV2026
 -đang làm chức năng gọi món cho bàn nào đó của nhân viên quản lý, sau đó thanh toán, sau khi thanh toán xong thì xóa hết các món mà bàn đã chọn để khách sau vô
 -override ham thong tin
 -LÀM ĐỦ 4 CHỨC NĂNG CỦA OOP
