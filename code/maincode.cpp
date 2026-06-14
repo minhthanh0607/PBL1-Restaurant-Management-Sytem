@@ -1651,8 +1651,6 @@ void xuatHoaDonRaFile(vector<BanAn> &DSban) {
     }
 
     cout << "Nhap so ban muon thanh toan (1-20): ";
-    
-    int soban;
     auto it_ban = DSban.end();
     while(it_ban == DSban.end()){
         cout <<"\nKhach hang ngoi ban nao? (Nhap so ban, Nhan 0 de huy): "; cin >> soban;

@@ -1,6 +1,7 @@
 100| Hoi |80000
 101| Toi |70000
 102| Khoai Tay Chien |50000
+103|Khoai lang|20000
 200| Mam |100000
 201| Steak |150000
 202| Nghien |70000
