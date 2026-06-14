@@ -1991,7 +1991,7 @@ int main(){
                 displayChucNangQL(ql_current);
                 cout<<"                                     NHAP LUA CHON CUA BAN (1-7): ";
                 cin>>n;
-                while(!(n>=1 && n<=6)){
+                while(!(n>=1 && n<=7)){
                     cout<<"                                   --LUA CHON KHONG HOP LE. VUI LONG NHAP LAI--";
                     cout<<"                                     NHAP LUA CHON CUA BAN (1-7): ";
                     cin>>n;
