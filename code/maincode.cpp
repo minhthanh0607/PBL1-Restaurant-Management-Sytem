@@ -1571,23 +1571,21 @@ void chinhsuaBanAn(vector<BanAn> &banan){
 void goiMon(vector<BanAn> &DSban, const vector<MonAn> &thucdon){
     int soban;
     cout << "\n--------------- CHUC NANG GOI MON ---------------\n";
-    
-    if(DSban.empty()) {
-        for(int i = 1; i <= 20; i++){
-            BanAn ban;
-            ban.setSoBan(i);
-            ban.setTrangThai(Trong);
-            DSban.push_back(ban);
+    auto it_ban = DSban.end();
+    while(it_ban == DSban.end()){
+        cout << "Nhap so ban muon goi mon (Nhan 0 de huy): "; cin >> soban;
+        if (soban == 0) return;
+        for(auto it = DSban.begin(); it != DSban.end(); it++){
+            if(it->getSoBan() == soban){
+                it_ban = it;
+                break;
+            }
         }
+        if(it_ban == DSban.end()) cout << RED << "So ban khong ton tai!" << RESET << endl;
     }
 
-    do{
-        cout << "Nhap so ban muon goi mon (1-20): ";
-        cin >> soban;
-    } while(!(soban>=1 && soban<=20));
-    
-    // Cập nhật trạng thái bàn thành Đang Có Khách
-    DSban[soban-1].setTrangThai(DangCoKhach);
+    it_ban->setTrangThai(DangCoKhach);
+    ghifileBanAn(DSban);
     
     // Hiển thị Menu 
     hienthiMenu(thucdon);
@@ -1788,7 +1786,7 @@ void xuatHoaDonRaFile(vector<BanAn> &DSban) {
     
     fileOut.close();
     banChon.donBan();
-    
+    ghifileBanAn(DSban);
     cout << "\n=> Da thanh toan va in hoa don ra file [" << tenFile << "] thanh cong!\n";
     cout << "=> Ban so " << soban << " da duoc don dep ve trang thai TRONG.\n";
 }
@@ -1826,7 +1824,8 @@ void displayChucNangQL(QuanLy ql){
     cout<<"                              |                               4.Thanh toan & xuat hoa don                          |"<<endl;
     cout<<"                              |                               5.Quan ly thuc don                                   |"<<endl;
     cout<<"                              |                               6.Doi mat khau                                       |"<<endl;
-    cout<<"                              |                               7.Dang xuat                                          |"<<endl;
+    cout<<"                              |                               7.Chinh sua ban an                                   |"<<endl;
+    cout<<"                              |                               8.Dang xuat                                          |"<<endl;
     cout<<"                              +------------------------------------------------------------------------------------+"<<endl;
 }
 
@@ -1989,11 +1988,11 @@ int main(){
             }
             do{
                 displayChucNangQL(ql_current);
-                cout<<"                                     NHAP LUA CHON CUA BAN (1-7): ";
+                cout<<"                                     NHAP LUA CHON CUA BAN (1-8): ";
                 cin>>n;
-                while(!(n>=1 && n<=7)){
+                while(!(n>=1 && n<=8)){
                     cout<<"                                   --LUA CHON KHONG HOP LE. VUI LONG NHAP LAI--";
-                    cout<<"                                     NHAP LUA CHON CUA BAN (1-7): ";
+                    cout<<"                                     NHAP LUA CHON CUA BAN (1-8): ";
                     cin>>n;
                 }
                 switch(n){
@@ -2035,11 +2034,17 @@ int main(){
                         getch();
                         break;
                     case 7:
+                        cout <<endl;
+                        chinhsuaBanAn(DSban);
+                        cout<<endl<<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..." <<endl;
+                        getch();
+                        break;
+                    case 8:
                         cout<<"\n                             ----------------------DANG XUAT THANH CONG-----------------------\n";
                         system("pause");
                         break;
                 }
-            }while(n!=7);
+            }while(n!=8);
         }
     }while(true);
     return 0;
