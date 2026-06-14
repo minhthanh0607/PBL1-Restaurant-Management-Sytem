@@ -65,6 +65,8 @@ DONE        +Thêm/xóa món ăn, đổi giá
 -override ham thong tin
 -LÀM ĐỦ 4 CHỨC NĂNG CỦA OOP
 
-*xếp lại vị trí của đổi mật khẩu, đổi mật khẩu nếu nhấn enter bị lỗi (bắt phải nhấn thêm 1 lần nữa mới được).
-*chinh lai scale quan li ban an, goi mon
-*Loi huy trong lam hoa don
+chinrh lai display menu
+chao Ken bi loi
+Ten - Id lech so voi chuc nang quan li
+chinh lai quan li ban an
+mat khau phai nhan 2 lan moiw thoat duoc (nhan enter xong phai nhan 1 nut nao do nua)
