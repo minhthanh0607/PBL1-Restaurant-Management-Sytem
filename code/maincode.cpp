@@ -1427,8 +1427,9 @@ void xuatHoaDonRaFile(vector<BanAn> &DSban) {
     cout << "=> Ban so " << soban << " da duoc don dep ve trang thai TRONG.\n";
 }
 
-void displayChucNangKH(){
+void displayChucNangKH(KhachHang kh){
     system("cls");
+    cout<<"                                                            "<<kh.getTen()<<"-"<<kh.getuID()<<endl;
     cout<<"                              +---------------------------------CHUC NANG KHACH HANG-------------------------------+"<<endl;
     cout<<"                              |                               1.Hien thi MENU                                      |"<<endl;
     cout<<"                              |                               2.Doi mat khau                                       |"<<endl;
@@ -1436,8 +1437,9 @@ void displayChucNangKH(){
     cout<<"                              +------------------------------------------------------------------------------------+"<<endl;
 }
 
-void displayChucNangNV(){
+void displayChucNangNV(NhanVien nv){
     system("cls");
+    cout<<"                                                            "<<nv.getTen()<<"-"<<nv.getuID()<<endl;
     cout<<"                              +---------------------------------CHUC NANG NHAN VIEN--------------------------------+"<<endl;
     cout<<"                              |                               1.Hien thi MENU                                      |"<<endl;
     cout<<"                              |                               2.Quan ly ban an                                     |"<<endl;
@@ -1448,8 +1450,9 @@ void displayChucNangNV(){
     cout<<"                              +------------------------------------------------------------------------------------+"<<endl;
 }
 
-void displayChucNangQL(){
+void displayChucNangQL(QuanLy ql){
     system("cls");
+    cout<<"                                                            "<<ql.getTen()<<"-"<<ql.getuID()<<endl;
     cout<<"                              +---------------------------------CHUC NANG QUAN LY----------------------------------+"<<endl;
     cout<<"                              |                               1.Hien thi MENU                                      |"<<endl;
     cout<<"                              |                               2.Quan ly ban an                                     |"<<endl;
@@ -1504,6 +1507,7 @@ int main(){
             system("pause");
             return 0;
         }
+        this_thread::sleep_for(seconds(3));
         if(login_id>=300000){ //khach hang
             int n;
             int index_kh=-1;
@@ -1516,7 +1520,7 @@ int main(){
                 }
             }
             do{
-                displayChucNangKH();
+                displayChucNangKH(kh_current);
                 cout<<"                                     NHAP LUA CHON CUA BAN (1-3): ";
                 cin>>n;
                 while(!(n>=1 && n<=3)){
@@ -1558,7 +1562,7 @@ int main(){
                 }
             }
             do{
-                displayChucNangNV();
+                displayChucNangNV(nv_current);
                 cout<<"                                     NHAP LUA CHON CUA BAN (1-6): ";
                 cin>>n;
                 while(!(n>=1 && n<=6)){
@@ -1618,7 +1622,7 @@ int main(){
                 }
             }
             do{
-                displayChucNangQL();
+                displayChucNangQL(ql_current);
                 cout<<"                                     NHAP LUA CHON CUA BAN (1-7): ";
                 cin>>n;
                 while(!(n>=1 && n<=6)){
