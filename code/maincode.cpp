@@ -634,7 +634,7 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
             }
             else if(maxacthuc == "x"){
                 cout << PAD << RED <<"Dang ky that bai." << RESET << endl;
-                return -1;
+                return 0;
             }
             else{
                 cout << PAD << RED <<"Ma xac thuc khong chinh xac!!! Vui long nhap lai." << RESET << endl;
@@ -694,7 +694,7 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
             }
             else if(maxacthuc == "x"){
                 cout << PAD << RED <<"Dang ky that bai." << RESET << endl;
-                return -1;
+                return 0;
             }
             else{
                 cout << PAD << RED <<"Ma xac thuc khong chinh xac!!! Vui long nhap lai." << RESET << endl;
@@ -915,6 +915,7 @@ bool ghifileMonAn(vector<MonAn> &thucdon){
 
 void firstdisplay(){
     // Khung WELCOME
+    system("cls");
     cout << PAD << LINE << endl;
     cout << PAD << "|                              -WELCOME-                             |\n";
     cout << PAD << "|                                                                    |\n";
@@ -1002,21 +1003,23 @@ void quanlithucdon(vector<MonAn> &thucdon){
     
     while(choice != 0 && choice != 1 && choice != 2){
         cout << PAD << RED << "Lua chon khong hop le. Vui long nhap lai!" << RESET << endl;
-        cout << PAD << "NHAP LUA CHON CUA BAN: "; cin >> choice;
+        cout << PAD << "NHAP LUA CHON CUA BAN: "; cin >> n;
     }
     while(n != 0){
         switch(choice){
             case 1:{
                 system("cls");
-                cout << PAD << "---------------- Them Mon An Vao Thuc Don ----------------" << endl;
-                cout << PAD << "-------------------- Chon Loai Mon An --------------------" << endl;
-                cout << PAD << "1. Khai vi" << endl;
-                cout << PAD << "2. Mon chinh" << endl;
-                cout << PAD << "3. Trang mieng" << endl;
-                cout << PAD << setfill('-') << setw(58) << "-" << endl;
-                cout << PAD << "0. Huy / Quay lai" << setfill(' ') << endl;
+                cout << PAD << LINE << endl;
+                cout << PAD << "|                      THEM MON AN VAO THUC DON                      |\n";
+                cout << PAD << "|                          CHON LOAI MON AN                          |\n";
+                cout << PAD << "|                       1. Khai vi                                   |\n";
+                cout << PAD << "|                       2. Mon chinh                                 |\n";
+                cout << PAD << "|                       3. Trang mieng                               |\n";
+                cout << PAD << "|                       0. Huy / Quay lai                            |\n";
+                cout << PAD << LINE << endl;
                 cout << PAD << "NHAP LUA CHON CUA BAN: "; cin >> n;
                 if (n == 0) break; 
+
                 while (n < 1 || n > 3) {
                     cout << PAD << RED << "Lua Chon Khong Hop Le. Vui Long Nhap Lai!" << RESET << endl;
                     cout << PAD << "NHAP LUA CHON CUA BAN: ";
@@ -1207,10 +1210,10 @@ void quanlyBanAn(vector<BanAn> &banan){
                 int ThoiGianVao = timeToMinutes(getRealTime());
                 int ThoiGianRa = ThoiGianVao + 150;
                 cout << PAD << "Hien tai la: " << getRealTime() << endl;
-                cout << PAD << DASH << endl;
-                cout << PAD << "                       XEP BAN TAI CHO                              \n";
-                cout << PAD << DASH << endl;
-                cout << PAD << "--------------- Danh Sach Ban An Con Trong --------------\n";
+                cout << PAD << LINE << endl;
+                cout << PAD << "|                          XEP BAN TAI CHO                           |\n";
+                cout << PAD << "|                    Danh Sach Ban An Con Trong                      |\n";
+                cout << PAD << LINE << endl;
                 for(auto it = banan.begin(); it != banan.end(); it++){
                     if(it->getTrangThai() == 1){
                         bool hopLe = true;
@@ -1261,9 +1264,9 @@ void quanlyBanAn(vector<BanAn> &banan){
             }
             case 2:{
                 system("cls");
-                cout << PAD << DASH << endl;
-                cout << PAD << "                   NHAN LICH DAT BAN TRONG NGAY                     \n";
-                cout << PAD << DASH << endl;
+                cout << PAD << LINE << endl;
+                cout << PAD << "|                    NHAN LICH DAT BAN TRONG NGAY                    |\n";
+                cout << PAD << LINE << endl;
                 cout << PAD << left << setw(22) << "SO BAN (SUC CHUA)" << "| KHUNG GIO CON TRONG (17:00 -> 23:00)" << endl;
                 cout << PAD << setfill('-') << setw(70) << "-" << setfill(' ') << endl;
                 
@@ -1774,9 +1777,10 @@ void goiMon(vector<BanAn> &DSban, const vector<MonAn> &thucdon){
 
 void xuatHoaDonRaFile(vector<BanAn> &DSban) {
     int soban;
-    cout << "\n" << PAD << DASH << endl;
-    cout << PAD << "                    THANH TOAN VA XUAT BILL                         \n";
-    cout << PAD << DASH << endl;
+    system("cls"); // Thêm cái ni để xóa màn hình cho gọn gàng
+    cout << PAD << LINE << endl;
+    cout << PAD << "|                      THANH TOAN VA XUAT BILL                       |\n";
+    cout << PAD << LINE << endl;
     
     if(DSban.empty()) {
         cout << PAD << "=> He thong chua co du lieu ban an!\n";
@@ -1909,6 +1913,11 @@ void xuatHoaDonRaFile(vector<BanAn> &DSban) {
             << right << setw(17) << formatMoney(dh.getTongGiaTien()) + "d" << "\n";
     fileOut << PAD << setfill('=') << setw(width) << "" << endl;
     fileOut << setfill(' ');
+    fileOut << PAD << "           THONG TIN CHUYEN KHOAN (MB BANK)         \n";
+    fileOut << PAD << "      1. 0918815563 - NGUYEN MINH THANH             \n";
+    fileOut << PAD << "      2. 0915074881 - VO QUANG BACH                 \n";
+    fileOut << PAD << setfill('-') << setw(width) << "" << endl;
+    fileOut << setfill(' ');
     fileOut << PAD << "          CAM ON QUY KHACH VA HEN GAP LAI!          \n";
     fileOut << PAD << setfill('=') << setw(width) << "" << endl;
     
@@ -1978,7 +1987,7 @@ int main(){
     if(docfileBanAn(DSban)){
         cout<<"Doc file ban an thanh cong!\n";
     } else cout<<"KHONG DOC DUOC FILE BAN AN";
-    
+    system("pause");
     long long login_id;
     do{
         firstdisplay();
