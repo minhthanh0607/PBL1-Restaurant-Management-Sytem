@@ -1796,8 +1796,10 @@ void xuatHoaDonRaFile(vector<BanAn> &DSban) {
         banChon.donBan(); 
         return;
     }
-
-    string tenFile = "HoaDon_Ban_" + to_string(soban) + " - " + getRealTime() + ".txt";
+    string thoigian=getRealTime();
+    int pos = thoigian.find(":");
+    thoigian[pos]='-';
+    string tenFile = "HoaDon_Ban_" + to_string(soban) + " - " + thoigian + ".txt";
     ofstream fileOut;
     fileOut.open(tenFile, ios::out);
 
