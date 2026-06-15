@@ -1958,11 +1958,26 @@ void displayChucNangQL(QuanLy ql){
 }
 
 int main(){
-    vector<KhachHang> kh; docfileKH(kh);
-    vector<NhanVien> nv; docfileNV(nv);
-    vector<QuanLy> ql; docfileQL(ql);
-    vector<MonAn> thucdon; docfileMonAn(thucdon);
-    vector<BanAn> DSban; docfileBanAn(DSban);
+    vector<KhachHang> kh;
+    if(docfileKH(kh)){
+        cout<<"Doc file khach hang thanh cong!\n";
+    } else cout<<"KHONG DOC DUOC FILE KHACH HANG";
+    vector<NhanVien> nv;
+    if(docfileNV(nv)){
+        cout<<"Doc file nhan vien thanh cong!\n";
+    } else cout<<"KHONG DOC DUOC FILE NHAN VIEN";
+    vector<QuanLy> ql;
+    if(docfileQL(ql)){
+        cout<<"Doc file quan ly thanh cong!\n";
+    } else cout<<"KHONG DOC DUOC FILE QUAN LY";
+    vector<MonAn> thucdon;
+    if(docfileMonAn(thucdon)){
+        cout<<"Doc file thuc don thanh cong!\n";
+    } else cout<<"KHONG DOC DUOC FILE THUC DON";
+    vector<BanAn> DSban;
+    if(docfileBanAn(DSban)){
+        cout<<"Doc file ban an thanh cong!\n";
+    } else cout<<"KHONG DOC DUOC FILE BAN AN";
     
     long long login_id;
     do{
