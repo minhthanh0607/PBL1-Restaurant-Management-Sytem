@@ -97,6 +97,7 @@ class people{
             else cout <<"Nu" << endl;
             cout << PAD << left << setw(30) << "5. So dien thoai: " << phone << endl;
         }
+        virtual void hienThiVaiTro() = 0; // tính trừu tượng
         void doimatkhau(){
             cout << PAD << LINE << endl;
             cout << PAD << "|                            DOI MAT KHAU                            |\n";
@@ -170,6 +171,9 @@ class KhachHang : public people{
             diem = kh1.diem;
             return *this;
         }
+        void hienThiVaiTro() override {
+            cout << "Vai tro: Khach Hang" << endl;
+        }
         void thongtin() override{
             people::thongtin();
             cout << PAD << left << setw(30) << "6. So diem tich luy: " << diem << endl;
@@ -192,6 +196,9 @@ class NhanVien : public people{
             LuongCoBan = kh1.LuongCoBan;
             return *this;
         }
+        void hienThiVaiTro() override {
+            cout << "Vai tro: Nhan Vien" << endl;
+        }
         void thongtin() override{
             people::thongtin();
             cout << PAD << left << setw(30) <<"6. Luong co ban: " << LuongCoBan << endl;
@@ -212,6 +219,9 @@ class QuanLy : public people{
             phone = kh1.phone;
             LuongCung = kh1.LuongCung;
             return *this;
+        }
+        void hienThiVaiTro() override {
+            cout << "Vai tro: Quan Ly" << endl;
         }
         void thongtin() override{
             people::thongtin();
