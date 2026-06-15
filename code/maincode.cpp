@@ -546,7 +546,6 @@ bool ghifileKHACHHANG(KhachHang &kh){
     } else {
         return false;
     }
-    out.close();
     return true;
 }
 
@@ -561,7 +560,6 @@ bool ghifileNHANVIEN(NhanVien &nv){
     } else {
         return false;
     }
-    out.close();
     return true;
 }
 
@@ -576,7 +574,6 @@ bool ghifileQUANLY(QuanLy &ql){
     } else {
         return false;
     }
-    out.close();
     return true;
 }
 
