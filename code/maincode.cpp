@@ -183,8 +183,6 @@ class KhachHang : public people{
 class NhanVien : public people{
     private:
         float LuongCoBan;
-        int SoCaLamViec;
-        bool TrangThaiLamViec;
     public:
         friend istream& operator >>(istream&, NhanVien& khac);
         NhanVien& operator =(const NhanVien& kh1){
@@ -202,7 +200,6 @@ class NhanVien : public people{
         void thongtin() override{
             people::thongtin();
             cout << PAD << left << setw(30) <<"6. Luong co ban: " << LuongCoBan << endl;
-            cout << PAD << left << setw(30) <<"7. So ca lam viec: " << SoCaLamViec << endl;
         }
 };
 
@@ -283,7 +280,7 @@ class MonAn{
         string getTenMon() const{
             return TenMon;
         }
-        long long getGiaTien() const    {
+        long long getGiaTien() const{
             return GiaTien;
         }
 };
@@ -385,11 +382,11 @@ long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vecto
                 if(id == nhanvien[i].getuID() && nhanvien[i].checkMK(pw) == true){
                     
                     // --- ĐOẠN CODE DỌN RÁC SAU TÊN CỰC DỄ HIỂU ---
-                    string ten_sach = nhanvien[i].getTen();
-                    while (!ten_sach.empty() && (ten_sach.back() == ' ' || ten_sach.back() == '\r' || ten_sach.back() == '\n')) {
-                        ten_sach.pop_back(); // Cắt bỏ từng ký tự rác ở đuôi
+                    string ten = nhanvien[i].getTen();
+                    while (!ten.empty() && (ten.back() == ' ' || ten.back() == '\r' || ten.back() == '\n')) {
+                        ten.pop_back(); // Cắt bỏ từng ký tự rác ở đuôi
                     }
-                    cout << PAD << GREEN << "------------------- Chao " << ten_sach << " -------------------" << RESET << endl;
+                    cout << PAD << GREEN << "------------------- Chao " << ten << " -------------------" << RESET << endl;
                     // ---------------------------------------------
                     
                     cout << PAD; system("pause");
@@ -410,11 +407,11 @@ long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vecto
                             pw = nhapMK();
                             if(pw == "x") return 0;
                             else if(nhanvien[i].checkMK(pw) == true){
-                                string ten_sach = nhanvien[i].getTen();
-                                while (!ten_sach.empty() && (ten_sach.back() == ' ' || ten_sach.back() == '\r' || ten_sach.back() == '\n')) {
-                                    ten_sach.pop_back();
+                                string ten = nhanvien[i].getTen();
+                                while (!ten.empty() && (ten.back() == ' ' || ten.back() == '\r' || ten.back() == '\n')) {
+                                    ten.pop_back();
                                 }
-                                cout << PAD << GREEN << "------------------- Chao " << ten_sach << " -------------------" << RESET << endl;
+                                cout << PAD << GREEN << "------------------- Chao " << ten << " -------------------" << RESET << endl;
                                 cout << PAD; system("pause");
                                 return id;
                             }
@@ -422,11 +419,11 @@ long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vecto
                         cout << PAD << RED << "Sai mat khau!!! Ban chi con " << k <<" lan thu!!!" << RESET << endl;
                         cout << PAD << "Moi ban nhap lai mat khau: "; pw = nhapMK();
                     }
-                    string ten_sach = nhanvien[i].getTen();
-                    while (!ten_sach.empty() && (ten_sach.back() == ' ' || ten_sach.back() == '\r' || ten_sach.back() == '\n')) {
-                        ten_sach.pop_back();
+                    string ten = nhanvien[i].getTen();
+                    while (!ten.empty() && (ten.back() == ' ' || ten.back() == '\r' || ten.back() == '\n')) {
+                        ten.pop_back();
                     }
-                    cout << PAD << GREEN << "------------------- Chao " << ten_sach << " -------------------" << RESET << endl;
+                    cout << PAD << GREEN << "------------------- Chao " << ten << " -------------------" << RESET << endl;
                     cout << PAD; system("pause");
                     return id;
                 }
@@ -436,11 +433,11 @@ long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vecto
         else if(id >= 100000 && id <= 199999){
             for(int i = 0; i < quanly.size(); i++){
                 if(id == quanly[i].getuID() && quanly[i].checkMK(pw)){
-                    string ten_sach = quanly[i].getTen();
-                    while (!ten_sach.empty() && (ten_sach.back() == ' ' || ten_sach.back() == '\r' || ten_sach.back() == '\n')) {
-                        ten_sach.pop_back();
+                    string ten = quanly[i].getTen();
+                    while (!ten.empty() && (ten.back() == ' ' || ten.back() == '\r' || ten.back() == '\n')) {
+                        ten.pop_back();
                     }
-                    cout << PAD << GREEN << "------------------- Chao " << ten_sach << " -------------------" << RESET << endl;
+                    cout << PAD << GREEN << "------------------- Chao " << ten << " -------------------" << RESET << endl;
                     cout << PAD; system("pause");
                     return id;
                 }
@@ -459,11 +456,11 @@ long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vecto
                             pw = nhapMK();
                             if(pw == "x") return 0;
                             else if(quanly[i].checkMK(pw) == true){
-                                string ten_sach = quanly[i].getTen();
-                                while (!ten_sach.empty() && (ten_sach.back() == ' ' || ten_sach.back() == '\r' || ten_sach.back() == '\n')) {
-                                    ten_sach.pop_back();
+                                string ten = quanly[i].getTen();
+                                while (!ten.empty() && (ten.back() == ' ' || ten.back() == '\r' || ten.back() == '\n')) {
+                                    ten.pop_back();
                                 }
-                                cout << PAD << GREEN << "------------------- Chao " << ten_sach << " -------------------" << RESET << endl;
+                                cout << PAD << GREEN << "------------------- Chao " << ten << " -------------------" << RESET << endl;
                                 cout << PAD; system("pause");
                                 return id;
                             }
@@ -471,11 +468,11 @@ long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vecto
                         cout << PAD << RED << "Sai mat khau!!! Ban chi con " << k <<" lan thu!!!" << RESET << endl;
                         cout << PAD << "Moi ban nhap lai mat khau: "; pw = nhapMK();
                     }
-                    string ten_sach = quanly[i].getTen();
-                    while (!ten_sach.empty() && (ten_sach.back() == ' ' || ten_sach.back() == '\r' || ten_sach.back() == '\n')) {
-                        ten_sach.pop_back();
+                    string ten = quanly[i].getTen();
+                    while (!ten.empty() && (ten.back() == ' ' || ten.back() == '\r' || ten.back() == '\n')) {
+                        ten.pop_back();
                     }
-                    cout << PAD << GREEN << "------------------- Chao " << ten_sach << " -------------------" << RESET << endl;
+                    cout << PAD << GREEN << "------------------- Chao " << ten << " -------------------" << RESET << endl;
                     cout << PAD; system("pause");
                     return id;
                 }
@@ -485,11 +482,11 @@ long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vecto
         else if(id >= 300000){
             for(int i = 0; i < khachhang.size(); i++){
                 if(id == khachhang[i].getuID() && khachhang[i].checkMK(pw)){
-                    string ten_sach = khachhang[i].getTen();
-                    while (!ten_sach.empty() && (ten_sach.back() == ' ' || ten_sach.back() == '\r' || ten_sach.back() == '\n')) {
-                        ten_sach.pop_back();
+                    string ten = khachhang[i].getTen();
+                    while (!ten.empty() && (ten.back() == ' ' || ten.back() == '\r' || ten.back() == '\n')) {
+                        ten.pop_back();
                     }
-                    cout << PAD << GREEN << "------------------- Chao " << ten_sach << " -------------------" << RESET << endl;
+                    cout << PAD << GREEN << "------------------- Chao " << ten << " -------------------" << RESET << endl;
                     cout << PAD; system("pause");
                     return id;
                 }
@@ -508,11 +505,11 @@ long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vecto
                             pw = nhapMK();
                             if(pw == "x") return 0;
                             else if(khachhang[i].checkMK(pw) == true){
-                                string ten_sach = khachhang[i].getTen();
-                                while (!ten_sach.empty() && (ten_sach.back() == ' ' || ten_sach.back() == '\r' || ten_sach.back() == '\n')) {
-                                    ten_sach.pop_back();
+                                string ten = khachhang[i].getTen();
+                                while (!ten.empty() && (ten.back() == ' ' || ten.back() == '\r' || ten.back() == '\n')) {
+                                    ten.pop_back();
                                 }
-                                cout << PAD << GREEN << "------------------- Chao " << ten_sach << " -------------------" << RESET << endl;
+                                cout << PAD << GREEN << "------------------- Chao " << ten << " -------------------" << RESET << endl;
                                 cout << PAD; system("pause");
                                 return id;
                             }
@@ -520,11 +517,11 @@ long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vecto
                         cout << PAD << RED << "Sai mat khau!!! Ban chi con " << k <<" lan thu!!!" << RESET << endl;
                         cout << PAD << "Moi ban nhap lai mat khau: "; pw = nhapMK();
                     }
-                    string ten_sach = khachhang[i].getTen();
-                    while (!ten_sach.empty() && (ten_sach.back() == ' ' || ten_sach.back() == '\r' || ten_sach.back() == '\n')) {
-                        ten_sach.pop_back();
+                    string ten = khachhang[i].getTen();
+                    while (!ten.empty() && (ten.back() == ' ' || ten.back() == '\r' || ten.back() == '\n')) {
+                        ten.pop_back();
                     }
-                    cout << PAD << GREEN << "------------------- Chao " << ten_sach << " -------------------" << RESET << endl;
+                    cout << PAD << GREEN << "------------------- Chao " << ten << " -------------------" << RESET << endl;
                     cout << PAD; system("pause");
                     return id;
                 }

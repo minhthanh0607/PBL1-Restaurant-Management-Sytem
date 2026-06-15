@@ -15,6 +15,10 @@ using namespace std::chrono;
 const string RESET = "\033[0m"; // Màu mặc định của hệ thống
 const string RED = "\033[31m";
 const string GREEN = "\033[32m";
+const string PAD = "                              "; // 30 khoảng trắng để canh giữa
+const string LINE = "+--------------------------------------------------------------------+"; // Khung chuẩn 70 chars
+const string DASH = "----------------------------------------------------------------------";
+
 enum Kieugioitinh{Nam = 1, Nu = 2};
 string nhapMK() {
     char ch;
@@ -22,7 +26,7 @@ string nhapMK() {
     while ((ch = _getch()) != '\r') {
         if (ch == '\b') {
             if (password.length() > 0) {
-                password.pop_back(); // Sửa lại có dấu gạch dưới
+                password.pop_back(); 
                 cout << "\b \b";
             }
         } else {
@@ -30,9 +34,10 @@ string nhapMK() {
             cout << "*";
         }
     }
-    cout << endl; // Nhập xong tự động xuống dòng cho màn hình đỡ dính chùm
+    cout << endl; 
     return password;
 }
+
 class people{
     protected:
         string ten;
@@ -81,69 +86,69 @@ class people{
         bool checkMK(string mk){
             return password == mk;
         }
-        friend void hienthiMenu();
         virtual void thongtin(){
-            cout << left << setw(30) << "1. Ho va Ten: " << ten << endl;
-            cout << left << setw(30) << "2. Tuoi: " << tuoi << endl;
-            cout << left << setw(30) << "3. uID: " << uID << endl;
-            cout << left << setw(30) << "4. Gioi tinh: ";
+            cout << PAD << left << setw(30) << "1. Ho va Ten: " << ten << endl;
+            cout << PAD << left << setw(30) << "2. Tuoi: " << tuoi << endl;
+            cout << PAD << left << setw(30) << "3. uID: " << uID << endl;
+            cout << PAD << left << setw(30) << "4. Gioi tinh: ";
             if(gioitinh == Nam){
                 cout <<"Nam" << endl;
             }
             else cout <<"Nu" << endl;
-            cout << left << setw(30) << "5. So dien thoai: " << phone << endl;
+            cout << PAD << left << setw(30) << "5. So dien thoai: " << phone << endl;
         }
+        virtual void hienThiVaiTro() = 0; // tính trừu tượng
         void doimatkhau(){
-            cout <<"-------------------------------DOI MAT KHAU-------------------------------" << endl;
+            cout << PAD << LINE << endl;
+            cout << PAD << "|                            DOI MAT KHAU                            |\n";
+            cout << PAD << LINE << endl;
             string mk;
             int k;
-            cout <<"Ban co chac chan muon doi mat khau khong? (1.Dong y, 2.Khong dong y): "; 
+            cout << PAD << "Ban co chac chan muon doi mat khau khong? (1.Dong y, 2.Khong): "; 
             do{
                 cin >> k;
                 cin.ignore();
                 if(k == 1){
                     int n = 3;
-                    cout <<"Nhap mat khau cu cua ban: "; mk = nhapMK();
+                    cout << PAD << "Nhap mat khau cu cua ban: "; mk = nhapMK();
                     while(mk != this->getMK()){
                         n -= 1;
                         if(n <= 0){
                             int thoi_gian_khoa = 10;
-                            cout <<"Ban da nhap sai qua nhieu lan" << endl;
+                            cout << PAD << RED << "Ban da nhap sai qua nhieu lan" << RESET << endl;
                             for(int i = thoi_gian_khoa; i > 0; i--){
-                                cout <<"\rVui long thu lai sau: " << i << " giay..." << flush;
+                                cout <<"\r" << PAD << "Vui long thu lai sau: " << i << " giay..." << flush;
                                 this_thread::sleep_for(seconds(1));
                             }
                             n = 2;
-                            cout <<"\nDa het thoi gian khoa. Ban co the nhap lai mat khau (Vui long an 'x' de thoat): ";
+                            cout <<"\n" << PAD << "Da het thoi gian khoa. (Nhap 'x' de thoat) | Nhap lai MK: ";
                             getline(cin,mk);
                             if(mk == "x") return;
                         }
-                        cout <<"Mat khau khong chinh xac. Vui long nhap lai (ban con " << n << " lan thu): ";
-                        getline(cin, mk);
+                        cout << PAD << "Sai mat khau! Vui long nhap lai (ban con " << n << " lan thu): ";
+                        getline(cin, mk); // Fix lỗi trôi lệnh ở đây
                     }
                     string mkmoi, mkxacnhan;
-                    cout <<"Nhap mat khau moi: "; mkmoi = nhapMK();
-                    cout <<"Xac nhan lai mat khau moi: "; mkxacnhan = nhapMK();
+                    cout << PAD << "Nhap mat khau moi: "; mkmoi = nhapMK();
+                    cout << PAD << "Xac nhan lai mat khau moi: "; mkxacnhan = nhapMK();
                     if(mkmoi == mkxacnhan){
                         changeMK(mkxacnhan);
                     }
                     else{
                         while(mkmoi != mkxacnhan){
-                            cout <<"Mat khau khong khop. Vui long nhap lai!!!" << endl;
-                            cout <<"Nhap mat khau moi: "; mkmoi = nhapMK();
-                            cout <<"Xac nhan lai mat khau moi: "; mkxacnhan = nhapMK();
+                            cout << PAD << RED << "Mat khau khong khop. Vui long nhap lai!!!" << RESET << endl;
+                            cout << PAD << "Nhap mat khau moi: "; mkmoi = nhapMK();
+                            cout << PAD << "Xac nhan lai mat khau moi: "; mkxacnhan = nhapMK();
                         }
+                        changeMK(mkxacnhan); // Vá lỗi vòng lặp while xong không gán mật khẩu
                     }
-                    cout <<"---------------------DOI MAT KHAU THANH CONG---------------------" <<endl;
+                    cout << PAD << GREEN << "------------------- DOI MAT KHAU THANH CONG ------------------" << RESET <<endl;
                 }
                 else if(k == 2){
-                    cout <<"Vui long an ENTER de quay lai Menu chuc nang!";
-                    getch();
                     return;
                 }
                 else{
-                    cout <<"---------------Thao tac khong hop le----------" << endl;
-                    cout <<"Vui long nhap lai (1.Dong y, 2.Khong dong y): ";
+                    cout << PAD << RED << "Thao tac khong hop le. Vui long nhap lai (1.Dong y, 2.Khong): " << RESET;
                 }
             }while(k != 1 && k != 2);
         }
@@ -156,8 +161,8 @@ class KhachHang : public people{
         int getDiem(){
             return diem;
         }
-        friend istream& operator >>(istream&, KhachHang khac);
-        KhachHang& operator =(const KhachHang kh1){
+        friend istream& operator >>(istream&, KhachHang& khac);
+        KhachHang& operator =(const KhachHang& kh1){
             ten = kh1.ten;
             tuoi = kh1.tuoi;
             uID = kh1.uID;
@@ -166,23 +171,93 @@ class KhachHang : public people{
             diem = kh1.diem;
             return *this;
         }
+        void hienThiVaiTro() override {
+            cout << "Vai tro: Khach Hang" << endl;
+        }
+        void thongtin() override{
+            people::thongtin();
+            cout << PAD << left << setw(30) << "6. So diem tich luy: " << diem << endl;
+        }
 };
 
 class NhanVien : public people{
     private:
         float LuongCoBan;
-        int SoCaLamViec;
-        bool TrangThaiLamViec;
     public:
-
+        friend istream& operator >>(istream&, NhanVien& khac);
+        NhanVien& operator =(const NhanVien& kh1){
+            ten = kh1.ten;
+            tuoi = kh1.tuoi;
+            uID = kh1.uID;
+            gioitinh = kh1.gioitinh;
+            phone = kh1.phone;
+            LuongCoBan = kh1.LuongCoBan;
+            return *this;
+        }
+        void hienThiVaiTro() override {
+            cout << "Vai tro: Nhan Vien" << endl;
+        }
+        void thongtin() override{
+            people::thongtin();
+            cout << PAD << left << setw(30) <<"6. Luong co ban: " << LuongCoBan << endl;
+        }
 };
 
 class QuanLy : public people{
     private:
         float LuongCung;
     public:
-
+        friend istream& operator >>(istream&, QuanLy& khac);
+        QuanLy& operator =(const QuanLy& kh1){
+            ten = kh1.ten;
+            tuoi = kh1.tuoi;
+            uID = kh1.uID;
+            gioitinh = kh1.gioitinh;
+            phone = kh1.phone;
+            LuongCung = kh1.LuongCung;
+            return *this;
+        }
+        void hienThiVaiTro() override {
+            cout << "Vai tro: Quan Ly" << endl;
+        }
+        void thongtin() override{
+            people::thongtin();
+            cout << PAD << left << setw(30) << "6. Luong cung: " << LuongCung << endl;
+        }
 };
+istream& operator >>(istream& in, KhachHang& khac){
+    cout <<"Nhap ho va ten: "; in >> khac.ten;
+    cout <<"Nhap tuoi: "; in >> khac.tuoi;
+    cout <<"Nhap uID: "; in >> khac.uID;
+    int n;
+    cout <<"Nhap gioi tinh: (1. Nam, 2. Nu)"; in >> n;
+    khac.setgioitinh(Kieugioitinh(n));
+    cout <<"Nhap SDT: "; in >> khac.phone;
+    return in;
+}
+istream& operator >>(istream& in, NhanVien& khac){
+    cout <<"Nhap ho va ten: "; in >> khac.ten;
+    cout <<"Nhap tuoi: "; in >> khac.tuoi;
+    cout <<"Nhap uID: "; in >> khac.uID;
+    int n;
+    cout <<"Nhap gioi tinh: (1. Nam, 2. Nu)"; in >> n;
+    khac.setgioitinh(Kieugioitinh(n));
+    cout <<"Nhap SDT: "; in >> khac.phone;
+    cout <<"Nhap luong co ban: "; in >> khac.LuongCoBan;
+    return in;
+}
+istream& operator >>(istream& in, QuanLy& khac){
+    cout <<"Nhap ho va ten: "; in >> khac.ten;
+    cout <<"Nhap tuoi: "; in >> khac.tuoi;
+    cout <<"Nhap uID: "; in >> khac.uID;
+    int n;
+    cout <<"Nhap gioi tinh: (1. Nam, 2. Nu)"; in >> n;
+    khac.setgioitinh(Kieugioitinh(n));
+    cout <<"Nhap SDT: "; in >> khac.phone;
+    cout <<"Nhap luong cung: "; in >> khac.LuongCung;
+    return in;
+}
+
 
 class MonAn{
     private:
@@ -205,7 +280,7 @@ class MonAn{
         string getTenMon() const{
             return TenMon;
         }
-        long long getGiaTien() const    {
+        long long getGiaTien() const{
             return GiaTien;
         }
 };
@@ -282,29 +357,39 @@ class BanAn{
             DHhientai.themMon(mon);
         }
         void donBan() {
-            TrangThai = (State)1;       // chuyển bàn thành trống
-            DHhientai.xoaDonHang();  // vứt bỏ đơn hàng cũ
+            TrangThai = (State)1;       
+            DHhientai.xoaDonHang();  
         }
 };
 
 long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vector<QuanLy> quanly){
-    cout <<"                                      =====================DANG NHAP=====================" << endl;
+    cout << PAD << "----------------------------- DANG NHAP ------------------------------\n";
     long long id;
     string pw;
     int n = 0;
     int k = 3;
     do{
         if(n >= 1){
-            cout <<"Ban nhap thong tin khong chinh xac!!! Moi ban nhap lai:" << endl;
+            cout << PAD << RED << "Thong tin khong chinh xac!!! Moi ban nhap lai:" << RESET << endl;
         }
-        cout <<"Moi ban nhap ID nguoi dung: "; cin >> id;
-            cin.ignore();
-        cout <<"Moi ban nhap mat khau: "; pw = nhapMK();
-        //Nếu id là id của nhân viên => Check nhân viên
+        cout << PAD << "Moi ban nhap ID nguoi dung: "; cin >> id;
+        cin.ignore(10000, '\n');
+        cout << PAD << "Moi ban nhap mat khau: "; pw = nhapMK();
+        
+        //Nhân viên
         if(id >= 200000 && id <= 299999){
             for(int i = 0; i < nhanvien.size(); i++){
                 if(id == nhanvien[i].getuID() && nhanvien[i].checkMK(pw) == true){
-                    cout <<"=============== Chao " << nhanvien[i].getTen() << " ==============" << endl;
+                    
+                    // --- ĐOẠN CODE DỌN RÁC SAU TÊN CỰC DỄ HIỂU ---
+                    string ten = nhanvien[i].getTen();
+                    while (!ten.empty() && (ten.back() == ' ' || ten.back() == '\r' || ten.back() == '\n')) {
+                        ten.pop_back(); // Cắt bỏ từng ký tự rác ở đuôi
+                    }
+                    cout << PAD << GREEN << "------------------- Chao " << ten << " -------------------" << RESET << endl;
+                    // ---------------------------------------------
+                    
+                    cout << PAD; system("pause");
                     return id;
                 }
                 else if(id == nhanvien[i].getuID() && nhanvien[i].checkMK(pw) == false){
@@ -312,34 +397,48 @@ long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vecto
                         k -= 1;
                         if(k <= 0){
                             int thoi_gian_khoa = 10;
-                            cout <<"Ban da nhap sai qua nhieu lan" << endl;
+                            cout << PAD << RED << "Ban da nhap sai qua nhieu lan" << RESET << endl;
                             for(int i = thoi_gian_khoa; i >= 0; i--){
-                                cout <<"\rVui long thu lai sau: " << i << " giay..." << flush;
+                                cout <<"\r" << PAD << "Vui long thu lai sau: " << i << " giay..." << flush;
                                 this_thread::sleep_for(seconds(1));
                             }
                             k = 2;
-                            cout <<"\nDa het thoi gian khoa. Ban co the nhap lai mat khau (Neu muon quay lai Menu dang nhap vui long an 'x'): ";
+                            cout <<"\n" << PAD << "Da het thoi gian khoa. (Nhap 'x' de thoat) | Nhap lai MK: ";
                             pw = nhapMK();
                             if(pw == "x") return 0;
                             else if(nhanvien[i].checkMK(pw) == true){
-                                cout <<"=============== Chao " << nhanvien[i].getTen() << " ==============" << endl;
+                                string ten = nhanvien[i].getTen();
+                                while (!ten.empty() && (ten.back() == ' ' || ten.back() == '\r' || ten.back() == '\n')) {
+                                    ten.pop_back();
+                                }
+                                cout << PAD << GREEN << "------------------- Chao " << ten << " -------------------" << RESET << endl;
+                                cout << PAD; system("pause");
                                 return id;
                             }
                         }
-                        cout <<"Ban da nhap sai mat khau!!! Moi ban nhap lai." << endl;
-                        cout <<"Ban chi con " << k <<" lan thu!!!" << endl;
-                        cout <<"Moi ban nhap lai mat khau: "; pw = nhapMK();
+                        cout << PAD << RED << "Sai mat khau!!! Ban chi con " << k <<" lan thu!!!" << RESET << endl;
+                        cout << PAD << "Moi ban nhap lai mat khau: "; pw = nhapMK();
                     }
-                    cout <<"=============== Chao " << nhanvien[i].getTen() << " ==============" << endl;
+                    string ten = nhanvien[i].getTen();
+                    while (!ten.empty() && (ten.back() == ' ' || ten.back() == '\r' || ten.back() == '\n')) {
+                        ten.pop_back();
+                    }
+                    cout << PAD << GREEN << "------------------- Chao " << ten << " -------------------" << RESET << endl;
+                    cout << PAD; system("pause");
                     return id;
                 }
             }
         }
-        //Nếu id là quản lí => Check quản lí
+        //Quản lý
         else if(id >= 100000 && id <= 199999){
             for(int i = 0; i < quanly.size(); i++){
                 if(id == quanly[i].getuID() && quanly[i].checkMK(pw)){
-                    cout <<"=============== Chao " << quanly[i].getTen() << " ==============" << endl;
+                    string ten = quanly[i].getTen();
+                    while (!ten.empty() && (ten.back() == ' ' || ten.back() == '\r' || ten.back() == '\n')) {
+                        ten.pop_back();
+                    }
+                    cout << PAD << GREEN << "------------------- Chao " << ten << " -------------------" << RESET << endl;
+                    cout << PAD; system("pause");
                     return id;
                 }
                 else if(id == quanly[i].getuID() && quanly[i].checkMK(pw) == false){
@@ -347,34 +446,48 @@ long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vecto
                         k -= 1;
                         if(k <= 0){
                             int thoi_gian_khoa = 10;
-                            cout <<"Ban da nhap sai qua nhieu lan" << endl;
+                            cout << PAD << RED << "Ban da nhap sai qua nhieu lan" << RESET << endl;
                             for(int i = thoi_gian_khoa; i >= 0; i--){
-                                cout <<"\rVui long thu lai sau: " << i << " giay..." << flush;
+                                cout <<"\r" << PAD << "Vui long thu lai sau: " << i << " giay..." << flush;
                                 this_thread::sleep_for(seconds(1));
                             }
                             k = 2;
-                            cout <<"\nDa het thoi gian khoa. Ban co the nhap lai mat khau (Neu muon quay lai Menu dang nhap vui long an 'x'): ";
+                            cout <<"\n" << PAD << "Da het thoi gian khoa. (Nhap 'x' de thoat) | Nhap lai MK: ";
                             pw = nhapMK();
                             if(pw == "x") return 0;
                             else if(quanly[i].checkMK(pw) == true){
-                                cout <<"=============== Chao " << quanly[i].getTen() << " ==============" << endl;
+                                string ten = quanly[i].getTen();
+                                while (!ten.empty() && (ten.back() == ' ' || ten.back() == '\r' || ten.back() == '\n')) {
+                                    ten.pop_back();
+                                }
+                                cout << PAD << GREEN << "------------------- Chao " << ten << " -------------------" << RESET << endl;
+                                cout << PAD; system("pause");
                                 return id;
                             }
                         }
-                        cout <<"Ban da nhap sai mat khau!!! Moi ban nhap lai." << endl;
-                        cout <<"Ban chi con " << k <<" lan thu!!!" << endl;
-                        cout <<"Moi ban nhap lai mat khau: "; pw = nhapMK();
+                        cout << PAD << RED << "Sai mat khau!!! Ban chi con " << k <<" lan thu!!!" << RESET << endl;
+                        cout << PAD << "Moi ban nhap lai mat khau: "; pw = nhapMK();
                     }
-                    cout <<"=============== Chao " << quanly[i].getTen() << " ==============" << endl;
+                    string ten = quanly[i].getTen();
+                    while (!ten.empty() && (ten.back() == ' ' || ten.back() == '\r' || ten.back() == '\n')) {
+                        ten.pop_back();
+                    }
+                    cout << PAD << GREEN << "------------------- Chao " << ten << " -------------------" << RESET << endl;
+                    cout << PAD; system("pause");
                     return id;
                 }
             }
         }
-        //Nếu id của Khách hàng => Check khách hàng
+        //Khách hàng
         else if(id >= 300000){
             for(int i = 0; i < khachhang.size(); i++){
                 if(id == khachhang[i].getuID() && khachhang[i].checkMK(pw)){
-                    cout <<"=============== Chao " << khachhang[i].getTen() << " ==============" << endl;
+                    string ten = khachhang[i].getTen();
+                    while (!ten.empty() && (ten.back() == ' ' || ten.back() == '\r' || ten.back() == '\n')) {
+                        ten.pop_back();
+                    }
+                    cout << PAD << GREEN << "------------------- Chao " << ten << " -------------------" << RESET << endl;
+                    cout << PAD; system("pause");
                     return id;
                 }
                 else if(id == khachhang[i].getuID() && khachhang[i].checkMK(pw) == false){
@@ -382,25 +495,34 @@ long long dangnhap(vector<KhachHang> khachhang, vector<NhanVien> nhanvien, vecto
                         k -= 1;
                         if(k <= 0){
                             int thoi_gian_khoa = 10;
-                            cout <<"Ban da nhap sai qua nhieu lan" << endl;
+                            cout << PAD << RED << "Ban da nhap sai qua nhieu lan" << RESET << endl;
                             for(int i = thoi_gian_khoa; i >= 0; i--){
-                                cout <<"\rVui long thu lai sau: " << i << " giay..." << flush;
+                                cout <<"\r" << PAD << "Vui long thu lai sau: " << i << " giay..." << flush;
                                 this_thread::sleep_for(seconds(1));
                             }
                             k = 2;
-                            cout <<"\nDa het thoi gian khoa. Ban co the nhap lai mat khau (Neu muon quay lai Menu dang nhap vui long an 'x'): ";
+                            cout <<"\n" << PAD << "Da het thoi gian khoa. (Nhap 'x' de thoat) | Nhap lai MK: ";
                             pw = nhapMK();
                             if(pw == "x") return 0;
                             else if(khachhang[i].checkMK(pw) == true){
-                                cout <<"=============== Chao " << khachhang[i].getTen() << " ==============" << endl;
+                                string ten = khachhang[i].getTen();
+                                while (!ten.empty() && (ten.back() == ' ' || ten.back() == '\r' || ten.back() == '\n')) {
+                                    ten.pop_back();
+                                }
+                                cout << PAD << GREEN << "------------------- Chao " << ten << " -------------------" << RESET << endl;
+                                cout << PAD; system("pause");
                                 return id;
                             }
                         }
-                        cout <<"Ban da nhap sai mat khau!!! Moi ban nhap lai." << endl;
-                        cout <<"Ban chi con " << k <<" lan thu!!!" << endl;
-                        cout <<"Moi ban nhap lai mat khau: "; pw = nhapMK();
+                        cout << PAD << RED << "Sai mat khau!!! Ban chi con " << k <<" lan thu!!!" << RESET << endl;
+                        cout << PAD << "Moi ban nhap lai mat khau: "; pw = nhapMK();
                     }
-                    cout <<"=============== Chao " << khachhang[i].getTen() << " ==============" << endl;
+                    string ten = khachhang[i].getTen();
+                    while (!ten.empty() && (ten.back() == ' ' || ten.back() == '\r' || ten.back() == '\n')) {
+                        ten.pop_back();
+                    }
+                    cout << PAD << GREEN << "------------------- Chao " << ten << " -------------------" << RESET << endl;
+                    cout << PAD; system("pause");
                     return id;
                 }
             }
@@ -456,17 +578,20 @@ bool ghifileQUANLY(QuanLy &ql){
 }
 
 long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql){
-    cout<<"                                      ----------------------DANG KI----------------------"<<endl;
-    cout<<"                                      Ban muon dang ky tai khoan :\n";
-    cout<<"                                      1. Khach hang\n";
-    cout<<"                                      2. Nhan vien\n";
-    cout<<"                                      3. Quan ly\n";
+    cout << PAD << LINE << endl;
+    cout << PAD << "|                              DANG KY                               |\n";
+    cout << PAD << "|                    Ban muon dang ky tai khoan:                     |\n";
+    cout << PAD << "|                           1. Khach hang                            |\n";
+    cout << PAD << "|                           2. Nhan vien                             |\n";
+    cout << PAD << "|                           3. Quan ly                               |\n";
+    cout << PAD << LINE << endl;
     int k;string mk;
     do
     {
-        cout<<"Vui long chon 1 hoac 2 hoac 3:";
+        cout << PAD << "NHAP LUA CHON CUA BAN (1-3): ";
         cin>>k; 
     }while(k!=1 && k!=2 && k!=3);
+    
     if(k==1){
         KhachHang kh_temp;
         if(kh.size() == 0) {
@@ -476,26 +601,26 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
             long long t= kh[kh.size()-1].getuID() + 1;
             kh_temp.setuID(t);
         }
-        cout<<"0.ID dang nhap cua ban la:"<<kh_temp.getuID()<<endl;
+        cout<< PAD << "0.ID dang nhap cua ban la: " << GREEN << kh_temp.getuID() << RESET << endl;
         cin.ignore();
-        cout<<"1.Nhap ten nguoi dung: "; string a;
+        cout<< PAD <<"1.Nhap ten nguoi dung: "; string a;
         getline(cin,a); kh_temp.setten(a);
-        cout<<"2.Nhap tuoi: "; int b;
+        cout<< PAD <<"2.Nhap tuoi: "; int b;
         cin >> b; kh_temp.settuoi(b);
-        cout<<"3.Nhap gioi tinh(Nam=1/Nu=2): "; int c;
+        cout<< PAD <<"3.Nhap gioi tinh(Nam=1/Nu=2): "; int c;
         cin >> c; kh_temp.setgioitinh((Kieugioitinh)c);
-        cout<<"4.Nhap SDT: ";string d;
+        cout<< PAD <<"4.Nhap SDT: ";string d;
         cin >> d; kh_temp.setphone(d); cin.ignore();
-        cout<<"5.Nhap mat khau: ";
+        cout<< PAD <<"5.Nhap mat khau: ";
         mk = nhapMK();
         string mk_xacnhan;
-        cout <<"Vui long xac nhan lai mat khau: "; mk_xacnhan = nhapMK();
+        cout << PAD <<"Vui long xac nhan lai mat khau: "; mk_xacnhan = nhapMK();
         while(mk != mk_xacnhan){
-            cout <<"Mat khau khong trung khop! Vui long nhap lai: "; mk = nhapMK();
-            cout <<"Vui long xac nhan lai mat khau: "; mk_xacnhan = nhapMK();
+            cout << PAD << RED <<"Mat khau khong trung khop! Vui long nhap lai: " << RESET; mk = nhapMK();
+            cout << PAD <<"Vui long xac nhan lai mat khau: "; mk_xacnhan = nhapMK();
         }
         kh_temp.changeMK(mk_xacnhan);
-        cout<<"-------------------Ban dang ki tai khoan khach hang thanh cong-------------------\n";
+        cout<< PAD << GREEN <<"------ Ban dang ki tai khoan khach hang thanh cong ------\n" << RESET;
         ghifileKHACHHANG(kh_temp);
         kh.push_back(kh_temp);
         return kh_temp.getuID();
@@ -505,24 +630,24 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
         bool check = false;
         int n = 0;
         do{
-            cout <<"Vui long nhap ma xac thuc (nhap 'x' de thoat): "; string maxacthuc;
+            cout << PAD <<"Vui long nhap ma xac thuc (nhap 'x' de thoat): "; string maxacthuc;
             maxacthuc = nhapMK();
             if(maxacthuc == "NV2026"){
                 check = true;
             }
             else if(maxacthuc == "x"){
-                cout <<"Dang ky that bai." << endl;
+                cout << PAD << RED <<"Dang ky that bai." << RESET << endl;
                 return -1;
             }
             else{
-                cout <<"Ma xac thuc khong chinh xac!!! Vui long nhap lai." << endl;
+                cout << PAD << RED <<"Ma xac thuc khong chinh xac!!! Vui long nhap lai." << RESET << endl;
                 n++;
-                cout <<"Ban chi con " << 3 - n << " lan thu!!!" << endl;
+                cout << PAD <<"Ban chi con " << 3 - n << " lan thu!!!" << endl;
                 if(n >= 3){
                     int thoi_gian_khoa = 10;
-                    cout <<"Ban da nhap sai qua nhieu lan" << endl;
+                    cout << PAD << RED <<"Ban da nhap sai qua nhieu lan" << RESET << endl;
                     for(int i = thoi_gian_khoa; i >= 0; i--){
-                        cout <<"\rVui long thu lai sau: " << i << " giay..." << flush;
+                        cout <<"\r" << PAD <<"Vui long thu lai sau: " << i << " giay..." << flush;
                         this_thread::sleep_for(seconds(1));
                     }
                     n = 0;
@@ -536,26 +661,26 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
             long long t= nv[nv.size()-1].getuID() + 1;
             nv_temp.setuID(t);
         }
-        cout<<"0.ID dang nhap cua ban la:"<<nv_temp.getuID()<<endl;
+        cout<< PAD <<"0.ID dang nhap cua ban la: " << GREEN << nv_temp.getuID() << RESET << endl;
         cin.ignore();
-        cout<<"1.Nhap ten nguoi dung: "; string a;
+        cout<< PAD <<"1.Nhap ten nguoi dung: "; string a;
         getline(cin,a); nv_temp.setten(a);
-        cout<<"2.Nhap tuoi: "; int b;
+        cout<< PAD <<"2.Nhap tuoi: "; int b;
         cin >> b; nv_temp.settuoi(b);
-        cout<<"3.Nhap gioi tinh(Nam=1/Nu=2): "; int c;
+        cout<< PAD <<"3.Nhap gioi tinh(Nam=1/Nu=2): "; int c;
         cin >> c; nv_temp.setgioitinh((Kieugioitinh)c);
-        cout<<"4.Nhap SDT: ";string d;
+        cout<< PAD <<"4.Nhap SDT: ";string d;
         cin >> d; nv_temp.setphone(d); cin.ignore();
-        cout<<"5.Nhap mat khau: ";
+        cout<< PAD <<"5.Nhap mat khau: ";
         mk = nhapMK();
         string mk_xacnhan;
-        cout <<"Vui long xac nhan lai mat khau: "; mk_xacnhan = nhapMK();
+        cout << PAD <<"Vui long xac nhan lai mat khau: "; mk_xacnhan = nhapMK();
         while(mk != mk_xacnhan){
-            cout <<"Mat khau khong trung khop! Vui long nhap lai: "; mk = nhapMK();
-            cout <<"Vui long xac nhan lai mat khau: "; mk_xacnhan = nhapMK();
+            cout << PAD << RED <<"Mat khau khong trung khop! Vui long nhap lai: " << RESET; mk = nhapMK();
+            cout << PAD <<"Vui long xac nhan lai mat khau: "; mk_xacnhan = nhapMK();
         }
         nv_temp.changeMK(mk_xacnhan);
-        cout<<"-------------------Ban dang ki tai khoan nhan vien thanh cong-------------------\n";
+        cout<< PAD << GREEN <<"------ Ban dang ki tai khoan nhan vien thanh cong ------\n" << RESET;
         ghifileNHANVIEN(nv_temp);
         nv.push_back(nv_temp);
         return nv_temp.getuID();
@@ -565,24 +690,24 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
         bool check = false;
         int n = 0;
         do{
-            cout <<"Vui long nhap ma xac thuc (nhap 'x' de thoat): "; string maxacthuc;
+            cout << PAD <<"Vui long nhap ma xac thuc (nhap 'x' de thoat): "; string maxacthuc;
             maxacthuc = nhapMK();
             if(maxacthuc == "NV2026"){
                 check = true;
             }
             else if(maxacthuc == "x"){
-                cout <<"Dang ky that bai." << endl;
+                cout << PAD << RED <<"Dang ky that bai." << RESET << endl;
                 return -1;
             }
             else{
-                cout <<"Ma xac thuc khong chinh xac!!! Vui long nhap lai." << endl;
+                cout << PAD << RED <<"Ma xac thuc khong chinh xac!!! Vui long nhap lai." << RESET << endl;
                 n++;
-                cout <<"Ban chi con " << 3 - n << " lan thu!!!" << endl;
+                cout << PAD <<"Ban chi con " << 3 - n << " lan thu!!!" << endl;
                 if(n >= 3){
                     int thoi_gian_khoa = 10;
-                    cout <<"Ban da nhap sai qua nhieu lan" << endl;
+                    cout << PAD << RED <<"Ban da nhap sai qua nhieu lan" << RESET << endl;
                     for(int i = thoi_gian_khoa; i >= 0; i--){
-                        cout <<"\rVui long thu lai sau: " << i << " giay..." << flush;
+                        cout <<"\r" << PAD <<"Vui long thu lai sau: " << i << " giay..." << flush;
                         this_thread::sleep_for(seconds(1));
                     }
                     n = 0;
@@ -596,26 +721,26 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
             long long t= ql[ql.size()-1].getuID() + 1;
             ql_temp.setuID(t);
         }
-        cout<<"0.ID dang nhap cua ban la:"<<ql_temp.getuID()<<endl;
+        cout<< PAD <<"0.ID dang nhap cua ban la: " << GREEN << ql_temp.getuID() << RESET << endl;
         cin.ignore();
-        cout<<"1.Nhap ten nguoi dung: "; string a;
+        cout<< PAD <<"1.Nhap ten nguoi dung: "; string a;
         getline(cin,a); ql_temp.setten(a);
-        cout<<"2.Nhap tuoi: "; int b;
+        cout<< PAD <<"2.Nhap tuoi: "; int b;
         cin >> b; ql_temp.settuoi(b);
-        cout<<"3.Nhap gioi tinh(Nam=1/Nu=2): "; int c;
+        cout<< PAD <<"3.Nhap gioi tinh(Nam=1/Nu=2): "; int c;
         cin >> c; ql_temp.setgioitinh((Kieugioitinh)c);
-        cout<<"4.Nhap SDT: ";string d;
+        cout<< PAD <<"4.Nhap SDT: ";string d;
         cin >> d; ql_temp.setphone(d); cin.ignore();
-        cout<<"5.Nhap mat khau: ";
+        cout<< PAD <<"5.Nhap mat khau: ";
         mk = nhapMK();
         string mk_xacnhan;
-        cout <<"Vui long xac nhan lai mat khau: "; mk_xacnhan = nhapMK();
+        cout << PAD <<"Vui long xac nhan lai mat khau: "; mk_xacnhan = nhapMK();
         while(mk != mk_xacnhan){
-            cout <<"Mat khau khong trung khop! Vui long nhap lai: "; mk = nhapMK();
-            cout <<"Vui long xac nhan lai mat khau: "; mk_xacnhan = nhapMK();
+            cout << PAD << RED <<"Mat khau khong trung khop! Vui long nhap lai: " << RESET; mk = nhapMK();
+            cout << PAD <<"Vui long xac nhan lai mat khau: "; mk_xacnhan = nhapMK();
         }
         ql_temp.changeMK(mk_xacnhan);
-        cout<<"-------------------Ban dang ki tai khoan quan li thanh cong-------------------\n";
+        cout<< PAD << GREEN <<"------ Ban dang ki tai khoan quan li thanh cong ------\n" << RESET;
         ghifileQUANLY(ql_temp);
         ql.push_back(ql_temp);
         return ql_temp.getuID();
@@ -792,62 +917,58 @@ bool ghifileMonAn(vector<MonAn> &thucdon){
 }
 
 void firstdisplay(){
-    cout<<"                                      +--------------MENU--------------+"<<endl;
-	cout<<"                                      |         1. Dang nhap           |"<<endl;
-	cout<<"                                      |         2. Dang ky             |"<<endl;
-    cout<<"                                      |         3. Thoat phan mem      |"<<endl;
-	cout<<"                                      +--------------------------------+"<<endl;
+    cout << PAD << LINE << endl;
+    cout << PAD << "|                              MENU                                  |\n";
+    cout << PAD << "|                           1. Dang nhap                             |\n";
+    cout << PAD << "|                           2. Dang ky                               |\n";
+    cout << PAD << "|                           3. Thoat phan mem                        |\n";
+    cout << PAD << LINE << endl;
 }
+
 string formatMoney(long long money) {
     string s = to_string(money);
     int n = s.length();
-    // Chạy ngược từ cuối lên, cứ cách 3 số thì chèn một dấu chấm
     for (int i = n - 3; i > 0; i -= 3) {
         s.insert(i, ".");
     }
     return s;
 }
+
 void hienthiMenu(const vector<MonAn> &thucdon){
     system("cls");
-    string pad = "                              "; 
-    int total_width = 70; // Độ rộng của toàn bộ khung menu
-    cout << pad << setfill('=') << setw(total_width) << "" << endl;
+    int total_width = 70; 
+    cout << PAD << setfill('=') << setw(total_width) << "" << endl;
     cout << setfill(' '); 
-    cout << pad << "|                           MENU NHA HANG                            |\n";
-    cout << pad << setfill('=') << setw(total_width) << "" << endl;
-    // Cụm "* KHAI VI " chiếm 10 ký tự, dấu "*" cuối chiếm 1 ô -> Cần (total_width - 11) dấu gạch ngang
-    cout << "\n" << pad << "* KHAI VI " << setfill('-') << setw(total_width - 11) << "" << "*\n";
+    cout << PAD << "|                           MENU NHA HANG                            |\n";
+    cout << PAD << setfill('=') << setw(total_width) << "" << endl;
+    cout << "\n" << PAD << "* KHAI VI " << setfill('-') << setw(total_width - 11) << "" << "*\n";
 
-    cout << setfill('.'); // Bật dấu chấm cho món ăn
-    // Cột tên món rộng 52, cột giá rộng 18. Tổng vừa khít 70 ô
-    //Menu khai vị có ID từ 100 đến 199
+    cout << setfill('.'); 
     for(auto it = thucdon.begin(); it != thucdon.end(); it++){
         if(it->getIDMon() >= 100 && it->getIDMon() <= 199){
-            cout << pad << left << setw(52) << "  [" + to_string(it->getIDMon()) + "] " + it->getTenMon() << right << setw(18) << formatMoney(it->getGiaTien()) + "d" << endl;
+            cout << PAD << left << setw(52) << "  [" + to_string(it->getIDMon()) + "] " + it->getTenMon() << right << setw(18) << formatMoney(it->getGiaTien()) + "d" << endl;
         }
     }
-    //Menu món chính có ID từ 200 đến 299
     cout << setfill(' ');
-    cout << "\n" << pad << "* MON CHINH " << setfill('-') << setw(total_width - 13) << "" << "*\n";
+    cout << "\n" << PAD << "* MON CHINH " << setfill('-') << setw(total_width - 13) << "" << "*\n";
     cout << setfill('.');
     for(auto it = thucdon.begin(); it != thucdon.end(); it++){
         if(it->getIDMon() >= 200 && it->getIDMon() <= 299){
-            cout << pad << left << setw(52) << "  [" + to_string(it->getIDMon()) + "] " + it->getTenMon() << right << setw(18) << formatMoney(it->getGiaTien()) + "d" << endl;
+            cout << PAD << left << setw(52) << "  [" + to_string(it->getIDMon()) + "] " + it->getTenMon() << right << setw(18) << formatMoney(it->getGiaTien()) + "d" << endl;
         }
     }
-    //Menu tráng miệng có ID từ 300 đến 399
     cout << setfill(' ');
-    cout << "\n" << pad << "* TRANG MIENG " << setfill('-') << setw(total_width - 15) << "" << "*\n";
+    cout << "\n" << PAD << "* TRANG MIENG " << setfill('-') << setw(total_width - 15) << "" << "*\n";
     cout << setfill('.');
     for(auto it = thucdon.begin(); it != thucdon.end(); it++){
         if(it->getIDMon() >= 300 && it->getIDMon() <= 399){
-            cout << pad << left << setw(52) << "  [" + to_string(it->getIDMon()) + "] " + it->getTenMon() << right << setw(18) << formatMoney(it->getGiaTien()) + "d" << endl;
+            cout << PAD << left << setw(52) << "  [" + to_string(it->getIDMon()) + "] " + it->getTenMon() << right << setw(18) << formatMoney(it->getGiaTien()) + "d" << endl;
         }
     }
 
     cout << setfill(' ');
-    cout << "\n" << pad << "+" << setfill('-') << setw(total_width - 2) << "" << "+\n";
-    cout << setfill(' '); // Reset mặc định hệ thống
+    cout << "\n" << PAD << "+" << setfill('-') << setw(total_width - 2) << "" << "+\n";
+    cout << setfill(' '); 
 }
 
 void quanlithucdon(vector<MonAn> &thucdon){
@@ -856,49 +977,52 @@ void quanlithucdon(vector<MonAn> &thucdon){
     long long gia;
     MonAn temp;
     int choice;
-    cout <<"                                      ---------------- Quan Li Thuc Don ----------------" << endl;
-    cout <<"                                        1. Them mon an" << endl;
-    cout <<"                                        2. Xoa mon an" << endl;
-    cout <<"                                        0. Thoat / Quay lai" << endl;
-    cout << "Nhap lua chon: "; cin >> choice;
+    
+    cout << PAD << LINE << endl;
+    cout << PAD << "|                        QUAN LY THUC DON                            |\n";
+    cout << PAD << "|                       1. Them mon an                               |\n";
+    cout << PAD << "|                       2. Xoa mon an                                |\n";
+    cout << PAD << "|                       0. Thoat / Quay lai                          |\n";
+    cout << PAD << LINE << endl;
+    cout << PAD << "NHAP LUA CHON CUA BAN: "; cin >> choice;
+    
     while(choice != 0 && choice != 1 && choice != 2){
-        cout << "Lua chon khong hop le. Vui long nhap lai!" << endl;
-        cout << "Nhap lua chon: "; cin >> choice;
+        cout << PAD << RED << "Lua chon khong hop le. Vui long nhap lai!" << RESET << endl;
+        cout << PAD << "NHAP LUA CHON CUA BAN: "; cin >> choice;
     }
     while(n != 0){
         switch(choice){
             case 1:{
                 system("cls");
-                cout <<"---------------- Them Mon An Vao Thuc Don ----------------" << endl;
-                cout <<"-------------------- Chon Loai Mon An --------------------" << endl;
-                cout <<"1. Khai vi" << endl;
-                cout <<"2. Mon chinh" << endl;
-                cout <<"3. Trang mieng" << endl;
-                cout << setfill('-') << setw(58) << "-" << endl;
-                cout <<"0. Huy / Quay lai" << endl;
-                cout <<"Nhap lua chon: "; cin >> n;
-                if (n == 0) break; // Thoát nếu người dùng bấm 0
+                cout << PAD << "---------------- Them Mon An Vao Thuc Don ----------------" << endl;
+                cout << PAD << "-------------------- Chon Loai Mon An --------------------" << endl;
+                cout << PAD << "1. Khai vi" << endl;
+                cout << PAD << "2. Mon chinh" << endl;
+                cout << PAD << "3. Trang mieng" << endl;
+                cout << PAD << setfill('-') << setw(58) << "-" << endl;
+                cout << PAD << "0. Huy / Quay lai" << setfill(' ') << endl;
+                cout << PAD << "NHAP LUA CHON CUA BAN: "; cin >> n;
+                if (n == 0) break; 
                 while (n < 1 || n > 3) {
-                    cout << "Lua Chon Khong Hop Le. Vui Long Nhap Lai!" << endl;
-                    cout <<"Neu Muon Huy / Quay Lai, Vui Long Nhap '0'!" << endl;
-                    cout <<"Nhap lua chon: ";
+                    cout << PAD << RED << "Lua Chon Khong Hop Le. Vui Long Nhap Lai!" << RESET << endl;
+                    cout << PAD << "NHAP LUA CHON CUA BAN: ";
                     cin >> n;
-                    if(n == 0) break; // Thoát nếu người dùng bấm 0
+                    if(n == 0) break; 
                 }
                 if(n == 0) break;
                 int min_bound = n * 100;
                 int max_bound = min_bound + 99;
                 int n_max = min_bound - 1;  
                 for(auto it = thucdon.begin(); it != thucdon.end(); it++){
-                    if(it->getIDMon() > max_bound) break; // Nếu ID vượt quá giới hạn, dừng vòng lặp
+                    if(it->getIDMon() > max_bound) break; 
                     else if(it->getIDMon() >= min_bound){
                             n_max = it->getIDMon();
                     }
                 }
                 temp.setIDMon(n_max + 1);
-                cout <<"ID mon an moi se la: " << temp.getIDMon() << endl;
-                cout <<"Nhap ten mon an: "; cin.ignore(); getline(cin, ten); temp.setTenMon(ten);
-                cout <<"Nhap gia tien (Don vi: VND): "; cin >> gia; temp.setGiaTien(gia);
+                cout << PAD << "ID mon an moi se la: " << temp.getIDMon() << endl;
+                cout << PAD << "Nhap ten mon an: "; cin.ignore(); getline(cin, ten); temp.setTenMon(ten);
+                cout << PAD << "Nhap gia tien (VND): "; cin >> gia; temp.setGiaTien(gia);
                 
                 bool check = false;
                 
@@ -913,11 +1037,11 @@ void quanlithucdon(vector<MonAn> &thucdon){
                     thucdon.push_back(temp);
                 }
                 ghifileMonAn(thucdon);
-                cout << "------ Da Them Mon An Vao Thuc Don Thanh Cong! ------\n\n";
-                cout <<"Ban Co Muon Tiep Tuc Them Mon An Vao Thuc Don Khong? (1. Co, 0. Khong): "; cin >> n;
+                cout << PAD << GREEN << "------ Da Them Mon An Vao Thuc Don Thanh Cong! ------\n\n" << RESET;
+                cout << PAD << "Tiep tuc Them mon an? (1. Co, 0. Khong): "; cin >> n;
                 while(n != 0 && n != 1){
-                    cout << "Lua Chon Khong Hop Le. Vui Long Nhap Lai!" << endl;
-                    cout <<"Ban Co Muon Tiep Tuc Them Mon An Vao Thuc Don Khong? (1. Co, 0. Khong): "; cin >> n;
+                    cout << PAD << RED << "Lua Chon Khong Hop Le. Vui Long Nhap Lai!" << RESET << endl;
+                    cout << PAD << "Tiep tuc Them mon an? (1. Co, 0. Khong): "; cin >> n;
                 }
                 system("cls");
                 break;
@@ -925,26 +1049,26 @@ void quanlithucdon(vector<MonAn> &thucdon){
             case 2:{
                 system("cls");
                 int id_xoa;
-                cout <<"---------------- Xoa Mon An Khoi Thuc Don ----------------" << endl;
+                cout << PAD << "---------------- Xoa Mon An Khoi Thuc Don ----------------" << endl;
                 hienthiMenu(thucdon);
-                cout <<"Nhap ID mon an can xoa: "; cin >> id_xoa;
+                cout << PAD << "Nhap ID mon an can xoa: "; cin >> id_xoa;
                 bool check_xoa = false;
                 for(auto it = thucdon.begin(); it != thucdon.end(); it++){
                     if(it->getIDMon() == id_xoa){
                         thucdon.erase(it);
                         check_xoa = true;
-                        cout << "------ Da xoa mon an khoi thuc don thanh cong! ------\n\n";
+                        cout << PAD << GREEN << "------ Da xoa mon an khoi thuc don thanh cong! ------\n\n" << RESET;
                         break;
                     }
                 }
                 if(check_xoa == false){
-                    cout << "Khong tim thay mon an co ID vua nhap. Vui long kiem tra lai ID mon an!" << endl;
+                    cout << PAD << RED << "Khong tim thay mon an co ID vua nhap!" << RESET << endl;
                 }
                 ghifileMonAn(thucdon);
-                cout <<"Ban co muon tiep tuc xoa mon an khoi thuc don khong? (1. Co, 0. Khong): "; cin >> n;
+                cout << PAD << "Tiep tuc xoa mon an khoi thuc don? (1. Co, 0. Khong): "; cin >> n;
                 while(n != 0 && n != 1){
-                    cout << "Lua chon khong hop le. Vui long nhap lai!" << endl;
-                    cout <<"Ban co muon tiep tuc xoa mon an khoi thuc don khong? (1. Co, 0. Khong): "; cin >> n;
+                    cout << PAD << RED << "Lua chon khong hop le. Vui long nhap lai!" << RESET << endl;
+                    cout << PAD << "Tiep tuc xoa mon an khoi thuc don? (1. Co, 0. Khong): "; cin >> n;
                 }
                 system("cls");
                 break;
@@ -955,7 +1079,7 @@ void quanlithucdon(vector<MonAn> &thucdon){
 int timeToMinutes(string timeStr) {
     int pos = timeStr.find(':');
     while(pos == string::npos){
-        cout <<"Nhap sai dinh dang thoi gian. Vui long nhap lai (hh:mm): ";
+        cout << PAD << "Nhap sai dinh dang. Vui long nhap lai (hh:mm): ";
         cin >> timeStr;
         pos = timeStr.find(':');
     }
@@ -1029,55 +1153,50 @@ bool ghifileBanAn(vector<BanAn> &banan){
 string getRealTime(){
     time_t t = time(0);
     tm* now = localtime(&t);
-    // Lôi trực tiếp từng con số ra xài
-    int gio = now->tm_hour;   // Lấy giờ (0-23)
-    int phut = now->tm_min;   // Lấy phút (0-59)
+    int gio = now->tm_hour;   
+    int phut = now->tm_min;   
     int totalMinutes = gio * 60 + phut;
     return minutesToTime(totalMinutes);
 }
 bool kiemTraGioHopLe(string t) {
-    // 1. Độ dài phải chuẩn 5 ký tự
     if (t.length() != 5) return false;
-    
-    // 2. Ký tự ở giữa (vị trí số 2 trong mảng) bắt buộc phải là dấu ':'
     if (t[2] != ':') return false;
-    
-    // 3. 4 ký tự còn lại bắt buộc phải là CON SỐ (không được gõ chữ)
     for (int i = 0; i < 5; i++) {
-        if (i == 2) continue; // Bỏ qua vị trí dấu ':'
-        if (!isdigit(t[i])) return false; // isdigit sẽ check xem có phải số hay không
+        if (i == 2) continue; 
+        if (!isdigit(t[i])) return false; 
     }
-    
-    // 4. Giờ phút phải đúng thực tế
     int h = stoi(t.substr(0, 2));
     int m = stoi(t.substr(3, 2));
     if (h < 0 || h > 23 || m < 0 || m > 59) return false;
-    
-    return true; // Vượt qua 4 ải trên thì 100% là giờ chuẩn!
+    return true; 
 }
+
 void quanlyBanAn(vector<BanAn> &banan){
     docfileBanAn(banan);
-    int choice = -1; // Đặt bừa 1 số khác 0 để nó chui vô được vòng while
+    int choice = -1; 
 
     while(choice != 0){
-        system("cls"); // Chạy xong mỗi vòng thì xóa màn hình in lại Menu cho đẹp
-        cout <<"                                      ------------------ Quan Ly Ban An ------------------" << endl;
-        cout <<"                                      1. Xep ban tai cho." << endl;
-        cout <<"                                      2. Nhan lich dat truoc." << endl;
-        cout <<"                                      3. Cap nhat trang thai ban." << endl;
-        cout <<"                                      4. Huy lich dat ban." << endl;
-        cout <<"                                      0. Thoat / Quay lai." << endl;
-        cout <<"                                      ----------------------------------------------------" << endl;
-        cout <<"Nhap lua chon cua ban: "; cin >> choice;
+        system("cls"); 
+        cout << PAD << LINE << endl;
+        cout << PAD << "|                           QUAN LY BAN AN                           |\n";
+        cout << PAD << "|                       1. Xep ban tai cho.                          |\n";
+        cout << PAD << "|                       2. Nhan lich dat truoc.                      |\n";
+        cout << PAD << "|                       3. Cap nhat trang thai ban.                  |\n";
+        cout << PAD << "|                       4. Huy lich dat ban.                         |\n";
+        cout << PAD << "|                       0. Thoat / Quay lai.                         |\n";
+        cout << PAD << LINE << endl;
+        cout << PAD << "NHAP LUA CHON CUA BAN: "; cin >> choice;
 
         switch(choice){
             case 1:{
                 system("cls");
                 int ThoiGianVao = timeToMinutes(getRealTime());
                 int ThoiGianRa = ThoiGianVao + 150;
-                cout <<"Hien tai la: " << getRealTime() << endl;
-                cout <<"-------------------- Xep Ban Tai Cho --------------------" << endl;
-                cout <<"---------------- Danh Sach Ban An Con Trong -------------" << endl;
+                cout << PAD << "Hien tai la: " << getRealTime() << endl;
+                cout << PAD << DASH << endl;
+                cout << PAD << "                       XEP BAN TAI CHO                              \n";
+                cout << PAD << DASH << endl;
+                cout << PAD << "--------------- Danh Sach Ban An Con Trong --------------\n";
                 for(auto it = banan.begin(); it != banan.end(); it++){
                     if(it->getTrangThai() == 1){
                         bool hopLe = true;
@@ -1091,15 +1210,15 @@ void quanlyBanAn(vector<BanAn> &banan){
                             }
                         }
                         if(hopLe){
-                            cout << GREEN << " - Ban " << it->getSoBan() << " (Suc chua: " << it->getSucChua() << " Nguoi)" << RESET << endl;
+                            cout << PAD << GREEN << " - Ban " << it->getSoBan() << " (Suc chua: " << it->getSucChua() << " Nguoi)" << RESET << endl;
                         }
                     }
                 }
                 int SoBan;
                 auto it_ban = banan.end();
                 while(it_ban == banan.end()){
-                    cout <<"\nKhach hang ngoi ban nao? (Nhap so ban, Nhan 0 de huy): "; cin >> SoBan;
-                    if(SoBan == 0) break; // Khúc ni cho người ta đường lui nếu lỡ bấm lộn
+                    cout << "\n" << PAD << "Khach hang ngoi ban nao? (Nhap so ban, 0 de huy): "; cin >> SoBan;
+                    if(SoBan == 0) break; 
                     for(auto it = banan.begin(); it != banan.end(); it++){
                         if(it->getSoBan() == SoBan){
                             it_ban = it;
@@ -1107,14 +1226,14 @@ void quanlyBanAn(vector<BanAn> &banan){
                         }
                     }
                     if(it_ban == banan.end()){
-                            cout << RED << "So ban khong ton tai! Vui long nhap lai!" << RESET << endl;
+                            cout << PAD << RED << "So ban khong ton tai! Vui long nhap lai!" << RESET << endl;
                     }
                 }
                 if(SoBan == 0) break;
                 string GioVao, TenKhachHang, SDT;
                 ThongTinDatBan khach_moi;
-                cout <<"Nhap ten cua Khach Hang: "; cin.ignore(); getline(cin,TenKhachHang); // <--- VÁ LỖI TRÔI LỆNH
-                cout <<"Nhap SDT cua Khach Hang: "; getline(cin,SDT);
+                cout << PAD << "Nhap ten cua Khach Hang: "; cin.ignore(); getline(cin,TenKhachHang); 
+                cout << PAD << "Nhap SDT cua Khach Hang: "; getline(cin,SDT);
                 khach_moi.TenKhachHang = TenKhachHang;
                 khach_moi.SDT = SDT;
                 khach_moi.GioDatBan = getRealTime();
@@ -1122,23 +1241,24 @@ void quanlyBanAn(vector<BanAn> &banan){
                 it_ban->themKhachDatTruoc(khach_moi);
                 it_ban->setTrangThai(DangCoKhach);
                 ghifileBanAn(banan);
-                cout << GREEN << "====== DA XEP BAN THANH CONG! ======" << RESET << endl;
-                system("pause"); // Dừng màn hình lại cho người ta đọc chữ đã rồi hẵng qua vòng mới
+                cout << PAD << GREEN << "====== DA XEP BAN THANH CONG! ======" << RESET << endl;
+                cout << PAD; system("pause"); 
                 break;
             }
             case 2:{
                 system("cls");
-                cout <<"-------------------- NHAN LICH DAT BAN TRONG NGAY --------------------" << endl;
-                // ... (Phần hiển thị khung giờ trống của mi y nguyên, ta không đụng vô) ...
-                cout << left << setw(22) << "SO BAN (SUC CHUA)" << "| KHUNG GIO CON TRONG (17:00 -> 23:00)" << endl;
-                cout << setfill('-') << setw(80) << "-" << setfill(' ') << endl;
+                cout << PAD << DASH << endl;
+                cout << PAD << "                   NHAN LICH DAT BAN TRONG NGAY                     \n";
+                cout << PAD << DASH << endl;
+                cout << PAD << left << setw(22) << "SO BAN (SUC CHUA)" << "| KHUNG GIO CON TRONG (17:00 -> 23:00)" << endl;
+                cout << PAD << setfill('-') << setw(70) << "-" << setfill(' ') << endl;
                 
                 int GioMoCua = timeToMinutes("17:00");   
                 int GioDongCua = timeToMinutes("23:00"); 
 
                 for(auto it = banan.begin(); it != banan.end(); it++){
                     string tenBan = "Ban " + to_string(it->getSoBan()) + " (" + to_string(it->getSucChua()) + " Nguoi)";
-                    cout << left << setw(22) << tenBan << "| ";
+                    cout << PAD << left << setw(22) << tenBan << "| ";
                     vector<ThongTinDatBan> DSdattruoc = it->getdsGioDat();
 
                     sort(DSdattruoc.begin(), DSdattruoc.end(), [](const ThongTinDatBan& a, const ThongTinDatBan& b) {
@@ -1167,14 +1287,14 @@ void quanlyBanAn(vector<BanAn> &banan){
                         cout << endl;
                     }
                 }
-                cout << setfill('-') << setw(80) << "-" << setfill(' ') << endl;
+                cout << PAD << setfill('-') << setw(70) << "-" << setfill(' ') << endl;
 
                 int banChon;
                 string GioDat_Moi, TenKhach_Moi, SDT_Moi;
                 
                 auto it_ban = banan.end();
                 while(it_ban == banan.end()){
-                    cout << "\nNhap So Ban khach muon dat (Nhan 0 de Huy/Quay lai): "; cin >> banChon;
+                    cout << "\n" << PAD << "Nhap So Ban khach muon dat (0 de Huy): "; cin >> banChon;
                     if(banChon == 0) break;
                     for(auto it = banan.begin(); it != banan.end(); it++){
                         if(it->getSoBan() == banChon){
@@ -1183,22 +1303,22 @@ void quanlyBanAn(vector<BanAn> &banan){
                         }
                     }
                     if(it_ban == banan.end()){
-                        cout <<"So ban khong ton tai! Vui long nhap lai!" << endl;
+                        cout << PAD << RED << "So ban khong ton tai! Vui long nhap lai!" << RESET << endl;
                     }
                     else break;
                 }
                 if(banChon == 0) break;
 
-                cout << "Nhap Gio khach den (hh:mm): "; cin >> GioDat_Moi;
+                cout << PAD << "Nhap Gio khach den (hh:mm): "; cin >> GioDat_Moi;
                 while(!kiemTraGioHopLe(GioDat_Moi)){
-                    cout << RED << "Gio khong hop le hoac sai dinh dang! Vui long nhap lai (hh:mm): " << RESET;
+                    cout << PAD << RED << "Gio sai dinh dang! Vui long nhap lai (hh:mm): " << RESET;
                     cin >> GioDat_Moi;
                 }
                 int GioMoi_Vao = timeToMinutes(GioDat_Moi);
                 int GioMoi_Ra = GioMoi_Vao + 150;
                 if(GioMoi_Vao < GioMoCua || GioMoi_Ra > GioDongCua) {
-                    cout << RED << "Gio dat nam ngoai thoi gian hoat dong (17:00 - 23:00) hoac khach ngoi qua gio dong cua!" << RESET << endl;
-                    system("pause");
+                    cout << PAD << RED << "Ngoai thoi gian hoat dong (17h-23h) hoac qua gio dong cua!" << RESET << endl;
+                    cout << PAD; system("pause");
                     break;
                 }
 
@@ -1215,11 +1335,11 @@ void quanlyBanAn(vector<BanAn> &banan){
                 }
 
                 if(hopLe == false){
-                    cout << RED << "Khung gio nay bi trung voi khach khac! Vui long chon gio/ban khac." << RESET << endl;
+                    cout << PAD << RED << "Bi trung gio voi khach khac! Vui long chon ban khac." << RESET << endl;
                 }
                 else {
-                    cout << "Nhap Ten khach hang: "; cin.ignore(); getline(cin, TenKhach_Moi);
-                    cout << "Nhap So dien thoai: "; cin >> SDT_Moi;
+                    cout << PAD << "Nhap Ten khach hang: "; cin.ignore(); getline(cin, TenKhach_Moi);
+                    cout << PAD << "Nhap So dien thoai: "; cin >> SDT_Moi;
 
                     ThongTinDatBan khach_moi;
                     khach_moi.GioDatBan = GioDat_Moi;
@@ -1228,24 +1348,26 @@ void quanlyBanAn(vector<BanAn> &banan){
 
                     it_ban->themKhachDatTruoc(khach_moi);
                     ghifileBanAn(banan);
-                    cout << GREEN << "------ DA DAT BAN THANH CONG! ------" << RESET << endl;
+                    cout << PAD << GREEN << "------ DA DAT BAN THANH CONG! ------" << RESET << endl;
                 }
-                system("pause");
+                cout << PAD; system("pause");
                 break;
             }
             case 3:{
                 system("cls");
                 int SoBan;
-                cout <<"--------- CAP NHAT TRANG THAI BAN AN --------" << endl;
-                cout <<"Nhap so ban ma ban muon chinh sua (Nhap '0' de Huy/Quay lai): "; cin >> SoBan;
+                cout << PAD << DASH << endl;
+                cout << PAD << "                 CAP NHAT TRANG THAI BAN AN                 \n";
+                cout << PAD << DASH << endl;
+                cout << PAD << "Nhap so ban muon chinh sua (0 de Huy): "; cin >> SoBan;
                 if(SoBan == 0) break;
                 bool check = false;
                 for(auto it = banan.begin(); it != banan.end(); it++){
                     if(it->getSoBan() == SoBan){
                         int trangthai;
-                        cout <<"Nhap trang thai ban muon cap nhat cho Ban so " << SoBan <<": (1.Trong, 2. Dang Co Khach, 0. Huy/Quay lai) "; cin >> trangthai;
+                        cout << PAD << "Trang thai moi Ban " << SoBan << " (1.Trong, 2.Co Khach, 0.Huy): "; cin >> trangthai;
                         if(trangthai == 0){
-                            cout <<"----- CAP NHAT TRANG THAI KHONG THANH CONG! -----\n";
+                            cout << PAD << RED << "----- DA HUY THAO TAC! -----\n" << RESET;
                             check = true;
                             break;
                         }
@@ -1254,16 +1376,16 @@ void quanlyBanAn(vector<BanAn> &banan){
                     }
                 }
                 while(!check){
-                    cout <<"So ban khong ton tai!" << endl;
-                    cout <<"Vui long nhap lai so ban (nhap 0 de huy): "; cin >> SoBan;
+                    cout << PAD << RED << "So ban khong ton tai!" << RESET << endl;
+                    cout << PAD << "Nhap lai so ban (0 de huy): "; cin >> SoBan;
                     if(SoBan == 0) break;
 
                     for(auto it = banan.begin(); it != banan.end(); it++){
                         if(it->getSoBan() == SoBan){
                             int trangthai;
-                            cout <<"Nhap trang thai ban muon cap nhat cho Ban so " << SoBan <<": (1.Trong, 2. Dang Co Khach, 0. Huy/Quay lai) "; cin >> trangthai;
+                            cout << PAD << "Trang thai moi Ban " << SoBan << " (1.Trong, 2.Co Khach, 0.Huy): "; cin >> trangthai;
                             if(trangthai == 0){
-                                cout <<"----- CAP NHAT TRANG THAI KHONG THANH CONG! -----\n";
+                                cout << PAD << RED << "----- DA HUY THAO TAC! -----\n" << RESET;
                                 break;
                             }
                             it->setTrangThai((State)trangthai);
@@ -1271,23 +1393,24 @@ void quanlyBanAn(vector<BanAn> &banan){
                         }
                     }
                 }
-                ghifileBanAn(banan); // Lưu file sau khi cập nhật
-                system("pause");
+                ghifileBanAn(banan); 
+                cout << PAD; system("pause");
                 break;
             }
             case 4:{
                 system("cls");
-                cout <<"--------------------- HUY LICH DAT BAN TRONG NGAY --------------------" << endl;
-                // ... (Phần hiển thị khung giờ trống của mi y nguyên, ta không đụng vô) ...
-                cout << left << setw(22) << "SO BAN (SUC CHUA)" << "| KHUNG GIO DA DAT (17:00 -> 23:00)" << endl;
-                cout << setfill('-') << setw(80) << "-" << setfill(' ') << endl;
+                cout << PAD << DASH << endl;
+                cout << PAD << "                 HUY LICH DAT BAN TRONG NGAY                \n";
+                cout << PAD << DASH << endl;
+                cout << PAD << left << setw(22) << "SO BAN (SUC CHUA)" << "| KHUNG GIO DA DAT (17:00 -> 23:00)" << endl;
+                cout << PAD << setfill('-') << setw(70) << "-" << setfill(' ') << endl;
                 
                 int GioMoCua = timeToMinutes("17:00");   
                 int GioDongCua = timeToMinutes("23:00"); 
 
                 for(auto it = banan.begin(); it != banan.end(); it++){
                     string tenBan = "Ban " + to_string(it->getSoBan()) + " (" + to_string(it->getSucChua()) + " Nguoi)";
-                    cout << left << setw(22) << tenBan << "| ";
+                    cout << PAD << left << setw(22) << tenBan << "| ";
                     vector<ThongTinDatBan>& DSdattruoc = it->getdsGioDat();
 
                     sort(DSdattruoc.begin(), DSdattruoc.end(), [](const ThongTinDatBan& a, const ThongTinDatBan& b) {
@@ -1306,14 +1429,13 @@ void quanlyBanAn(vector<BanAn> &banan){
                         cout << endl;
                     }
                 }
-                cout << setfill('-') << setw(80) << "-" << setfill(' ') << endl;
+                cout << PAD << setfill('-') << setw(70) << "-" << setfill(' ') << endl;
                 int SoBan;
                 auto it_ban = banan.end();
                 
-                // BƯỚC 1: TÌM BÀN (Có lối thoát an toàn)
                 while(it_ban == banan.end()){
-                    cout << "\nNhap So Ban khach muon xoa lich (Nhan 0 de huy): "; cin >> SoBan;
-                    if(SoBan == 0) break; // Bấm 0 là thoát liền
+                    cout << "\n" << PAD << "Nhap So Ban muon xoa lich (0 de huy): "; cin >> SoBan;
+                    if(SoBan == 0) break; 
                     
                     for(auto it = banan.begin(); it != banan.end(); it++){
                         if(it->getSoBan() == SoBan){
@@ -1322,48 +1444,42 @@ void quanlyBanAn(vector<BanAn> &banan){
                         }
                     }
                     if(it_ban == banan.end()){
-                        cout << RED << "So ban khong ton tai! Vui long nhap lai!" << RESET << endl;
+                        cout << PAD << RED << "So ban khong ton tai! Vui long nhap lai!" << RESET << endl;
                     }
                 }
-                if(SoBan == 0) break; // Thoát hẳn khỏi case 4
+                if(SoBan == 0) break; 
 
-                // BƯỚC 2: TÌM GIỜ VÀ XÓA
                 string GioVao;
                 bool xoaThanhCong = false;
-                vector<ThongTinDatBan>& listDatBan = it_ban->getdsGioDat(); // Lấy mảng gốc ra bằng dấu &
+                vector<ThongTinDatBan>& listDatBan = it_ban->getdsGioDat(); 
                 
                 while(!xoaThanhCong){
-                    cout << "Nhap gio ma ban muon xoa o Ban " << SoBan << " (hh:mm. Nhap '0' de huy): ";
+                    cout << PAD << "Nhap gio muon xoa o Ban " << SoBan << " (hh:mm. Nhap '0' de huy): ";
                     cin >> GioVao;
                     if(GioVao == "0") break;
 
-                    // Nhập xong là đưa qua máy quét an ninh liền
                     if(!kiemTraGioHopLe(GioVao)){
-                        cout << RED << "Gio khong hop le hoac sai dinh dang!" << RESET << endl;
-                        continue; // Bỏ qua khúc dưới, quay lại đầu vòng while bắt nhập lại
+                        cout << PAD << RED << "Gio sai dinh dang!" << RESET << endl;
+                        continue; 
                     }
 
-                    // Dò tìm trong mảng
                     for(auto it_dat = listDatBan.begin(); it_dat != listDatBan.end(); it_dat++){
                         if(timeToMinutes(it_dat->GioDatBan) == timeToMinutes(GioVao)){
                             listDatBan.erase(it_dat);
                             xoaThanhCong = true;
-                            break; // Xóa xong phải break vòng for ngay lập tức
+                            break; 
                         }
                     }
 
-                    // Báo cáo kết quả
                     if(xoaThanhCong){
-                        ghifileBanAn(banan); // Xóa xong lưu file luôn
-                        cout << GREEN << "--- DA XOA LICH DAT BAN LUC " << GioVao << " THANH CONG! ---" << RESET << endl;
+                        ghifileBanAn(banan); 
+                        cout << PAD << GREEN << "--- DA XOA LICH DAT BAN LUC " << GioVao << " THANH CONG! ---" << RESET << endl;
                     } else {
-                        cout << RED << "Khong tim thay lich dat nao vao luc " << GioVao << " o Ban so " << SoBan << RESET << endl;
-                        cout << "Vui long kiem tra lai khung gio!" << endl;
-                        // Vòng lặp sẽ tự động quay lại hỏi "Nhap gio ma ban muon xoa..."
+                        cout << PAD << RED << "Khong tim thay lich dat nao vao luc " << GioVao << " o Ban so " << SoBan << RESET << endl;
                     }
                 }
-                system("pause");
-                break; // Chốt chặn cuối case 4
+                cout << PAD; system("pause");
+                break; 
             }
         }
     }
@@ -1372,26 +1488,25 @@ void quanlyBanAn(vector<BanAn> &banan){
 void chinhsuaBanAn(vector<BanAn> &banan){
     bool check = false;
     int n = 0;
-    // --- PHẦN XÁC THỰC GIỮ NGUYÊN ---
     do{
-        cout <<"Vui long nhap ma xac thuc (nhap 'x' de thoat): "; string maxacthuc;
+        cout << PAD <<"Vui long nhap ma xac thuc (nhap 'x' de thoat): "; string maxacthuc;
         maxacthuc = nhapMK();
         if(maxacthuc == "NV2026"){
             check = true;
         }
         else if(maxacthuc == "x"){
-            cout <<"Dang ky that bai." << endl;
+            cout << PAD << RED <<"Dang ky that bai." << RESET << endl;
             return;
         }
         else{
-            cout <<"Ma xac thuc khong chinh xac!!! Vui long nhap lai." << endl;
+            cout << PAD << RED <<"Ma xac thuc khong chinh xac!!! Vui long nhap lai." << RESET << endl;
             n++;
-            cout <<"Ban chi con " << 3 - n << " lan thu!!!" << endl;
+            cout << PAD <<"Ban chi con " << 3 - n << " lan thu!!!" << endl;
             if(n >= 3){
                 int thoi_gian_khoa = 10;
-                cout <<"Ban da nhap sai qua nhieu lan" << endl;
+                cout << PAD << RED <<"Ban da nhap sai qua nhieu lan" << RESET << endl;
                 for(int i = thoi_gian_khoa; i >= 0; i--){
-                    cout <<"\rVui long thu lai sau: " << i << " giay..." << flush;
+                    cout <<"\r" << PAD <<"Vui long thu lai sau: " << i << " giay..." << flush;
                     this_thread::sleep_for(seconds(1));
                 }
                 n = 0;
@@ -1399,30 +1514,31 @@ void chinhsuaBanAn(vector<BanAn> &banan){
         }
     }while(check == false);
 
-    // --- BẮT ĐẦU VÒNG LẶP MENU ---
-    int chon = -1; // Đặt biến khác 0 để chui vô vòng while
+    int chon = -1; 
     while(chon != 0){
         system("cls");
-        cout <<"                                      ---------------- CHINH SUA BAN AN ----------------" << endl;
-        cout <<"                                                     1. Them ban an                   " << endl;
-        cout <<"                                                     2. Xoa ban an                    " << endl;
-        cout <<"                                                     3. Chinh sua suc chua            " << endl;
-        cout <<"                                                     4. Dat lai lich dat ban          " << endl;
-        cout <<"                                                     0. Thoat / Quay lai              " << endl;
-        cout <<"                                      --------------------------------------------------" << endl;
-        
-        cout <<"Nhap lua chon cua ban: "; cin >> chon;
+        cout << PAD << LINE << endl;
+        cout << PAD << "|                           CHINH SUA BAN AN                         |\n";
+        cout << PAD << "|                       1. Them ban an                               |\n";
+        cout << PAD << "|                       2. Xoa ban an                                |\n";
+        cout << PAD << "|                       3. Chinh sua suc chua                        |\n";
+        cout << PAD << "|                       4. Dat lai lich dat ban                      |\n";
+        cout << PAD << "|                       0. Thoat / Quay lai                          |\n";
+        cout << PAD << LINE << endl;
+        cout << PAD << "NHAP LUA CHON CUA BAN: "; cin >> chon;
         
         switch(chon){
             case 1:{
                 system("cls");
-                cout <<"--------------- THEM BAN AN ---------------" << endl;
+                cout << PAD << DASH << endl;
+                cout << PAD << "                           THEM BAN AN                              \n";
+                cout << PAD << DASH << endl;
                 int stt = 0;
                 int SucChua;
                 BanAn banan_moi;
                 stt = banan.size() + 1;
-                cout <<"So thu tu ban moi se la: " << stt << endl;
-                cout <<"Nhap suc chua cua ban so " << stt << ": "; cin >> SucChua;
+                cout << PAD << "So thu tu ban moi se la: " << stt << endl;
+                cout << PAD << "Nhap suc chua cua ban so " << stt << ": "; cin >> SucChua;
                 
                 banan_moi.setSoBan(stt);
                 banan_moi.setSucChua(SucChua);
@@ -1430,21 +1546,22 @@ void chinhsuaBanAn(vector<BanAn> &banan){
                 banan.push_back(banan_moi);
                 ghifileBanAn(banan);
                 
-                cout << GREEN <<"-------------- DA THEM BAN AN THANH CONG -------------" << RESET << endl;
-                system("pause");
+                cout << PAD << GREEN <<"-------------- DA THEM BAN AN THANH CONG -------------" << RESET << endl;
+                cout << PAD; system("pause");
                 break;      
             }
             case 2:{
                 system("cls");
-                cout <<"--------------- XOA BAN AN ----------------" << endl;
-                cout <<"------------ DANH SACH BAN AN -------------" << endl;
+                cout << PAD << DASH << endl;
+                cout << PAD << "                            XOA BAN AN                              \n";
+                cout << PAD << DASH << endl;
                 for(auto it = banan.begin(); it != banan.end(); it++){
-                    cout <<"Ban " << it->getSoBan() << " | Suc chua: " << it->getSucChua() << endl;
+                    cout << PAD << "Ban " << it->getSoBan() << " | Suc chua: " << it->getSucChua() << endl;
                 }
                 int SoBan;
                 auto it_ban = banan.end();
                 while(it_ban == banan.end()){
-                    cout <<"\nNhap so ban ban muon xoa (Nhan 0 de huy): "; cin >> SoBan;
+                    cout << "\n" << PAD << "Nhap so ban muon xoa (0 de huy): "; cin >> SoBan;
                     if(SoBan == 0) break; 
                     for(auto it = banan.begin(); it != banan.end(); it++){
                         if(it->getSoBan() == SoBan){
@@ -1453,32 +1570,33 @@ void chinhsuaBanAn(vector<BanAn> &banan){
                         }
                     }
                     if(it_ban == banan.end()){
-                        cout << RED << "So ban khong ton tai! Vui long nhap lai!" << RESET << endl;
+                        cout << PAD << RED << "So ban khong ton tai! Vui long nhap lai!" << RESET << endl;
                     }
                 }
                 if(SoBan == 0) break;
                 
-                // Xóa và dồn bàn
                 banan.erase(it_ban);
                 for(int i = 0; i < banan.size(); i++){
                     banan[i].setSoBan(i + 1); 
                 }
                 ghifileBanAn(banan);
                 
-                cout << GREEN << "------ DA XOA BAN VA CAP NHAT LAI SO BAN THANH CONG! ------" << RESET << endl;
-                system("pause");
+                cout << PAD << GREEN << "------ DA XOA BAN VA CAP NHAT LAI SO BAN THANH CONG! ------" << RESET << endl;
+                cout << PAD; system("pause");
                 break;
             }
             case 3:{
                 system("cls");
-                cout <<"--------------- CHINH SUA SUC CHUA ----------------" << endl;
+                cout << PAD << DASH << endl;
+                cout << PAD << "                        CHINH SUA SUC CHUA                          \n";
+                cout << PAD << DASH << endl;
                 for(auto it = banan.begin(); it != banan.end(); it++){
-                    cout <<"Ban " << it->getSoBan() << " | Suc chua: " << it->getSucChua() << endl;
+                    cout << PAD << "Ban " << it->getSoBan() << " | Suc chua: " << it->getSucChua() << endl;
                 }
                 int SoBan;
                 auto it_ban = banan.end();
                 while(it_ban == banan.end()){
-                    cout <<"\nNhap so ban ban muon chinh sua (Nhan 0 de huy): "; cin >> SoBan;
+                    cout << "\n" << PAD << "Nhap so ban muon chinh sua (0 de huy): "; cin >> SoBan;
                     if(SoBan == 0) break; 
                     for(auto it = banan.begin(); it != banan.end(); it++){
                         if(it->getSoBan() == SoBan){
@@ -1487,46 +1605,48 @@ void chinhsuaBanAn(vector<BanAn> &banan){
                         }
                     }
                     if(it_ban == banan.end()){
-                        cout << RED << "So ban khong ton tai! Vui long nhap lai!" << RESET << endl;
+                        cout << PAD << RED << "So ban khong ton tai! Vui long nhap lai!" << RESET << endl;
                     }
                 }
                 if(SoBan == 0) break;
                 
                 int SucChua;
-                cout <<"Nhap suc chua moi cho Ban " << SoBan << ": "; cin >> SucChua;
+                cout << PAD << "Nhap suc chua moi cho Ban " << SoBan << ": "; cin >> SucChua;
                 it_ban->setSucChua(SucChua);
                 ghifileBanAn(banan);
                 
-                cout << GREEN << "------ DA CHINH SUA SUC CHUA THANH CONG! ------" << RESET << endl;
-                system("pause");
-                break; // Hồi nãy mi quên chữ break ở đây nè cha!
+                cout << PAD << GREEN << "------ DA CHINH SUA SUC CHUA THANH CONG! ------" << RESET << endl;
+                cout << PAD; system("pause");
+                break; 
             }
             case 4:{
                 system("cls");
-                cout <<"------------- DAT LAI LICH DAT BAN --------------" << endl;
+                cout << PAD << DASH << endl;
+                cout << PAD << "                       DAT LAI LICH DAT BAN                         \n";
+                cout << PAD << DASH << endl;
                 bool xacThucXoa = false;
                 int saiPass = 0;
                 
                 do{
-                    cout <<"Vui long nhap ma xac thuc de truy cap chuc nang 'Dat lai lich dat ban' (nhap 'x' de thoat): "; 
+                    cout << PAD << "Xac thuc chuc nang 'Dat lai lich dat ban' ('x' de thoat): "; 
                     string maxacthuc;
                     maxacthuc = nhapMK();
                     if(maxacthuc == "NV2026"){
                         xacThucXoa = true;
                     }
                     else if(maxacthuc == "x"){
-                        cout <<"Huy thao tac!" << endl;
-                        break; // Thoát khỏi do-while xác thực
+                        cout << PAD << RED << "Huy thao tac!" << RESET << endl;
+                        break; 
                     }
                     else{
-                        cout << RED << "Ma xac thuc khong chinh xac!!! Vui long nhap lai." << RESET << endl;
+                        cout << PAD << RED << "Ma xac thuc khong chinh xac!!! Vui long nhap lai." << RESET << endl;
                         saiPass++;
-                        cout <<"Ban chi con " << 3 - saiPass << " lan thu!!!" << endl;
+                        cout << PAD <<"Ban chi con " << 3 - saiPass << " lan thu!!!" << endl;
                         if(saiPass >= 3){
                             int thoi_gian_khoa = 10;
-                            cout <<"Ban da nhap sai qua nhieu lan. ";
+                            cout << PAD << RED << "Ban da nhap sai qua nhieu lan. " << RESET;
                             for(int i = thoi_gian_khoa; i >= 0; i--){
-                                cout <<"\rVui long thu lai sau: " << i << " giay..." << flush;
+                                cout <<"\r" << PAD <<"Vui long thu lai sau: " << i << " giay..." << flush;
                                 this_thread::sleep_for(seconds(1));
                             }
                             saiPass = 0;
@@ -1536,33 +1656,33 @@ void chinhsuaBanAn(vector<BanAn> &banan){
                 }while(!xacThucXoa);
 
                 if(!xacThucXoa) {
-                    system("pause");
-                    break; // Nếu nhập 'x' thoát ngang thì phải break khỏi case 4
+                    cout << PAD; system("pause");
+                    break; 
                 }
 
-                int xacNhan; // Biến để lấy câu trả lời
-                cout << RED <<"\nBan co chac chan muon XOA TAT CA LICH DAT BAN KHONG? (1. CO, 0. KHONG): " << RESET;
-                cin >> xacNhan; // Vá cái lỗi không chịu hỏi ý kiến khách ở đây
+                int xacNhan; 
+                cout << "\n" << PAD << RED <<"Ban co chac chan XOA TAT CA LICH KHONG? (1. CO, 0. KHONG): " << RESET;
+                cin >> xacNhan; 
                 
                 if(xacNhan == 1){
                     for(auto it = banan.begin(); it != banan.end(); it++){
                         it->getdsGioDat().clear();
-                        it->setTrangThai(Trong); // Xóa lịch thì reset luôn trạng thái thành Trống cho sạch
+                        it->setTrangThai(Trong); 
                     }
                     ghifileBanAn(banan);
-                    cout << GREEN << "------ DA XOA TAT CA LICH DAT BAN ------" << RESET << endl;
+                    cout << PAD << GREEN << "------ DA XOA TAT CA LICH DAT BAN ------" << RESET << endl;
                 } else {
-                    cout << "------ DA HUY THAO TAC XOA ------" << endl;
+                    cout << PAD << "------ DA HUY THAO TAC XOA ------" << endl;
                 }
                 
-                system("pause");
+                cout << PAD; system("pause");
                 break;
             }
             case 0:
                 break;
             default:
-                cout << RED << "Lua chon khong hop le. Vui long chon lai!" << RESET << endl;
-                system("pause");
+                cout << PAD << RED << "Lua chon khong hop le. Vui long chon lai!" << RESET << endl;
+                cout << PAD; system("pause");
                 break;
         }
     }
@@ -1570,10 +1690,12 @@ void chinhsuaBanAn(vector<BanAn> &banan){
 
 void goiMon(vector<BanAn> &DSban, const vector<MonAn> &thucdon){
     int soban;
-    cout << "\n                                      --------------- CHUC NANG GOI MON ---------------\n";
+    cout << "\n" << PAD << DASH << endl;
+    cout << PAD << "                        CHUC NANG GOI MON                           \n";
+    cout << PAD << DASH << endl;
     auto it_ban = DSban.end();
     while(it_ban == DSban.end()){
-        cout << "Nhap so ban muon goi mon (Nhan 0 de huy): "; cin >> soban;
+        cout << PAD << "Nhap so ban muon goi mon (Nhan 0 de huy): "; cin >> soban;
         if (soban == 0) return;
         for(auto it = DSban.begin(); it != DSban.end(); it++){
             if(it->getSoBan() == soban){
@@ -1581,22 +1703,21 @@ void goiMon(vector<BanAn> &DSban, const vector<MonAn> &thucdon){
                 break;
             }
         }
-        if(it_ban == DSban.end()) cout << RED << "So ban khong ton tai!" << RESET << endl;
+        if(it_ban == DSban.end()) cout << PAD << RED << "So ban khong ton tai!" << RESET << endl;
     }
 
     it_ban->setTrangThai(DangCoKhach);
     ghifileBanAn(DSban);
     
-    // Hiển thị Menu 
     hienthiMenu(thucdon);
     
     string luachon;
-    int soLuong; // Biến mới để hứng số lượng món
+    int soLuong; 
     
-    cout << "\n*** BAT DAU GOI MON CHO BAN SO " << soban << " ***\n";
+    cout << "\n" << PAD << "*** BAT DAU GOI MON CHO BAN SO " << soban << " ***\n";
     
     while(true){
-        cout << "Nhap ID mon an (Nhap 'x' hoac 'X' de dung): ";
+        cout << PAD << "Nhap ID mon an ('x' de dung): ";
         cin >> luachon;
         
         if(luachon == "x" || luachon == "X"){
@@ -1610,50 +1731,48 @@ void goiMon(vector<BanAn> &DSban, const vector<MonAn> &thucdon){
             for(auto it = thucdon.begin(); it != thucdon.end(); it++){
                 if(it->getIDMon() == idMon){
                     timThay = true;
-                    cout << " -> Nhap so luong cho mon [" << it->getTenMon() << "]: ";
+                    cout << PAD << " -> Nhap so luong cho [" << it->getTenMon() << "]: ";
                     cin >> soLuong;
                     
                     if (soLuong > 0) {
-                        // Vòng lặp đẩy món vào đơn hàng tương ứng với số lượng
                         for (int k = 0; k < soLuong; k++) {
-                    DSban[soban-1].goiMonChoBan(*it);
+                            DSban[soban-1].goiMonChoBan(*it);
                         }
-                        cout << " ===> Da them " << soLuong << " phan [" << it->getTenMon() << "] vao ban " << soban << "!\n\n";
+                        cout << PAD << GREEN << " ===> Da them " << soLuong << " phan [" << it->getTenMon() << "] vao ban " << soban << "!\n\n" << RESET;
                     } else {
-                        cout << " ===> Loi: So luong phai lon hon 0!\n\n";
+                        cout << PAD << RED << " ===> Loi: So luong phai lon hon 0!\n\n" << RESET;
                     }
                     break;
                 }
             }
             if(!timThay){
-                cout << " ===> Khong tim thay mon an co ID: " << idMon << " trong thuc don!\n\n";
+                cout << PAD << RED << " ===> Khong tim thay mon co ID: " << idMon << "!\n\n" << RESET;
             }
         } 
         catch (const invalid_argument& e) {
-            cout << " ===> Loi: Vui long chi nhap ID (so) hoac chu 'x' de thoat!\n\n";
+            cout << PAD << RED << " ===> Loi: Chi nhap ID(so) hoac 'x' de thoat!\n\n" << RESET;
         }
     }
     
-    cout << "\n=> Goi mon hoan tat cho ban so " << soban << "!\n";
-    cout << "=> Tong tien tam tinh hien tai: " 
-         << formatMoney(DSban[soban-1].getDonHang().getTongGiaTien()) << " VND\n";
+    cout << "\n" << PAD << "=> Goi mon hoan tat cho ban so " << soban << "!\n";
+    cout << PAD << "=> Tong tien tam tinh: " << GREEN << formatMoney(DSban[soban-1].getDonHang().getTongGiaTien()) << " VND\n" << RESET;
 }
 
 void xuatHoaDonRaFile(vector<BanAn> &DSban) {
     int soban;
-    cout << "\n                                      ------------- THANH TOAN VA XUAT BILL -------------\n";
+    cout << "\n" << PAD << DASH << endl;
+    cout << PAD << "                    THANH TOAN VA XUAT BILL                         \n";
+    cout << PAD << DASH << endl;
     
     if(DSban.empty()) {
-        cout << "=> He thong chua co du lieu ban an!\n";
+        cout << PAD << "=> He thong chua co du lieu ban an!\n";
         return;
     }
 
-    cout << "Nhap so ban muon thanh toan: ";
-    
     auto it_ban = DSban.end();
     while(it_ban == DSban.end()){
-        cout <<"\nKhach hang ngoi ban nao? (Nhap so ban, Nhan 0 de huy): "; cin >> soban;
-        if(soban == 0) return; // Khúc ni cho người ta đường lui nếu lỡ bấm lộn
+        cout << PAD << "Khach hang ngoi ban nao? (0 de huy): "; cin >> soban;
+        if(soban == 0) return; 
         for(auto it = DSban.begin(); it != DSban.end(); it++){
             if(it->getSoBan() == soban){
                 it_ban = it;
@@ -1661,16 +1780,14 @@ void xuatHoaDonRaFile(vector<BanAn> &DSban) {
             }
         }
         if(it_ban == DSban.end()){
-            cout << RED << "So ban khong ton tai! Vui long nhap lai!" << RESET << endl;
+            cout << PAD << RED << "So ban khong ton tai! Vui long nhap lai!" << RESET << endl;
         }
     }
 
-    // Lấy tham chiếu trực tiếp đến bàn để sửa dữ liệu
     BanAn &banChon = DSban[soban - 1];
 
-    // Kiểm tra xem bàn có đang trống không
     if (banChon.getTrangThai() == Trong || banChon.getTrangThai() == BAOTRI) {
-        cout << "=> Ban so " << soban << " hien dang TRONG, khong co hoa don de thanh toan!\n";
+        cout << PAD << "=> Ban " << soban << " dang TRONG hoac BAO TRI!\n";
         return;
     }
 
@@ -1678,39 +1795,38 @@ void xuatHoaDonRaFile(vector<BanAn> &DSban) {
     vector<MonAn> dsMon = dh.getDanhsachMonAn();
 
     if (dsMon.empty()) {
-        cout << "=> Ban so " << soban << " dang co khach nhung chua goi mon nao!\n";
+        cout << PAD << "=> Ban " << soban << " dang co khach nhung chua goi mon!\n";
         banChon.donBan(); 
         return;
     }
 
-    string tenFile = "HoaDon_Ban_" + to_string(soban) + ".txt";
+    string tenFile = "HoaDon_Ban_" + to_string(soban) + " - " + getRealTime() + ".txt";
     ofstream fileOut;
     fileOut.open(tenFile, ios::out);
 
     if (!fileOut.is_open()) {
-        cout << "=> Loi: Khong the tao duoc file hoa don!\n";
+        cout << PAD << RED << "=> Loi: Khong the tao duoc file hoa don!\n" << RESET;
         return;
     }
 
-    string pad = "                              "; 
     int width = 52; 
     
     fileOut << "\n";
-    fileOut << pad << setfill('=') << setw(width) << "" << endl;
+    fileOut << PAD << setfill('=') << setw(width) << "" << endl;
     fileOut << setfill(' ');
-    fileOut << pad << "|               NHA HANG DANG CAP                  |\n";
-    fileOut << pad << "|               HOA DON THANH TOAN                 |\n";
-    fileOut << pad << setfill('=') << setw(width) << "" << endl;
-    fileOut << setfill(' ');
-    
-    fileOut << pad << "  Ban so: " << soban << "\n";
-    fileOut << pad << setfill('-') << setw(width) << "" << endl;
+    fileOut << PAD << "|               NHA HANG DANG CAP                  |\n";
+    fileOut << PAD << "|               HOA DON THANH TOAN                 |\n";
+    fileOut << PAD << setfill('=') << setw(width) << "" << endl;
     fileOut << setfill(' ');
     
-    fileOut << pad << left << setw(30) << "  Ten Mon" 
+    fileOut << PAD << "  Ban so: " << soban << "\n";
+    fileOut << PAD << setfill('-') << setw(width) << "" << endl;
+    fileOut << setfill(' ');
+    
+    fileOut << PAD << left << setw(30) << "  Ten Mon" 
          << right << setw(5) << "SL" 
             << right << setw(17) << "Thanh Tien" << "\n";
-    fileOut << pad << setfill('-') << setw(width) << "" << endl;
+    fileOut << PAD << setfill('-') << setw(width) << "" << endl;
     fileOut << setfill(' ');
 
     vector<string> tenMonDaIn;
@@ -1735,30 +1851,25 @@ void xuatHoaDonRaFile(vector<BanAn> &DSban) {
             tenMonDaIn.push_back(dsMon[i].getTenMon()); 
             
             string tenMon = dsMon[i].getTenMon();
-            int maxLen = 25; // Giới hạn số ký tự mỗi dòng
+            int maxLen = 25; 
 
             if (tenMon.length() <= maxLen) {
-                // Nếu ngắn hơn 25 ký tự thì in bình thường trên 1 dòng
-                fileOut << pad << "  " << left << setw(28) << tenMon 
+                fileOut << PAD << "  " << left << setw(28) << tenMon 
                         << right << setw(5) << soLuongGop 
                         << right << setw(17) << formatMoney(thanhTien) + "d" << "\n";
             } else {
-                // Nếu quá 25 ký tự, tìm khoảng trắng gần nhất để cắt (không bị đứt chữ)
                 int spacePos = tenMon.find_last_of(" ", maxLen);
                 if (spacePos == string::npos || spacePos == 0) spacePos = maxLen; 
 
                 string dong1 = tenMon.substr(0, spacePos);
                 string phanConLai = tenMon.substr(spacePos + 1); 
 
-                // In dòng 1 (Tên món phần đầu + SL + Tiền)
-                fileOut << pad << "  " << left << setw(28) << dong1 
+                fileOut << PAD << "  " << left << setw(28) << dong1 
                         << right << setw(5) << soLuongGop 
                         << right << setw(17) << formatMoney(thanhTien) + "d" << "\n";
 
-                // Vòng lặp in các dòng tiếp theo (chỉ in chữ, phần SL và Tiền để trống)
                 while (phanConLai.length() > 0) {
                     int nextCut = phanConLai.length();
-                    // Nếu phần dư vẫn dài hơn 25, lại tiếp tục cắt ở khoảng trắng
                     if (phanConLai.length() > maxLen) {
                         nextCut = phanConLai.find_last_of(" ", maxLen);
                         if (nextCut == string::npos || nextCut == 0) nextCut = maxLen;
@@ -1768,98 +1879,84 @@ void xuatHoaDonRaFile(vector<BanAn> &DSban) {
                     if (nextCut < phanConLai.length()) {
                         phanConLai = phanConLai.substr(nextCut + 1);
                     } else {
-                        phanConLai = ""; // Hết chữ thì dừng vòng lặp
+                        phanConLai = ""; 
                     }
-                    fileOut << pad << "    " << left << setw(26) << dongTiep << "\n";
+                    fileOut << PAD << "    " << left << setw(26) << dongTiep << "\n";
                 }
             }
         }
     }
 
-    fileOut << pad << setfill('-') << setw(width) << "" << endl;
+    fileOut << PAD << setfill('-') << setw(width) << "" << endl;
     fileOut << setfill(' ');
-    fileOut << pad << left << setw(35) << "  TONG CONG: " 
+    fileOut << PAD << left << setw(35) << "  TONG CONG: " 
             << right << setw(17) << formatMoney(dh.getTongGiaTien()) + "d" << "\n";
-    fileOut << pad << setfill('=') << setw(width) << "" << endl;
+    fileOut << PAD << setfill('=') << setw(width) << "" << endl;
     fileOut << setfill(' ');
-    fileOut << pad << "          CAM ON QUY KHACH VA HEN GAP LAI!          \n";
-    fileOut << pad << setfill('=') << setw(width) << "" << endl;
+    fileOut << PAD << "          CAM ON QUY KHACH VA HEN GAP LAI!          \n";
+    fileOut << PAD << setfill('=') << setw(width) << "" << endl;
     
     fileOut.close();
     banChon.donBan();
     ghifileBanAn(DSban);
-    cout << "\n=> Da thanh toan va in hoa don ra file [" << tenFile << "] thanh cong!\n";
-    cout << "=> Ban so " << soban << " da duoc don dep ve trang thai TRONG.\n";
+    cout << "\n" << PAD << GREEN << "=> Da in hoa don ra file [" << tenFile << "]!\n" << RESET;
+    cout << PAD << "=> Ban " << soban << " da duoc don dep ve trang thai TRONG.\n";
 }
 
 void displayChucNangKH(KhachHang kh){
     system("cls");
-    cout<<"                                                            "<<kh.getTen()<<" - "<<kh.getuID()<<endl;
-    cout<<"                              +---------------------------------CHUC NANG KHACH HANG-------------------------------+"<<endl;
-    cout<<"                              |                               1.Hien thi MENU                                      |"<<endl;
-    cout<<"                              |                               2.Doi mat khau                                       |"<<endl;
-    cout<<"                              |                               3.Dang xuat                                          |"<<endl;
-    cout<<"                              +------------------------------------------------------------------------------------+"<<endl;
+    cout << PAD << "[" << kh.getTen() << " - ID: " << kh.getuID() << "]\n";
+    cout << PAD << "+---------------------- CHUC NANG KHACH HANG ------------------------+\n";
+    cout << PAD << "|                       1. Hien thi MENU                             |\n";
+    cout << PAD << "|                       2. Doi mat khau                              |\n";
+    cout << PAD << "|                       3. Dang xuat                                 |\n";
+    cout << PAD << LINE << endl;
 }
 
 void displayChucNangNV(NhanVien nv){
     system("cls");
-    cout<<"                                                            "<<nv.getTen()<<"-"<<nv.getuID()<<endl;
-    cout<<"                              +---------------------------------CHUC NANG NHAN VIEN--------------------------------+"<<endl;
-    cout<<"                              |                               1.Hien thi MENU                                      |"<<endl;
-    cout<<"                              |                               2.Quan ly ban an                                     |"<<endl;
-    cout<<"                              |                               3.Goi mon                                            |"<<endl;
-    cout<<"                              |                               4.Thanh toan & xuat hoa don                          |"<<endl;
-    cout<<"                              |                               5.Doi mat khau                                       |"<<endl;
-    cout<<"                              |                               6.Dang xuat                                          |"<<endl;
-    cout<<"                              +------------------------------------------------------------------------------------+"<<endl;
+    cout << PAD << "[" << nv.getTen() << " - ID: " << nv.getuID() << "]\n";
+    cout << PAD << "+----------------------- CHUC NANG NHAN VIEN ------------------------+\n";
+    cout << PAD << "|                       1. Hien thi MENU                             |\n";
+    cout << PAD << "|                       2. Quan ly ban an                            |\n";
+    cout << PAD << "|                       3. Goi mon                                   |\n";
+    cout << PAD << "|                       4. Thanh toan & xuat hoa don                 |\n";
+    cout << PAD << "|                       5. Doi mat khau                              |\n";
+    cout << PAD << "|                       6. Dang xuat                                 |\n";
+    cout << PAD << LINE << endl;
 }
 
 void displayChucNangQL(QuanLy ql){
     system("cls");
-    cout<<"                                                            "<<ql.getTen()<<"-"<<ql.getuID()<<endl;
-    cout<<"                              +---------------------------------CHUC NANG QUAN LY----------------------------------+"<<endl;
-    cout<<"                              |                               1.Hien thi MENU                                      |"<<endl;
-    cout<<"                              |                               2.Quan ly ban an                                     |"<<endl;
-    cout<<"                              |                               3.Goi mon                                            |"<<endl;
-    cout<<"                              |                               4.Thanh toan & xuat hoa don                          |"<<endl;
-    cout<<"                              |                               5.Quan ly thuc don                                   |"<<endl;
-    cout<<"                              |                               6.Doi mat khau                                       |"<<endl;
-    cout<<"                              |                               7.Chinh sua ban an                                   |"<<endl;
-    cout<<"                              |                               8.Dang xuat                                          |"<<endl;
-    cout<<"                              +------------------------------------------------------------------------------------+"<<endl;
+    cout << PAD << "[" << ql.getTen() << " - ID: " << ql.getuID() << "]\n";
+    cout << PAD << "+------------------------ CHUC NANG QUAN LY -------------------------+\n";
+    cout << PAD << "|                       1. Hien thi MENU                             |\n";
+    cout << PAD << "|                       2. Quan ly ban an                            |\n";
+    cout << PAD << "|                       3. Goi mon                                   |\n";
+    cout << PAD << "|                       4. Thanh toan & xuat hoa don                 |\n";
+    cout << PAD << "|                       5. Quan ly thuc don                          |\n";
+    cout << PAD << "|                       6. Doi mat khau                              |\n";
+    cout << PAD << "|                       7. Chinh sua ban an                          |\n";
+    cout << PAD << "|                       8. Dang xuat                                 |\n";
+    cout << PAD << LINE << endl;
 }
 
 int main(){
-    vector<KhachHang> kh;
-    if(docfileKH(kh)){
-        cout<<"Doc file khach hang thanh cong!\n";
-    } else cout<<"KHONG DOC DUOC FILE KHACH HANG";
-    vector<NhanVien> nv;
-    if(docfileNV(nv)){
-        cout<<"Doc file nhan vien thanh cong!\n";
-    } else cout<<"KHONG DOC DUOC FILE NHAN VIEN";
-    vector<QuanLy> ql;
-    if(docfileQL(ql)){
-        cout<<"Doc file quan ly thanh cong!\n";
-    } else cout<<"KHONG DOC DUOC FILE QUAN LY";
-    vector<MonAn> thucdon;
-    if(docfileMonAn(thucdon)){
-        cout<<"Doc file thuc don thanh cong!\n";
-    } else cout<<"KHONG DOC DUOC FILE THUC DON";
-    vector<BanAn> DSban;
-    if(docfileBanAn(DSban)){
-        cout<<"Doc file ban an thanh cong!\n";
-    } else cout<<"KHONG DOC DUOC FILE BAN AN";
+    vector<KhachHang> kh; docfileKH(kh);
+    vector<NhanVien> nv; docfileNV(nv);
+    vector<QuanLy> ql; docfileQL(ql);
+    vector<MonAn> thucdon; docfileMonAn(thucdon);
+    vector<BanAn> DSban; docfileBanAn(DSban);
+    
     long long login_id;
     do{
         firstdisplay();
         int k;
-        cout<<"                                     NHAP LUA CHON CUA BAN (1 HOAC 2 HOAC 3): ";
+        cout << PAD << "NHAP LUA CHON CUA BAN (1-3): ";
         cin>>k;
         while(!(k>=1 && k<=3)){
-            cout<<"                                   --LUA CHON KHONG HOP LE. VUI LONG NHAP LAI--";
-            cout<<"                                     NHAP LUA CHON CUA BAN (1 HOAC 2 HOAC 3): ";
+            cout << PAD << RED << "-- LUA CHON KHONG HOP LE! --\n" << RESET;
+            cout << PAD << "NHAP LUA CHON CUA BAN (1-3): ";
             cin>>k;
         }
         if(k==1){
@@ -1869,12 +1966,12 @@ int main(){
             login_id=dangky(kh, nv, ql);
         }
         if(k==3){
-            cout<<"\n                             ----------------------KET THUC-----------------------\n";
-            system("pause");
+            cout<<"\n" << RED << PAD << "---------------------- KET THUC ----------------------\n" << RESET;
+            cout << PAD; system("pause");
             return 0;
         }
-        this_thread::sleep_for(seconds(3));
-        if(login_id>=300000){ //khach hang
+        this_thread::sleep_for(seconds(2));
+        if(login_id>=300000){ 
             int n;
             int index_kh=-1;
             KhachHang kh_current;
@@ -1887,162 +1984,165 @@ int main(){
             }
             do{
                 displayChucNangKH(kh_current);
-                cout<<"                                     NHAP LUA CHON CUA BAN (1-3): ";
+                cout << PAD << "NHAP LUA CHON CUA BAN (1-3): ";
                 cin>>n;
                 while(!(n>=1 && n<=3)){
-                    cout<<"                                   --LUA CHON KHONG HOP LE. VUI LONG NHAP LAI--";
-                    cout<<"                                     NHAP LUA CHON CUA BAN (1-3): ";
+                    cout << PAD << RED << "-- LUA CHON KHONG HOP LE! --\n" << RESET;
+                    cout << PAD << "NHAP LUA CHON CUA BAN (1-3): ";
                     cin>>n;
                 }
                 switch(n){
                     case 1:
                         cout<<endl;
                         hienthiMenu(thucdon);
-                        cout<<endl<<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
+                        cout<<endl<< PAD <<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
                         getch();
                         break;
                     case 2:
                         cout<<endl;
                         kh[index_kh].doimatkhau();
                         capnhatFileKH(kh);
-                        cout<<endl<<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..." <<endl;
+                        cout<<endl<< PAD <<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..." <<endl;
                         getch();
                         break;
                     case 3:
-                        cout<<"\n                             ----------------------DANG XUAT THANH CONG-----------------------\n";
-                        system("pause");
+                        cout<<"\n" << PAD << "--------------- DANG XUAT THANH CONG ---------------\n";
+                        cout << PAD; system("pause");
+                        system("cls");
                         break;
                 }
             } while(n!=3);
         }
 
-        if(login_id<300000 && login_id>=200000){ //nhan vien
+        if(login_id<300000 && login_id>=200000){ 
             int n;
             int index_nv=-1;
             NhanVien nv_current;
             for(int i=0;i<nv.size(); i++){
                 if(login_id==nv[i].getuID()){
                     nv_current=nv[i];
-                    index_nv = i; // Lưu lại vị trí của nhân viên hiện tại trong vector nv để tiện cho việc cập nhật mật khẩu sau này
+                    index_nv = i; 
                     break;
                 }
             }
             do{
                 displayChucNangNV(nv_current);
-                cout<<"                                     NHAP LUA CHON CUA BAN (1-6): ";
+                cout << PAD << "NHAP LUA CHON CUA BAN (1-6): ";
                 cin>>n;
                 while(!(n>=1 && n<=6)){
-                    cout<<"                                   --LUA CHON KHONG HOP LE. VUI LONG NHAP LAI--";
-                    cout<<"                                     NHAP LUA CHON CUA BAN (1-6): ";
+                    cout << PAD << RED << "-- LUA CHON KHONG HOP LE! --\n" << RESET;
+                    cout << PAD << "NHAP LUA CHON CUA BAN (1-6): ";
                     cin>>n;
                 }
                 switch(n){
                     case 1:
                         cout<<endl;
                         hienthiMenu(thucdon);
-                        cout<<endl<<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
+                        cout<<endl<< PAD <<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
                         getch();
                         break;
                     case 2:
                         cout<<endl;
                         quanlyBanAn(DSban);
-                        cout<<endl<<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
+                        cout<<endl<< PAD <<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
                         getch();
                         break;
                     case 3:
                         cout<<endl;
                         goiMon(DSban, thucdon);
-                        cout<<endl<<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
+                        cout<<endl<< PAD <<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
                         getch();
                         break;
                     case 4:
                         cout<<endl;
                         xuatHoaDonRaFile(DSban);
-                        cout<<endl<<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
+                        cout<<endl<< PAD <<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
                         getch();
                         break;
                     case 5:
                         cout<<endl;
                         nv[index_nv].doimatkhau();
                         capnhatFileNV(nv);
-                        cout<<endl<<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..." <<endl;
+                        cout<<endl<< PAD <<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..." <<endl;
                         getch();
                         break;
                     case 6:
-                        cout<<"\n                             ----------------------DANG XUAT THANH CONG-----------------------\n";
-                        system("pause");
+                        cout<<"\n" << PAD << "--------------- DANG XUAT THANH CONG ---------------\n";
+                        cout << PAD; system("pause");
+                        system("cls");
                         break;
                 }
             }while(n!=6);
         }
 
-        if(login_id>=100000 && login_id<200000){ //quan ly
+        if(login_id>=100000 && login_id<200000){ 
             int n;
             int index_ql=-1;
             QuanLy ql_current;
             for(int i=0;i<ql.size(); i++){
                 if(login_id==ql[i].getuID()){
                     ql_current=ql[i];
-                    index_ql = i; // Lưu lại vị trí của nhân viên hiện tại trong vector nv để tiện cho việc cập nhật mật khẩu sau này
+                    index_ql = i; 
                     break;
                 }
             }
             do{
                 displayChucNangQL(ql_current);
-                cout<<"                                     NHAP LUA CHON CUA BAN (1-8): ";
+                cout << PAD << "NHAP LUA CHON CUA BAN (1-8): ";
                 cin>>n;
                 while(!(n>=1 && n<=8)){
-                    cout<<"                                   --LUA CHON KHONG HOP LE. VUI LONG NHAP LAI--";
-                    cout<<"                                     NHAP LUA CHON CUA BAN (1-8): ";
+                    cout << PAD << RED << "-- LUA CHON KHONG HOP LE! --\n" << RESET;
+                    cout << PAD << "NHAP LUA CHON CUA BAN (1-8): ";
                     cin>>n;
                 }
                 switch(n){
                     case 1:
                         cout<<endl;
                         hienthiMenu(thucdon);
-                        cout<<endl<<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
+                        cout<<endl<< PAD <<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
                         getch();
                         break;
                     case 2:
                         cout<<endl;
                         quanlyBanAn(DSban);
-                        cout<<endl<<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
+                        cout<<endl<< PAD <<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
                         getch();
                         break;
                     case 3:
                         cout<<endl;
                         goiMon(DSban, thucdon);
-                        cout<<endl<<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
+                        cout<<endl<< PAD <<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
                         getch();
                         break;
                     case 4:
                         cout<<endl;
                         xuatHoaDonRaFile(DSban);
-                        cout<<endl<<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
+                        cout<<endl<< PAD <<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
                         getch();
                         break;
                     case 5:
                         cout<<endl;
                         quanlithucdon(thucdon);
-                        cout<<endl<<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
+                        cout<<endl<< PAD <<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..."<<endl;
                         getch();
                         break;
                     case 6:
                         cout<<endl;
                         ql[index_ql].doimatkhau();
                         capnhatFileQL(ql);
-                        cout<<endl<<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..." <<endl;
+                        cout<<endl<< PAD <<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..." <<endl;
                         getch();
                         break;
                     case 7:
                         cout <<endl;
                         chinhsuaBanAn(DSban);
-                        cout<<endl<<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..." <<endl;
+                        cout<<endl<< PAD <<"Nhan PHIM BAT KY de quay lai man hinh chuc nang..." <<endl;
                         getch();
                         break;
                     case 8:
-                        cout<<"\n                             ----------------------DANG XUAT THANH CONG-----------------------\n";
-                        system("pause");
+                        cout<<"\n" << PAD << "--------------- DANG XUAT THANH CONG ---------------\n";
+                        cout << PAD; system("pause");
+                        system("cls");
                         break;
                 }
             }while(n!=8);
