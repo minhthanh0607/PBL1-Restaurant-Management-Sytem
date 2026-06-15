@@ -86,7 +86,6 @@ class people{
         bool checkMK(string mk){
             return password == mk;
         }
-        friend void hienthiMenu();
         virtual void thongtin(){
             cout << PAD << left << setw(30) << "1. Ho va Ten: " << ten << endl;
             cout << PAD << left << setw(30) << "2. Tuoi: " << tuoi << endl;
@@ -161,8 +160,8 @@ class KhachHang : public people{
         int getDiem(){
             return diem;
         }
-        friend istream& operator >>(istream&, KhachHang khac);
-        KhachHang& operator =(const KhachHang kh1){
+        friend istream& operator >>(istream&, KhachHang& khac);
+        KhachHang& operator =(const KhachHang& kh1){
             ten = kh1.ten;
             tuoi = kh1.tuoi;
             uID = kh1.uID;
@@ -170,6 +169,10 @@ class KhachHang : public people{
             phone = kh1.phone;
             diem = kh1.diem;
             return *this;
+        }
+        void thongtin() override{
+            people::thongtin();
+            cout << PAD << left << setw(30) << "6. So diem tich luy: " << diem << endl;
         }
 };
 
@@ -179,15 +182,75 @@ class NhanVien : public people{
         int SoCaLamViec;
         bool TrangThaiLamViec;
     public:
-
+        friend istream& operator >>(istream&, NhanVien& khac);
+        NhanVien& operator =(const NhanVien& kh1){
+            ten = kh1.ten;
+            tuoi = kh1.tuoi;
+            uID = kh1.uID;
+            gioitinh = kh1.gioitinh;
+            phone = kh1.phone;
+            LuongCoBan = kh1.LuongCoBan;
+            return *this;
+        }
+        void thongtin() override{
+            people::thongtin();
+            cout << PAD << left << setw(30) <<"6. Luong co ban: " << LuongCoBan << endl;
+            cout << PAD << left << setw(30) <<"7. So ca lam viec: " << SoCaLamViec << endl;
+        }
 };
 
 class QuanLy : public people{
     private:
         float LuongCung;
     public:
-
+        friend istream& operator >>(istream&, QuanLy& khac);
+        QuanLy& operator =(const QuanLy& kh1){
+            ten = kh1.ten;
+            tuoi = kh1.tuoi;
+            uID = kh1.uID;
+            gioitinh = kh1.gioitinh;
+            phone = kh1.phone;
+            LuongCung = kh1.LuongCung;
+            return *this;
+        }
+        void thongtin() override{
+            people::thongtin();
+            cout << PAD << left << setw(30) << "6. Luong cung: " << LuongCung << endl;
+        }
 };
+istream& operator >>(istream& in, KhachHang& khac){
+    cout <<"Nhap ho va ten: "; in >> khac.ten;
+    cout <<"Nhap tuoi: "; in >> khac.tuoi;
+    cout <<"Nhap uID: "; in >> khac.uID;
+    int n;
+    cout <<"Nhap gioi tinh: (1. Nam, 2. Nu)"; in >> n;
+    khac.setgioitinh(Kieugioitinh(n));
+    cout <<"Nhap SDT: "; in >> khac.phone;
+    return in;
+}
+istream& operator >>(istream& in, NhanVien& khac){
+    cout <<"Nhap ho va ten: "; in >> khac.ten;
+    cout <<"Nhap tuoi: "; in >> khac.tuoi;
+    cout <<"Nhap uID: "; in >> khac.uID;
+    int n;
+    cout <<"Nhap gioi tinh: (1. Nam, 2. Nu)"; in >> n;
+    khac.setgioitinh(Kieugioitinh(n));
+    cout <<"Nhap SDT: "; in >> khac.phone;
+    cout <<"Nhap luong co ban: "; in >> khac.LuongCoBan;
+    return in;
+}
+istream& operator >>(istream& in, QuanLy& khac){
+    cout <<"Nhap ho va ten: "; in >> khac.ten;
+    cout <<"Nhap tuoi: "; in >> khac.tuoi;
+    cout <<"Nhap uID: "; in >> khac.uID;
+    int n;
+    cout <<"Nhap gioi tinh: (1. Nam, 2. Nu)"; in >> n;
+    khac.setgioitinh(Kieugioitinh(n));
+    cout <<"Nhap SDT: "; in >> khac.phone;
+    cout <<"Nhap luong cung: "; in >> khac.LuongCung;
+    return in;
+}
+
 
 class MonAn{
     private:
@@ -1730,7 +1793,7 @@ void xuatHoaDonRaFile(vector<BanAn> &DSban) {
         return;
     }
 
-    string tenFile = "HoaDon_Ban_" + to_string(soban) + ".txt";
+    string tenFile = "HoaDon_Ban_" + to_string(soban) + " - " + getRealTime() + ".txt";
     ofstream fileOut;
     fileOut.open(tenFile, ios::out);
 

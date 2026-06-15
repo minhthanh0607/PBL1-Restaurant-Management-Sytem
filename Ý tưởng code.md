@@ -64,9 +64,3 @@ DONE        +Thêm/xóa món ăn, đổi giá
 -đang làm chức năng gọi món cho bàn nào đó của nhân viên quản lý, sau đó thanh toán, sau khi thanh toán xong thì xóa hết các món mà bàn đã chọn để khách sau vô
 -override ham thong tin
 -LÀM ĐỦ 4 CHỨC NĂNG CỦA OOP
-
-chinrh lai display menu
-chao Ken bi loi
-Ten - Id lech so voi chuc nang quan li
-chinh lai quan li ban an
-mat khau phai nhan 2 lan moiw thoat duoc (nhan enter xong phai nhan 1 nut nao do nua)
