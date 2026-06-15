@@ -914,11 +914,28 @@ bool ghifileMonAn(vector<MonAn> &thucdon){
 }
 
 void firstdisplay(){
+    // Khung WELCOME
     cout << PAD << LINE << endl;
-    cout << PAD << "|                              MENU                                  |\n";
-    cout << PAD << "|                           1. Dang nhap                             |\n";
-    cout << PAD << "|                           2. Dang ky                               |\n";
-    cout << PAD << "|                           3. Thoat phan mem                        |\n";
+    cout << PAD << "|                              -WELCOME-                             |\n";
+    cout << PAD << "|                                                                    |\n";
+    cout << PAD << "|                     -HE THONG QUAN LY NHA HANG-                    |\n";
+    cout << PAD << "|                                                                    |\n";
+    cout << PAD << "|  Thanh vien:                                                       |\n";
+    cout << PAD << "|  - Nguyen Minh Thanh                 25VDT/106250375               |\n";
+    cout << PAD << "|  - Vo Quang Bach                     25VDT/106250325               |\n";
+    cout << PAD << "|                                                                    |\n";
+    cout << PAD << "|  Giang vien huong dan:                                             |\n";
+    cout << PAD << "|  - Nguyen Duy Nhat Vien              Khoa Dien Tu - Vien Thong     |\n";
+    cout << PAD << "|                                                                    |\n";
+    cout << PAD << "|  Hoc phan:                                                         |\n";
+    cout << PAD << "|  - PBL1: Lap Trinh                                                 |\n";
+    cout << PAD << LINE << endl;
+    
+    // Khung MENU dính liền ở dưới
+    cout << PAD << "+--------------------------------MENU--------------------------------+\n";
+    cout << PAD << "|                       1. Dang nhap                                 |\n";
+    cout << PAD << "|                       2. Dang ky                                   |\n";
+    cout << PAD << "|                       3. Thoat phan mem                            |\n";
     cout << PAD << LINE << endl;
 }
 
