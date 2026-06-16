@@ -9,6 +9,7 @@
 204|Tom Hum Pho Mai Dut Lo|180000
 205|Bao Ngu Uc Sot Me|200000
 206|Cua Rang Me|150000
+207|Tom Sot Bo Toi|100000
 300|Chocolate|40000
 301|Panacotta|40000
 302|Cream Brulee|50000

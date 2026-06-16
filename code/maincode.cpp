@@ -1009,8 +1009,9 @@ void quanlithucdon(vector<MonAn> &thucdon){
     
     while(choice != 0 && choice != 1 && choice != 2){
         cout << PAD << RED << "Lua chon khong hop le. Vui long nhap lai!" << RESET << endl;
-        cout << PAD << "NHAP LUA CHON CUA BAN: "; cin >> n;
+        cout << PAD << "NHAP LUA CHON CUA BAN: "; cin >> choice;
     }
+    if(choice == 0) n = 0;
     while(n != 0){
         switch(choice){
             case 1:{
