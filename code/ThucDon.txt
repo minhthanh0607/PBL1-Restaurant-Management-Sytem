@@ -1,6 +1,6 @@
-100|Salad Ca Hoi|80000
 101|Banh Mi Bo Toi|70000
 102|Khoai Tay Chien|50000
+103|Salad Ca Hoi|100000
 200|Ga Chien Mam|100000
 201|Steak|150000
 202|Khoai Tay Nghien|70000

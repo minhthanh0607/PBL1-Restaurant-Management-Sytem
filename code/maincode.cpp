@@ -873,30 +873,38 @@ bool capnhatFileQL(vector<QuanLy> &ql){
 }
 
 bool docfileMonAn(vector<MonAn> &thucdon){
-    ifstream in; 
-    in.open("ThucDon.txt", ios::in);
-    if(in.is_open()){
-        string dong;
-        while(getline(in, dong)){
-            stringstream ss(dong);
+    fstream doc; 
+    int n;
+    string temp, line;
+    doc.open("ThucDon.txt", ios::in);
+    if(doc.is_open()){
+        while(getline(doc,line)){
+            stringstream ss(line);
+            n = 0;
             string IDMon, TenMon, GiaTien;
-            if(dong.empty()) continue;
-            if(getline(ss, IDMon, '|') && getline(ss, TenMon, '|') && getline(ss, GiaTien)){
-                MonAn temp;
-                temp.setIDMon(stoi(IDMon));
-                temp.setTenMon(TenMon);
-                temp.setGiaTien(stoll(GiaTien));
-                thucdon.push_back(temp);
-            }
+            MonAn monan_temp;
+            getline(ss, IDMon, '|');
+            getline(ss, TenMon, '|');
+            getline(ss, GiaTien);
+            monan_temp.setIDMon(stoi(IDMon));
+            monan_temp.setTenMon(TenMon);
+            monan_temp.setGiaTien(stoll(GiaTien));
+            thucdon.push_back(monan_temp);
         }
-        in.close();
-        return true;
-    } else {
+    }
+
+    else{
         return false;
     }
+    doc.close();
+    return true;
 }
 
 bool ghifileMonAn(vector<MonAn> &thucdon){
+    int n = 1;
+    string ten;
+    long long gia;
+    MonAn temp;
     fstream ghi;
     ghi.open("ThucDon.txt", ios::out);
     if(ghi.is_open()){
@@ -1001,7 +1009,7 @@ void quanlithucdon(vector<MonAn> &thucdon){
     
     while(choice != 0 && choice != 1 && choice != 2){
         cout << PAD << RED << "Lua chon khong hop le. Vui long nhap lai!" << RESET << endl;
-        cout << PAD << "NHAP LUA CHON CUA BAN: "; cin >> n;
+        cout << PAD << "NHAP LUA CHON CUA BAN: "; cin >> choice;
     }
     while(n != 0){
         switch(choice){
@@ -1112,38 +1120,40 @@ string minutesToTime(int totalMinutes) {
 }
 
 bool docfileBanAn(vector<BanAn> &banan){
-    ifstream in;
-    in.open("BanAn.txt", ios::in);
-    if(in.is_open()){
-        string dong;
-        while(getline(in, dong)){
-            stringstream ss(dong);
+    fstream doc;
+    doc.open("BanAn.txt", ios::in);
+    if(doc.is_open()){
+        string temp;
+        while(getline(doc,temp)){
+            if(temp.empty()) continue;
+            stringstream ss(temp);
             string SoBan, TrangThai, GioDat, TenKhachHang, SDT, SucChua;
-            if(dong.empty()) continue;
-            if(getline(ss, SoBan, '|') && getline(ss, SucChua, '|') && getline(ss, TrangThai, '|')){
-                BanAn temp;
-                temp.setSoBan(stoi(SoBan));
-                temp.setSucChua(stoi(SucChua));
-                temp.setTrangThai((State)stoi(TrangThai));
-                while(getline(ss, GioDat, '-')){ // dùng while lỡ có 2 ca đặt bàn trở lên luôn
-                    if(getline(ss, TenKhachHang, '-') && getline(ss, SDT, '|')){
-                        ThongTinDatBan khach_temp;
-                        khach_temp.GioDatBan = GioDat;
-                        khach_temp.TenKhachHang = TenKhachHang;
-                        khach_temp.SDT = SDT;
-                        temp.themKhachDatTruoc(khach_temp);
-                    }
-                }
-                banan.push_back(temp);
+            BanAn banan_temp;
+            int n = 0;
+            getline(ss, SoBan, '|');
+            getline(ss, SucChua, '|');
+            getline(ss, TrangThai, '|');
+            while(getline(ss, GioDat, '-')){
+                getline(ss,TenKhachHang,'-');
+                getline(ss,SDT,'|');
+                ThongTinDatBan khach_temp;
+                khach_temp.GioDatBan = GioDat;
+                khach_temp.TenKhachHang = TenKhachHang;
+                khach_temp.SDT = SDT;
+                banan_temp.themKhachDatTruoc(khach_temp);
             }
+            banan_temp.setSoBan(stoi(SoBan));
+            banan_temp.setTrangThai((State)stoi(TrangThai));
+            banan_temp.setSucChua(stoi(SucChua));
+            banan.push_back(banan_temp);
         }
-        in.close();
+        doc.close();
         return true;
-    } else {
+    }
+    else{
         return false;
     }
 }
-
 bool ghifileBanAn(vector<BanAn> &banan){
     fstream ghi;
     ghi.open("BanAn.txt", ios::out);
