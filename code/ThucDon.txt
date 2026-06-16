@@ -1,14 +1,15 @@
 101|Banh Mi Bo Toi|70000
 102|Khoai Tay Chien|50000
 103|Salad Ca Hoi|100000
+104|Dau Phong Rang Muoi|20000
 200|Ga Chien Mam|100000
 201|Steak|150000
 202|Khoai Tay Nghien|70000
 203|Ca Hoi Ap Chao Sot Chanh Day|150000
 204|Tom Hum Pho Mai Dut Lo|180000
 205|Bao Ngu Uc Sot Me|200000
+206|Cua Rang Me|150000
 300|Chocolate|40000
 301|Panacotta|40000
 302|Cream Brulee|50000
 303|Lava Chocolate Cake|60000
-304|Dua Hau|15000
