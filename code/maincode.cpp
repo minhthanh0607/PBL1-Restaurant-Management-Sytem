@@ -901,7 +901,6 @@ bool docfileMonAn(vector<MonAn> &thucdon){
 }
 
 bool ghifileMonAn(vector<MonAn> &thucdon){
-    int n = 1;
     fstream ghi;
     ghi.open("ThucDon.txt", ios::out);
     if(ghi.is_open()){
