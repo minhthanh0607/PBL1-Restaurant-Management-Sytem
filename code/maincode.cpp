@@ -1537,6 +1537,7 @@ void chinhsuaBanAn(vector<BanAn> &banan){
                     this_thread::sleep_for(seconds(1));
                 }
                 n = 0;
+                cout << endl;
             }
         }
     }while(check == false);
