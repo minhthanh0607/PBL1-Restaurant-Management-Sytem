@@ -3,13 +3,15 @@
                               |               NHA HANG DANG CAP                  |
                               |               HOA DON THANH TOAN                 |
                               ====================================================
-                                Ban so: 2
+                                Ban so: 1
                               ----------------------------------------------------
                                 Ten Mon                        SL       Thanh Tien
                               ----------------------------------------------------
-                                Salad Ca Hoi                    1          80.000d
+                                Khoai Tay Chien                 2         100.000d
+                                Cua Rang Me                     1         150.000d
+                                Panacotta                       3         120.000d
                               ----------------------------------------------------
-                                TONG CONG:                                 80.000d
+                                TONG CONG:                                370.000d
                               ====================================================
                                          THONG TIN CHUYEN KHOAN (MB BANK)         
                                     1. 0918815563 - NGUYEN MINH THANH             

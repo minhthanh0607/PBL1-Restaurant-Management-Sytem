@@ -695,7 +695,7 @@ long long dangky(vector<KhachHang> &kh, vector<NhanVien> &nv, vector<QuanLy> &ql
         do{
             cout << PAD <<"Vui long nhap ma xac thuc (nhap '0' de thoat): "; string maxacthuc;
             maxacthuc = nhapMK();
-            if(maxacthuc == "NV2026"){
+            if(maxacthuc == "QL2026"){
                 check = true;
             }
             else if(maxacthuc == "0"){
@@ -1518,7 +1518,7 @@ void chinhsuaBanAn(vector<BanAn> &banan){
     do{
         cout << PAD <<"Vui long nhap ma xac thuc (nhap '0' de thoat): "; string maxacthuc;
         maxacthuc = nhapMK();
-        if(maxacthuc == "NV2026"){
+        if(maxacthuc == "QL2026"){
             check = true;
         }
         else if(maxacthuc == "0"){
