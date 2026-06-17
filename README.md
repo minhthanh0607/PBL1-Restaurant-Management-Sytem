@@ -1,64 +1,52 @@
-# Báo Cáo PBL1
-
-## Cấu trúc báo cáo (theo mẫu Word)
-
-1.  **Trang bìa**
-    * Tên trường
-    * Tên khoa
-    * Tên nhóm sinh viên
-    * Nhóm, lớp
-    * Tên giảng viên hướng dẫn
-    * Năm thực hiện
-
-2.  **Trang 2: Bảng phân công nhiệm vụ và mức độ đóng góp của thành viên**
-    | Tên thành viên | Mã số sinh viên | Nhiệm vụ được phân công | Mức độ đóng góp (%) | Ký tên |
-    |---|---|---|---|---|
-    | [Tên SV 1] | [MSSV 1] | [Mô tả nhiệm vụ] | [Số %] |  |
-    | [Tên SV 2] | [MSSV 2] | [Mô tả nhiệm vụ] | [Số %] |  |
-    | ... | ... | ... | ... |  |
-
-3.  **Trang 3 trở đi: Nội dung**
-    * **Giới thiệu đề tài:**
-        * Mô tả tổng quan về đề tài.
-        * Tính cấp thiết và ý nghĩa của đề tài.
-        * Mục tiêu và phạm vi nghiên cứu.
-    * **Lưu đồ (Flowchart):**
-        * Trình bày lưu đồ thuật toán hoặc quy trình hoạt động của hệ thống/chương trình.
-        * Giải thích các bước trong lưu đồ.
-    * **Kết quả:**
-        * Trình bày các kết quả đạt được một cách rõ ràng, có thể kèm theo hình ảnh, bảng biểu, đồ thị (nếu có).
-        * Phân tích và đánh giá các kết quả.
-    * **Nhận xét:**
-        * Đánh giá những ưu điểm và hạn chế của đề tài/giải pháp.
-        * Phân tích các vấn đề phát sinh và cách giải quyết (nếu có).
-        * Tự đánh giá về quá trình thực hiện và kết quả đạt được của nhóm.
-
-4.  **Kết luận và hướng phát triển**
-    * **Kết luận:** Tóm tắt lại những kết quả chính và những đóng góp của đề tài.
-    * **Hướng phát triển:** Đề xuất các hướng nghiên cứu hoặc cải tiến tiềm năng cho đề tài trong tương lai.
-
-5.  **Tài liệu tham khảo**
-    * Liệt kê đầy đủ các tài liệu đã tham khảo trong quá trình thực hiện đề tài.
-    * **Lưu ý:** Phải tuân thủ nghiêm ngặt format trích dẫn tài liệu tham khảo theo quy định của trường/khoa.
-
-## Các lưu ý quan trọng
-
-* **Repository phải để chế độ Private:** Chỉ chia sẻ cho thành viên trong nhóm, GV hướng dẫn và các GV phản biện. Nếu để chế độ Public sẽ bị điểm 0.
-* **Không được hiệu chỉnh nội dung trước thời điểm báo cáo 1 tuần:** Để tạo công bằng cho các nhóm, nội dung phải hoàn chỉnh hoàn toàn trước thời điểm báo cáo 1 tuần, kể cả làm slide, thuyết minh và video demo.
-* **Tuân thủ format tài liệu tham khảo:** Đảm bảo tất cả các tài liệu tham khảo được trình bày theo đúng định dạng yêu cầu.
-* **Trích dẫn nguồn tham khảo:** Nếu có sử dụng bất kỳ thông tin, ý tưởng, hoặc kết quả nào từ các đề tài, báo cáo, sách, bài báo khoa học,... trước đây, phải trích dẫn rõ ràng và đầy đủ ngay tại vị trí tham khảo trong nội dung và liệt kê trong mục "Tài liệu tham khảo".
-* **Code tham khảo:** Toàn bộ code tham khảo (nếu có) phải được upload đầy đủ lên hệ thống (ví dụ: GitHub, Google Drive theo yêu cầu của giảng viên).
-* **Tính mới của code:** Trong phần nội dung (thuyết minh), nhóm phải chỉ ra một cách cụ thể những điểm mới, những phần code do chính nhóm thực hiện và có sự khác biệt so với các tài liệu tham khảo. Giải thích rõ ràng về sự cải tiến, phát triển hoặc ý tưởng độc đáo của nhóm.
-* **Nghiêm cấm sao chép không trích dẫn:** Mọi hành vi sao chép mà không trích dẫn nguồn và không có trong mục "Tài liệu tham khảo" sẽ bị xử lý nghiêm khắc. **Nếu phát hiện, toàn bộ nhóm sẽ bị điểm 0.**
+# 🍽️ Báo Cáo PBL1: Hệ Thống Quản Lý Nhà Hàng (C++)
+**Đại học Bách Khoa - Đại học Đà Nẵng** **Học phần:** PBL1 - Lập Trình  
+**Giảng viên hướng dẫn:** Thầy Nguyễn Duy Nhật Viễn
 
 ---
 
-## Hướng dẫn thêm
+## 👥 1. Thành viên nhóm & Phân công nhiệm vụ (Nhóm 2 - Lớp 25VDT)
 
-* **Lời cảm ơn:** Trang này thể hiện sự biết ơn đối với giảng viên hướng dẫn, khoa, trường, và những cá nhân hoặc tổ chức đã hỗ trợ nhóm trong quá trình thực hiện đề tài.
-* **Danh mục hình ảnh/bảng biểu/đồ thị:** Nếu báo cáo có nhiều hình ảnh, bảng biểu hoặc đồ thị, nên có một trang liệt kê riêng để người đọc dễ dàng theo dõi.
-* **Phụ lục:** Bao gồm các tài liệu bổ sung, ví dụ như code đầy đủ (nếu không upload riêng), kết quả chi tiết, các khảo sát, phỏng vấn (nếu có),...
-* **Mô tả chi tiết về phương án sử dụng trong đề tài:** Nên mô tả chi tiết về các kỹ thuật, phương pháp (ví dụ UML, lưu đồ thuật toán và diễn giải nội dung). Những đề tài chỉ đưa code, kết quả sẽ không được đánh giá cao.
-* **Đánh giá khả năng ứng dụng thực tế và hướng phát triển:** Phân tích về khả năng áp dụng và hướng phát triển.
-* **Bản demo/video trình bày (nếu có):** Nên làm clip demo trên Youtube và chép link vào trong readme.
+| Tên thành viên | Mã số sinh viên | Mức độ đóng góp (%) |
+| :--- | :---: | :---: |
+| **Võ Quang Bách** | 106250325 | 50% |
+| **Nguyễn Minh Thành** | 106250375 | 50% |
 
+---
+
+## 🚀 2. Giới thiệu dự án
+Đây là đồ án môn học PBL1, tập trung xây dựng một phần mềm quản lý nhà hàng chạy trên nền tảng Console bằng ngôn ngữ **C++**. 
+Hệ thống áp dụng triệt để các đặc trưng của **Lập trình hướng đối tượng (OOP)** (Đóng gói, Kế thừa, Đa hình, Trừu tượng) để phân quyền người dùng và thao tác dữ liệu, kết hợp với kỹ thuật **Đọc/Ghi file (File I/O)** để lưu trữ thông tin không bị mất đi sau khi tắt chương trình.
+
+---
+
+## ✨ 3. Các chức năng chính
+
+### 🔐 Hệ thống phân quyền & Tài khoản
+* Đăng ký / Đăng nhập với 3 vai trò: **Quản lý**, **Nhân viên**, và **Khách hàng**.
+* Tính năng bảo mật mã xác thực (`NV2026`) khi đăng ký tài khoản Quản lý/Nhân viên.
+* Khóa tài khoản tạm thời (10 giây) nếu nhập sai mật khẩu quá 3 lần.
+
+### 🥩 Quản lý Thực đơn (Dành cho Quản lý)
+* Thêm món ăn mới (Tự động cấp phát ID theo loại: Khai vị, Món chính, Tráng miệng).
+* Xóa món ăn khỏi menu theo ID.
+* Lưu và cập nhật thực đơn đồng bộ với file `ThucDon.txt`.
+
+### 🪑 Vận hành & Quản lý Bàn ăn (Dành cho Nhân viên/Quản lý)
+* **Xếp bàn tại chỗ:** Tự động lọc ra danh sách bàn trống và không bị vướng lịch đặt trước trong khung giờ khách dùng bữa.
+* **Nhận lịch đặt bàn:** Kiểm tra logic chống trùng lịch thông minh. Hiển thị trực quan các khung giờ còn trống (từ 17h00 - 23h00) của từng bàn.
+* **Hủy lịch / Cập nhật trạng thái:** Xử lý nhanh các thay đổi về trạng thái bàn (Trống/Có Khách/Bảo trì).
+* **Cấu hình bàn ăn (Quản lý):** Thêm bàn, xóa bàn, chỉnh sửa sức chứa và đặt lại toàn bộ lịch đặt trong ngày.
+
+### 💰 Gọi món & Xuất hóa đơn
+* Khách hàng gọi món theo ID thực đơn.
+* Tự động tính toán tổng tiền hóa đơn.
+* **Xuất Bill:** Xuất hóa đơn ra file `.txt` chi tiết từng món, gom nhóm số lượng và tích hợp thông tin số tài khoản MB Bank để khách thanh toán.
+
+---
+
+## 🛠️ 4. Công nghệ sử dụng
+* **Ngôn ngữ:** C++ (Standard C++11 trở lên).
+* **Kỹ thuật cốt lõi:** Object-Oriented Programming (OOP), Vector (STL), File stream (`fstream`), Thuật toán sắp xếp (`sort`).
+* **Môi trường phát triển IDE:** Visual Studio Code / Dev-C++.
+
+---
