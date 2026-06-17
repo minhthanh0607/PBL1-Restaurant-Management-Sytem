@@ -50,3 +50,6 @@ Hệ thống áp dụng triệt để các đặc trưng của **Lập trình h�
 * **Môi trường phát triển IDE:** Visual Studio Code / Dev-C++.
 
 ---
+
+## ▶️ 5. Video demo
+* [Video Demo PBL1 - Bách - Thành](https://youtu.be/OxNiB6x7OWM?si=J-ZIYOAQMQMR2s0J)
