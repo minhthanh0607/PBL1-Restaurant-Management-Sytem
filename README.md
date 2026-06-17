@@ -23,7 +23,7 @@ Hệ thống áp dụng triệt để các đặc trưng của **Lập trình h�
 
 ### 🔐 Hệ thống phân quyền & Tài khoản
 * Đăng ký / Đăng nhập với 3 vai trò: **Quản lý**, **Nhân viên**, và **Khách hàng**.
-* Tính năng bảo mật mã xác thực (`NV2026`) khi đăng ký tài khoản Quản lý/Nhân viên.
+* Tính năng bảo mật mã xác thực (`NV2026`/`QL2026`) khi đăng ký tài khoản Quản lý/Nhân viên.
 * Khóa tài khoản tạm thời (10 giây) nếu nhập sai mật khẩu quá 3 lần.
 
 ### 🥩 Quản lý Thực đơn (Dành cho Quản lý)
