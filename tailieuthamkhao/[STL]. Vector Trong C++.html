@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)https://blog.28tech.com.vn/stl-vector-trong-c -->
+<html lang="vi" csrf-token="199c85996d3cf5e158a3f337dfa54b7bc2b6ef303d4a7e057a02560e"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+                        
+    <title>[STL]. Vector Trong C++</title>
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    
+
+    <meta name="description" content="">
+    <meta name="keywords" content="Vector trong C++, Lớp vector trong C++">
+    
+    <link rel="canonical" href="https://blog.28tech.com.vn/stl-vector-trong-c">
+    <link rel="alternate" hreflang="vi" href="https://blog.28tech.com.vn/stl-vector-trong-c">
+
+    <!-- Twitter Card data -->
+    <meta name="twitter:card" content="website">
+    <meta name="twitter:site" content="">
+    <meta name="twitter:title" content="[STL]. Vector Trong C++">
+    <meta name="twitter:description" content="">
+    <meta name="twitter:image" content="https://cdn-blog.28tech.com.vn/media/c%2B%2B%20tutorial/stl/vector.png">
+
+    <!-- Open Graph data -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="">
+    <meta property="og:title" content="[STL]. Vector Trong C++">
+    <meta property="og:url" content="https://blog.28tech.com.vn/stl-vector-trong-c">
+    <meta property="og:image" content="https://cdn-blog.28tech.com.vn/media/c%2B%2B%20tutorial/stl/vector.png">
+    <meta property="og:description" content="">
+    
+    <meta http-equiv="x-dns-prefetch-control" content="on">
+    <link rel="dns-prefetch" href="https://cdn-blog.28tech.com.vn/">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./[STL]. Vector Trong C++_files/css2" rel="stylesheet">
+    <link href="./[STL]. Vector Trong C++_files/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="./[STL]. Vector Trong C++_files/all.min.css" integrity="sha512-1sCRPdkRXhBV2PBLUdRb4tMg1w2YPf37qatUFeS7zlBy7jJI8Lf4VHwWfZZfpXtYSLy85pkm9GaYVYMfw5BC1A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    
+        <link href="./[STL]. Vector Trong C++_files/favicon.png" rel="icon" type="image/x-icon">
+    <link href="./[STL]. Vector Trong C++_files/variable.css" rel="stylesheet" type="text/css">
+<link href="./[STL]. Vector Trong C++_files/bootstrap.min.css" rel="stylesheet" type="text/css">
+<link href="./[STL]. Vector Trong C++_files/bootstrap-datepicker.min.css" rel="stylesheet" type="text/css">
+<link href="./[STL]. Vector Trong C++_files/bootstrap-select.css" rel="stylesheet" type="text/css">
+<link href="./[STL]. Vector Trong C++_files/iconsax.css" rel="stylesheet" type="text/css">
+<link href="./[STL]. Vector Trong C++_files/slick.css" rel="stylesheet" type="text/css">
+<link href="./[STL]. Vector Trong C++_files/sweetalert2.css" rel="stylesheet" type="text/css">
+<link href="./[STL]. Vector Trong C++_files/lightgallery.css" rel="stylesheet" type="text/css">
+<link href="./[STL]. Vector Trong C++_files/jquery-ui.min.css" rel="stylesheet" type="text/css">
+<link href="./[STL]. Vector Trong C++_files/content.min.css" rel="stylesheet" type="text/css">
+<link href="./[STL]. Vector Trong C++_files/catalogue.css" rel="stylesheet" type="text/css">
+<link href="./[STL]. Vector Trong C++_files/order.css" rel="stylesheet" type="text/css">
+<link href="./[STL]. Vector Trong C++_files/compare.css" rel="stylesheet" type="text/css">
+<link href="./[STL]. Vector Trong C++_files/member.css" rel="stylesheet" type="text/css">
+<link href="./[STL]. Vector Trong C++_files/comment-rating.css" rel="stylesheet" type="text/css">
+<link href="./[STL]. Vector Trong C++_files/utilities.css" rel="stylesheet" type="text/css">
+<link href="./[STL]. Vector Trong C++_files/page.css" rel="stylesheet" type="text/css">
+<link href="./[STL]. Vector Trong C++_files/custom.css" rel="stylesheet" type="text/css">
+
+
+
+
+        
+        
+</head>
+
+<body>
+    
+                    
+        <header><div nh-row="om8uy9s" class=""><div class="container"><div class="row "><div class="col-md-12 col-12"><div nh-block="bd1ilz6" nh-block-cache="true" class=""><div class="header-topbar"><div class="inner-left"><div class="header-topbar__item"><i class="fa-solid fa-phone"></i><span>0965303260</span></div><div class="header-topbar__item"><i class="fa-solid fa-location-dot"></i><span>TP. Hồ Chí Minh</span></div></div><div class="inner-right"><ul class="inner-social"><li><a href="https://facebook.com/28TechAndEdu" target="_blank"><i class="fa-brands fa-facebook-f"></i></a></li><li><a href="https://tiktok.com/@28tech" target="_blank"><i class="fa-brands fa-tiktok"></i></a></li><li><a href="https://youtube.com/c/28tech_" target="_blank"><i class="fa-brands fa-youtube"></i></a></li></ul></div></div></div></div></div></div></div><div nh-row="f9i1wzs" class="header-main align-row-center"><div class="container"><div class="row "><div class="col-md-2 col-12"><div nh-block="hysxug5" nh-block-cache="true" class=""><div class="logo-section"><a href="https://blog.28tech.com.vn/"><img nh-lazy="image" class="img-fluid" alt="28Tech Blog" src="./[STL]. Vector Trong C++_files/favicon.png" style=""></a></div></div></div><div class="col-md-7 col-12"><div nh-block="ap149zd" nh-block-cache="false" class=""><div class="menu-container"><a class="btn-menu-mobile" nh-menu="btn-open" href="javascript:;"><i class="iconsax isax-menu-1"></i></a><div class="back-drop"></div><nav class="menu-section" nh-menu="sidebar"><div class="menu-top"><span class="menu-header">Menu</span><a href="javascript:;" nh-menu="btn-close" class="close-sidebar effect-rotate icon-close"><i class="iconsax isax-add"></i></a></div><ul><li class=""><a href="https://blog.28tech.com.vn/c">C<span class="iconsax isax-arrow-down-1"></span></a></li><li class=""><a href="https://blog.28tech.com.vn/cplusplus">C++<span class="iconsax isax-arrow-down-1"></span></a></li><li class=""><a href="https://blog.28tech.com.vn/ctdl-giai-thuat">CTDL &amp; Giải Thuật<span class="iconsax isax-arrow-down-1"></span></a></li><li class=""><a href="https://blog.28tech.com.vn/stl-cpp">STL C++<span class="iconsax isax-arrow-down-1"></span></a></li><li class=""><a href="https://blog.28tech.com.vn/blogs">Blog<span class="iconsax isax-arrow-down-1"></span></a></li><li class="position-relative has-child "><a href="https://28tech.com.vn/" target="_blank">Khóa học<span class="iconsax isax-arrow-down-1"></span></a><span class="grower" nh-toggle="bema9n2zc4"></span><ul nh-toggle-element="bema9n2zc4" class="entry-menu dropdown"><li class=" "><a class="menu-link" href="https://28tech.com.vn/lap-trinh-back-end-java.html" target="_blank">Lập trình Back-End Java</a></li><li class=" "><a class="menu-link" href="https://28tech.com.vn/lap-trinh-back-end-nodejs.html" target="_blank">Lập trình Back-End NodeJS</a></li><li class=" "><a class="menu-link" href="https://28tech.com.vn/lap-trinh-front-end.html" target="_blank">Lập trình Front-End</a></li><li class=" "><a class="menu-link" href="https://28tech.com.vn/lap-trinh-c-plus-plus-co-ban-toi-nang-cao.html" target="_blank">Lập trình C++ Cơ bản tới Nâng cao</a></li><li class=" "><a class="menu-link" href="https://28tech.com.vn/lap-trinh-c-plus-plus.html" target="_blank">Lập trình C++ Nâng cao</a></li><li class=" "><a class="menu-link" href="https://28tech.com.vn/cau-truc-du-lieu-va-giai-thuat.html" target="_blank">Cấu trúc dữ liệu và giải thuật</a></li><li class=" "><a class="menu-link" href="https://khoahoc.28tech.com.vn/hoc-lap-trinh-c-qua-170-bai-giang-350-bai-tap-thuc-hanh-va-200-cau-trac-nghiem-update-2024" target="_blank">Lập trình C</a></li><li class=" "><a class="menu-link" href="https://28tech.com.vn/lap-trinh-java-va-sql.html" target="_blank">Lập trình Java và SQL</a></li><li class=" "><a class="menu-link" href="https://khoahoc.28tech.com.vn/lap-trinh-python-tu-co-ban-toi-nang-cao-qua-120-video-va-300-bai-tap-thuc-hanh-update-2024" target="_blank">Lập trình Python</a></li></ul></li></ul></nav></div></div></div><div class="col-md-3 col-12"><div nh-block="st7fkzr" nh-block-cache="true" class=""><div class="form-search position-relative"><form action="https://blog.28tech.com.vn/tim-kiem" method="get" autocomplete="off"><div class="input-group "><input nh-auto-suggest="product" name="keyword" placeholder="Tìm kiếm..." type="text" class="form-control" value=""><div class="input-group-append"><button nh-btn-submit="" class="btn btn-submit" type="submit"><i class="iconsax isax-search-normal-1"></i></button></div></div></form></div></div></div></div></div></div></header><div nh-row="oy9e75x" class="bg-breadcrums py-10"><div class="container"><div class="row "><div class="col-md-12 col-12"><div nh-block="mz4eo5d" nh-block-cache="false" class=""><nav class="breadcrumbs-section"><a href="https://blog.28tech.com.vn/">Trang chủ</a><a href="https://blog.28tech.com.vn/stl-cpp">STL C++</a><a href="https://blog.28tech.com.vn/vector-va-iterator">Vector Và Iterator</a><h1><a href="https://blog.28tech.com.vn/stl-vector-trong-c" class="active"><span>[STL]. Vector Trong C++</span></a></h1></nav></div></div></div></div></div><div nh-row="j7ws3cr" class=""><div class="container"><div class="row "><div class="col-md-3 col-12"><div nh-block="6jnrcol" nh-block-cache="false" class=""><div class="category-topic-button" id="categoryTopicButton"><i class="iconsax isax-menu-1"></i></div><div class="category-topic" id="categoryTopic"><ul><li><a class="inner-title">Vector Và Iterator</a><ul><li data-url="stl-vector-trong-c"><a href="https://blog.28tech.com.vn/stl-vector-trong-c" class="inner-title-2 active">[STL]. Vector Trong C++</a></li><li data-url="stl-iterator-trong-c"><a href="https://blog.28tech.com.vn/stl-iterator-trong-c" class="inner-title-2 ">[STL]. Iterator Trong C++</a></li><li data-url="stl-cac-ham-thong-dung-cua-lop-vector"><a href="https://blog.28tech.com.vn/stl-cac-ham-thong-dung-cua-lop-vector" class="inner-title-2 ">[STL]. Các Hàm Thông Dụng Của Lớp Vector</a></li></ul></li><li><a class="inner-title">Set, MultiSet, Unordered_set</a><ul><li data-url="stl-set-trong-c"><a href="https://blog.28tech.com.vn/stl-set-trong-c" class="inner-title-2 ">[STL]. Set Trong C++</a></li><li data-url="stl-cac-ham-thong-dung-cua-set-trong-c"><a href="https://blog.28tech.com.vn/stl-cac-ham-thong-dung-cua-set-trong-c" class="inner-title-2 ">[STL]. Các Hàm Thông Dụng Của Set Trong C++</a></li><li data-url="stl-multiset-trong-c"><a href="https://blog.28tech.com.vn/stl-multiset-trong-c" class="inner-title-2 ">[STL]. Multiset Trong C++</a></li><li data-url="stl-unorderedset-trong-c"><a href="https://blog.28tech.com.vn/stl-unorderedset-trong-c" class="inner-title-2 ">[STL]. Unordered_set Trong C++</a></li><li data-url="stl-bai-tap-thuc-hanh-set-trong-c"><a href="https://blog.28tech.com.vn/stl-bai-tap-thuc-hanh-set-trong-c" class="inner-title-2 ">[STL]. Bài Tập Thực Hành Set Trong C++</a></li></ul></li><li><a class="inner-title">Map, Multimap, Unordered_map</a><ul><li data-url="stl-map-trong-c"><a href="https://blog.28tech.com.vn/stl-map-trong-c" class="inner-title-2 ">[STL]. Map Trong C++</a></li><li data-url="stl-cac-ham-thong-dung-cua-map-trong-c"><a href="https://blog.28tech.com.vn/stl-cac-ham-thong-dung-cua-map-trong-c" class="inner-title-2 ">[STL]. Các Hàm Thông Dụng Của Map Trong C++</a></li><li data-url="stl-multimap-trong-c"><a href="https://blog.28tech.com.vn/stl-multimap-trong-c" class="inner-title-2 ">[STL]. Multimap Trong C++</a></li><li data-url="stl-unorderedmap-trong-c"><a href="https://blog.28tech.com.vn/stl-unorderedmap-trong-c" class="inner-title-2 ">[STL]. Unordered_map Trong C++</a></li><li data-url="stl-bai-tap-thuc-hanh-map-trong-c"><a href="https://blog.28tech.com.vn/stl-bai-tap-thuc-hanh-map-trong-c" class="inner-title-2 ">[STL]. Bài Tập Thực Hành Map Trong C++</a></li></ul></li></ul></div><div class="category-topic-overlay" id="categoryTopicOverlay"><span class="close-sidebar effect-rotate icon-close"><i class="iconsax isax-add"></i></span></div></div></div><div class="col-md-9 col-12"><div nh-block="ghi7lxw" nh-block-cache="false" class="">		<article class="article-detail mb-30"><h2 class="article-title-detail">[STL]. Vector Trong C++</h2><div><div class="article-description"><p><span style="color: rgb(53, 152, 219);"><strong>Vector </strong></span>trong C++ là một container kiểu mảng động, tương tự như mảng nhưng linh hoạt và hỗ trợ nhiều hàm có sẵn. Sử dụng thành thạo vector là kỹ năng cần thiết khi bạn học lập trình C++, bài viết này mình sẽ hướng dẫn bạn cách tạo và sử dụng một số hàm với vector để làm quen với container này.</p>
+<p><span style="color: rgb(53, 152, 219); font-size: 14pt;"><strong>NỘI DUNG :&nbsp;</strong></span></p>
+<ul>
+<li><span style="color: rgb(53, 152, 219);"><strong>Vector Và Khai Báo Vector</strong></span></li>
+<li><span style="color: rgb(53, 152, 219);"><strong>Hàm size(), length() và push_back()</strong></span></li>
+<li><span style="color: rgb(53, 152, 219);"><strong>Vector Và Mảng 1 Chiều</strong></span></li>
+<li><span style="color: rgb(53, 152, 219);"><strong>Vector Và Mảng 2 Chiều&nbsp;</strong></span></li>
+<li><span style="color: rgb(53, 152, 219);"><span style="color: rgb(53, 152, 219);"><strong>Video Tutorial&nbsp;</strong></span></span><hr></li>
+</ul></div><div class="article-content"><p><span style="color: rgb(53, 152, 219); font-size: 14pt;" data-mce-style="color: rgb(53, 152, 219); font-size: 14pt;"><strong>1. Vector Và Khai Báo Vector</strong></span></p><p><span style="color: rgb(53, 152, 219);" data-mce-style="color: rgb(53, 152, 219);"><strong><img src="./[STL]. Vector Trong C++_files/vector.png"><a title="image" href="./[STL]. Vector Trong C++_files/vector.png" data-mce-href="https://cdn-blog.28tech.com.vn/media/c%2B%2B%20tutorial/stl/vector.png" style="display: none;">image﻿</a></strong></span></p><p><span style="color: rgb(53, 152, 219);" data-mce-style="color: rgb(53, 152, 219);"><strong>Vector </strong></span>là một container có tính chất tương tự như 1 mảng động, nó tự thay đổi kích thước khi bạn thêm hay xóa các phần tử trong mảng.</p><p>Ngoài ra nó hỗ trợ truy cập các phần tử trong mảng thông qua chỉ số như mảng 1 chiều.</p><p>Vector có thể lưu các kiểu dữ liệu như int, long long, float, char, pair, hoặc thậm chí là một vector khác. Khi sử dụng vector bạn cần thêm thư viện "vector" vào chương trình của mình.</p><p><span style="color: rgb(53, 152, 219);" data-mce-style="color: rgb(53, 152, 219);"><strong>Cú pháp khai báo vector :&nbsp;</strong></span></p><pre class="language-c" contenteditable="false"><pre class="language-c" contenteditable="false">vector<span class="token operator">&lt;</span>data_type<span class="token operator">&gt;</span> vector_name<span class="token punctuation">;</span></pre></pre><p>Sau đây là một vài cách khai báo vector thường gặp&nbsp;</p><pre class="language-cpp" contenteditable="false"><pre class="language-cpp" contenteditable="false"><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;iostream&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;vector&gt;</span></span>
+
+<span class="token keyword">using</span> <span class="token keyword">namespace</span> std<span class="token punctuation">;</span>
+
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+    <span class="token comment">//Khai báo vector rỗng</span>
+    vector<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token operator">&gt;</span> v1<span class="token punctuation">;</span>
+    <span class="token comment">//Khai báo vector với các phần tử</span>
+    vector<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token operator">&gt;</span> v2 <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">,</span> <span class="token number">5</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+    <span class="token comment">//Khai báo vector có sẵn n phần tử</span>
+    <span class="token keyword">int</span> n <span class="token operator">=</span> <span class="token number">20</span><span class="token punctuation">;</span>
+    vector<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token operator">&gt;</span> <span class="token function">v3</span><span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token comment">//Khai báo vector có sẵn n phần tử có cùng giá trị val</span>
+    <span class="token keyword">int</span> val <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+    vector<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token operator">&gt;</span> <span class="token function">v4</span><span class="token punctuation">(</span>n<span class="token punctuation">,</span> val<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></pre></pre><hr><p><span style="color: rgb(53, 152, 219); font-size: 14pt;" data-mce-style="color: rgb(53, 152, 219); font-size: 14pt;"><strong>2. Hàm size(), length(), push_back() và pop_back()</strong></span></p><p><span style="color: rgb(53, 152, 219);" data-mce-style="color: rgb(53, 152, 219);"><strong>size() </strong></span>: Trả về số lượng phần tử trong vector. Độ phức tạp O(1)</p><p><span style="color: rgb(53, 152, 219);" data-mce-style="color: rgb(53, 152, 219);"><strong>length()</strong></span> : Trả về số lượng phần tử trong vector. Độ phức tạp O(1)</p><p><span style="color: rgb(53, 152, 219);" data-mce-style="color: rgb(53, 152, 219);"><strong>push_back()</strong></span> : Thêm phần tử vào cuối vector. Độ phức tạp O(1)</p><p><span style="color: rgb(53, 152, 219);" data-mce-style="color: rgb(53, 152, 219);"><strong>pop_back()</strong></span> : Xóa phần tử cuối cùng trong vector. Độ phức tạp O(1)</p><p>Để duyệt vector bạn có thể duyệt thông qua chỉ số, dùng ranged-base for loop.</p><p><span style="color: rgb(53, 152, 219);" data-mce-style="color: rgb(53, 152, 219);"><strong>Ví dụ 1: </strong><span style="color: rgb(0, 0, 0);" data-mce-style="color: rgb(0, 0, 0);">Tạo và duyệt vector</span></span><span style="color: rgb(0, 0, 0);" data-mce-style="color: rgb(0, 0, 0);">&nbsp;</span></p><pre class="language-cpp" contenteditable="false"><pre class="language-cpp" contenteditable="false"><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;iostream&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;vector&gt;</span></span>
+
+<span class="token keyword">using</span> <span class="token keyword">namespace</span> std<span class="token punctuation">;</span>
+
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+    vector<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token operator">&gt;</span> v<span class="token punctuation">;</span>
+    v<span class="token punctuation">.</span><span class="token function">push_back</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// {1}</span>
+    v<span class="token punctuation">.</span><span class="token function">push_back</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// {1, 2}</span>
+    v<span class="token punctuation">.</span><span class="token function">push_back</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// {1, 2, 3}</span>
+    v<span class="token punctuation">.</span><span class="token function">push_back</span><span class="token punctuation">(</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// {1, 2, 3, 4}</span>
+    cout <span class="token operator">&lt;&lt;</span> <span class="token string">"Kich thuoc vector : "</span> <span class="token operator">&lt;&lt;</span> v<span class="token punctuation">.</span><span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">&lt;&lt;</span> endl<span class="token punctuation">;</span> <span class="token comment">// v.length()</span>
+    cout <span class="token operator">&lt;&lt;</span> <span class="token string">"Duyet vector bang chi so : \n"</span><span class="token punctuation">;</span>
+    <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> v<span class="token punctuation">.</span><span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        cout <span class="token operator">&lt;&lt;</span> v<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">&lt;&lt;</span> <span class="token char">' '</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>  
+    cout <span class="token operator">&lt;&lt;</span> <span class="token string">"\nDuyet vector bang ranged-base for loop :\n"</span><span class="token punctuation">;</span>
+    <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">int</span> x <span class="token operator">:</span> v<span class="token punctuation">)</span><span class="token punctuation">{</span>
+        cout <span class="token operator">&lt;&lt;</span> x <span class="token operator">&lt;&lt;</span> <span class="token char">' '</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></pre></pre><p><span style="color: rgb(230, 126, 35);" data-mce-style="color: rgb(230, 126, 35);">Output </span>:&nbsp;</p><pre class="language-cpp" contenteditable="false"><pre class="language-cpp" contenteditable="false">Kich thuoc vector <span class="token operator">:</span> <span class="token number">4</span>
+Duyet vector bang chi so <span class="token operator">:</span> 
+<span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span> <span class="token number">4</span> 
+Duyet vector bang ranged<span class="token operator">-</span>base <span class="token keyword">for</span> loop <span class="token operator">:</span>
+<span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span> <span class="token number">4</span></pre></pre><p><span style="color: rgb(53, 152, 219);" data-mce-style="color: rgb(53, 152, 219);"><strong>Ví dụ 2</strong></span> : Vector string&nbsp;</p><pre class="language-cpp" contenteditable="false"><pre class="language-cpp" contenteditable="false"><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;iostream&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;vector&gt;</span></span>
+
+<span class="token keyword">using</span> <span class="token keyword">namespace</span> std<span class="token punctuation">;</span>
+
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+    vector<span class="token operator">&lt;</span>string<span class="token operator">&gt;</span> v <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"28tech"</span><span class="token punctuation">,</span> <span class="token string">"STL"</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+    cout <span class="token operator">&lt;&lt;</span> <span class="token string">"Kich thuoc vector : "</span> <span class="token operator">&lt;&lt;</span> v<span class="token punctuation">.</span><span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">&lt;&lt;</span> endl<span class="token punctuation">;</span>
+    v<span class="token punctuation">.</span><span class="token function">push_back</span><span class="token punctuation">(</span><span class="token string">"C++"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    v<span class="token punctuation">.</span><span class="token function">push_back</span><span class="token punctuation">(</span><span class="token string">"Java"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    v<span class="token punctuation">.</span><span class="token function">push_back</span><span class="token punctuation">(</span><span class="token string">"PHP"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    cout <span class="token operator">&lt;&lt;</span> <span class="token string">"Kich thuoc vector : "</span> <span class="token operator">&lt;&lt;</span> v<span class="token punctuation">.</span><span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">&lt;&lt;</span> endl<span class="token punctuation">;</span>
+    cout <span class="token operator">&lt;&lt;</span> <span class="token string">"Duyet vector : "</span><span class="token punctuation">;</span>
+    <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> v<span class="token punctuation">.</span><span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        cout <span class="token operator">&lt;&lt;</span> v<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">&lt;&lt;</span> <span class="token string">" "</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    v<span class="token punctuation">.</span><span class="token function">pop_back</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// Xoa PHP</span>
+    cout <span class="token operator">&lt;&lt;</span> <span class="token string">"\nKich thuoc vector : "</span> <span class="token operator">&lt;&lt;</span> v<span class="token punctuation">.</span><span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">&lt;&lt;</span> endl<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></pre></pre><p><span style="color: rgb(230, 126, 35);" data-mce-style="color: rgb(230, 126, 35);">Output </span>:&nbsp;</p><pre class="language-cpp" contenteditable="false"><pre class="language-cpp" contenteditable="false">Kich thuoc vector <span class="token operator">:</span> <span class="token number">2</span>
+Kich thuoc vector <span class="token operator">:</span> <span class="token number">5</span>
+Duyet vector <span class="token operator">:</span> <span class="token number">28</span>tech STL C<span class="token operator">++</span> Java PHP 
+Kich thuoc vector <span class="token operator">:</span> <span class="token number">4</span></pre></pre><hr><p><span style="color: rgb(53, 152, 219); font-size: 14pt;" data-mce-style="color: rgb(53, 152, 219); font-size: 14pt;"><strong>3. Vector Và Mảng 1 Chiều</strong></span></p><p>Tất cả các bài toán sử dụng mảng 1 chiều bạn đều có thể sử dụng vector để thay thế, dưới đây mình sẽ hướng dẫn cách bạn nhập mảng 1 chiều từ bàn phím sử dụng vector.</p><p><span style="color: rgb(53, 152, 219);" data-mce-style="color: rgb(53, 152, 219);"><strong>Cách 1 :</strong></span>&nbsp;</p><p>Khai báo vector rỗng và thêm phần tử được nhập từ bàn phím vào cuối vector</p><pre class="language-cpp" contenteditable="false"><pre class="language-cpp" contenteditable="false"><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;iostream&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;vector&gt;</span></span>
+
+<span class="token keyword">using</span> <span class="token keyword">namespace</span> std<span class="token punctuation">;</span>
+
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+    vector<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token operator">&gt;</span> v<span class="token punctuation">;</span>
+    <span class="token keyword">int</span> n<span class="token punctuation">,</span> tmp<span class="token punctuation">;</span> cout <span class="token operator">&lt;&lt;</span> <span class="token string">"Nhap so luong phan tu : "</span><span class="token punctuation">;</span>
+    cin <span class="token operator">&gt;&gt;</span> n<span class="token punctuation">;</span>
+    <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> n<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        cout <span class="token operator">&lt;&lt;</span> <span class="token string">"Nhap phan tu thu "</span> <span class="token operator">&lt;&lt;</span> i <span class="token operator">+</span> <span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token string">" : "</span><span class="token punctuation">;</span>
+        cin <span class="token operator">&gt;&gt;</span> tmp<span class="token punctuation">;</span>
+        v<span class="token punctuation">.</span><span class="token function">push_back</span><span class="token punctuation">(</span>tmp<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    cout <span class="token operator">&lt;&lt;</span> <span class="token string">"Day so vua nhap : \n"</span><span class="token punctuation">;</span>
+    <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> v<span class="token punctuation">.</span><span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        cout <span class="token operator">&lt;&lt;</span> v<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">&lt;&lt;</span> <span class="token string">" "</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></pre></pre><p><span style="color: rgb(53, 152, 219);" data-mce-style="color: rgb(53, 152, 219);"><strong>Cách 2 :&nbsp;</strong></span></p><p>Khai báo vector có sẵn số lượng phần tử được nhập từ bàn phím</p><pre class="language-cpp" contenteditable="false"><pre class="language-cpp" contenteditable="false"><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;iostream&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;vector&gt;</span></span>
+
+<span class="token keyword">using</span> <span class="token keyword">namespace</span> std<span class="token punctuation">;</span>
+
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+    <span class="token keyword">int</span> n<span class="token punctuation">,</span> tmp<span class="token punctuation">;</span> cout <span class="token operator">&lt;&lt;</span> <span class="token string">"Nhap so luong phan tu : "</span><span class="token punctuation">;</span>
+    cin <span class="token operator">&gt;&gt;</span> n<span class="token punctuation">;</span>
+    vector<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token operator">&gt;</span> <span class="token function">v</span><span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> n<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        cout <span class="token operator">&lt;&lt;</span> <span class="token string">"Nhap phan tu thu "</span> <span class="token operator">&lt;&lt;</span> i <span class="token operator">+</span> <span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token string">" : "</span><span class="token punctuation">;</span>
+        cin <span class="token operator">&gt;&gt;</span> v<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    cout <span class="token operator">&lt;&lt;</span> <span class="token string">"Day so vua nhap : \n"</span><span class="token punctuation">;</span>
+    <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> v<span class="token punctuation">.</span><span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        cout <span class="token operator">&lt;&lt;</span> v<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">&lt;&lt;</span> <span class="token string">" "</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></pre></pre><hr><p><span style="color: rgb(53, 152, 219); font-size: 14pt;" data-mce-style="color: rgb(53, 152, 219); font-size: 14pt;"><strong>4. Vector Và Mảng 2 Chiều</strong></span></p><p>Mỗi vector có thể sử dụng như mảng 1 chiều, nếu muốn sử dụng vector như mảng 2 chiều bạn cần sử dụng vector các vector.&nbsp;</p><p>Mình sẽ hướng dẫn các bạn 2 cách để lưu mảng 2 chiều vào vector và bạn có thể lựa chọn cách mà mình thấy dễ tiếp cận hơn.</p><p><span style="color: rgb(53, 152, 219);" data-mce-style="color: rgb(53, 152, 219);"><strong>Cách 1 :&nbsp;</strong></span></p><p>Nhập từng dòng của mảng 2 chiều như 1 vector và thêm vào vector chính.</p><pre class="language-cpp" contenteditable="false"><pre class="language-cpp" contenteditable="false"><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;iostream&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;vector&gt;</span></span>
+
+<span class="token keyword">using</span> <span class="token keyword">namespace</span> std<span class="token punctuation">;</span>
+
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+    <span class="token keyword">int</span> n<span class="token punctuation">,</span> m<span class="token punctuation">;</span>
+    cout <span class="token operator">&lt;&lt;</span> <span class="token string">"Nhap hang, cot : "</span><span class="token punctuation">;</span>
+    cin <span class="token operator">&gt;&gt;</span> n <span class="token operator">&gt;&gt;</span> m<span class="token punctuation">;</span>
+    vector<span class="token operator">&lt;</span>vector<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token operator">&gt;&gt;</span> v<span class="token punctuation">;</span>
+    <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> n<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        vector<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token operator">&gt;</span> row<span class="token punctuation">;</span>
+        <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">int</span> j <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> j <span class="token operator">&lt;</span> m<span class="token punctuation">;</span> j<span class="token operator">++</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+            cout <span class="token operator">&lt;&lt;</span> <span class="token string">"Nhap phan tu hang "</span> <span class="token operator">&lt;&lt;</span> i <span class="token operator">+</span> <span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token string">", cot "</span> <span class="token operator">&lt;&lt;</span> j <span class="token operator">+</span> <span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token string">" : "</span><span class="token punctuation">;</span>
+            <span class="token keyword">int</span> tmp<span class="token punctuation">;</span> cin <span class="token operator">&gt;&gt;</span> tmp<span class="token punctuation">;</span>
+            row<span class="token punctuation">.</span><span class="token function">push_back</span><span class="token punctuation">(</span>tmp<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>   
+        v<span class="token punctuation">.</span><span class="token function">push_back</span><span class="token punctuation">(</span>row<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    cout <span class="token operator">&lt;&lt;</span> <span class="token string">"\nMang 2 chieu vua nhap : \n"</span><span class="token punctuation">;</span>
+    <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> n<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">int</span> j <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> j <span class="token operator">&lt;</span> m<span class="token punctuation">;</span> j<span class="token operator">++</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+            cout <span class="token operator">&lt;&lt;</span> v<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span> <span class="token operator">&lt;&lt;</span> <span class="token string">" "</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        cout <span class="token operator">&lt;&lt;</span> endl<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></pre></pre><p><span style="color: rgb(53, 152, 219);" data-mce-style="color: rgb(53, 152, 219);"><strong>Cách 2 :&nbsp;</strong></span></p><p>Khai báo sẵn vector có kích thước với hàng, cột được nhập từ bàn phím</p><pre class="language-cpp" contenteditable="false"><pre class="language-cpp" contenteditable="false"><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;iostream&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;vector&gt;</span></span>
+
+<span class="token keyword">using</span> <span class="token keyword">namespace</span> std<span class="token punctuation">;</span>
+
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+    <span class="token keyword">int</span> n<span class="token punctuation">,</span> m<span class="token punctuation">;</span>
+    cout <span class="token operator">&lt;&lt;</span> <span class="token string">"Nhap hang, cot : "</span><span class="token punctuation">;</span>
+    cin <span class="token operator">&gt;&gt;</span> n <span class="token operator">&gt;&gt;</span> m<span class="token punctuation">;</span>
+    vector<span class="token operator">&lt;</span>vector<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token operator">&gt;&gt;</span> <span class="token function">v</span><span class="token punctuation">(</span>n<span class="token punctuation">,</span> <span class="token generic-function"><span class="token function">vector</span><span class="token generic class-name"><span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token operator">&gt;</span></span></span><span class="token punctuation">(</span>m<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> n<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">int</span> j <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> j <span class="token operator">&lt;</span> m<span class="token punctuation">;</span> j<span class="token operator">++</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+            cout <span class="token operator">&lt;&lt;</span> <span class="token string">"Nhap phan tu hang "</span> <span class="token operator">&lt;&lt;</span> i <span class="token operator">+</span> <span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token string">", cot "</span> <span class="token operator">&lt;&lt;</span> j <span class="token operator">+</span> <span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token string">" : "</span><span class="token punctuation">;</span>
+            cin <span class="token operator">&gt;&gt;</span> v<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>   
+    <span class="token punctuation">}</span>
+    cout <span class="token operator">&lt;&lt;</span> <span class="token string">"\nMang 2 chieu vua nhap : \n"</span><span class="token punctuation">;</span>
+    <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> n<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+        <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">int</span> j <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> j <span class="token operator">&lt;</span> m<span class="token punctuation">;</span> j<span class="token operator">++</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+            cout <span class="token operator">&lt;&lt;</span> v<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span> <span class="token operator">&lt;&lt;</span> <span class="token string">" "</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        cout <span class="token operator">&lt;&lt;</span> endl<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></pre></pre><hr><p><span style="color: rgb(53, 152, 219);" data-mce-style="color: rgb(53, 152, 219);"><strong>Video Vector :&nbsp;</strong></span></p><p><iframe src="./[STL]. Vector Trong C++_files/053Tcz4omzk.html"></iframe><a title="video" href="https://blog.28tech.com.vn/053Tcz4omzk" data-mce-href="053Tcz4omzk" style="display: none;">053Tcz4omzk</a></p></div></div></article><div class="article-pagi"><button id="articlePrev"><i class="iconsax isax-arrow-left-2"></i> Bài trước</button><button id="articleNext">Bài tiếp <i class="iconsax isax-arrow-right-3"></i></button></div>
+</div><div nh-block="0jy2as5" nh-block-cache="false" class="">		<div class="row border-top border-bottom pt-10 pb-10"><div class="col-12 col-md-7"><div class="d-flex align-items-center flex-wrap mt-3"><ul class="tags list-unstyled mb-0"><li><a href="https://blog.28tech.com.vn/tag/stl">STL</a></li><li><a href="https://blog.28tech.com.vn/tag/lap-trinh-c-1">Lập trình C++</a></li></ul></div></div><div class="col-12 col-md-5"><div class="social-share d-flex align-items-center justify-content-end flex-wrap"><span class="share-title"><b>Chia sẻ: </b></span><div class="list-social"><div class="btn-social facebook-icon"><a href="javascript:;" nh-link-redirect="https://www.facebook.com/sharer/sharer.php?u=https://blog.28tech.com.vn/stl-vector-trong-c" target="_blank" title="Facebook"><img nh-lazy="image" class="img-fluid svg-white" data-src="/templates/app01/assets/img/icon/facebook-f.svg" alt="facebook" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="></a></div><div class="btn-social twitter-icon"><a href="javascript:;" nh-link-redirect="https://twitter.com/share?url=https://blog.28tech.com.vn/stl-vector-trong-c" target="_blank" title="Twitter"><img nh-lazy="image" class="img-fluid svg-white" data-src="/templates/app01/assets/img/icon/twitter.svg" alt="twitter" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="></a></div><div class="btn-social google-icon"><a href="javascript:;" nh-link-redirect="https://plus.google.com/share?url=https://blog.28tech.com.vn/stl-vector-trong-c" target="_blank" title="Google+"><img nh-lazy="image" class="img-fluid svg-white" data-src="/templates/app01/assets/img/icon/google-plus.svg" alt="google" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="></a></div><div class="btn-social pinterest-icon"><a href="javascript:;" nh-link-redirect="https://pinterest.com/pin/create/button/?url=https://blog.28tech.com.vn/stl-vector-trong-c" target="_blank" title="Pinterest"><img nh-lazy="image" class="img-fluid svg-white" data-src="/templates/app01/assets/img/icon/pinterest-p.svg" alt="pinterest" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="></a></div><div class="btn-social linkedin-icon"><a href="javascript:;" nh-link-redirect="https://www.linkedin.com/shareArticle?mini=true&amp;url=https://blog.28tech.com.vn/stl-vector-trong-c" target="_blank" title="LinkedIn"><img nh-lazy="image" class="img-fluid svg-white" data-src="/templates/app01/assets/img/icon/linkedin.svg" alt="linkedin" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="></a></div></div></div></div></div>
+</div></div></div></div></div><footer><div nh-row="ibgu16w" class="py-40 footer-mid"><div class="container"><div class="row "><div class="col-md-4 col-12"><div nh-block="w1tbzgx" nh-block-cache="true" class="mb-30"><div class="entire-info-website"><div class="title-footer">28Tech Blog</div><address><p><i class="iconsax isax-location"></i> <span>TP. Hồ Chí Minh</span></p><p><i class="iconsax isax-call-calling"></i> <span>0965303260</span></p><p><i class="iconsax isax-sms"></i> <span>28tech.work@gmail.com</span></p></address></div></div><div nh-block="rxb4qh7" nh-block-cache="true" class=""><div class="footer-menu-section"><div class="title-footer">Mạng xã hội</div><ul class="footer-social"><li><a href="https://facebook.com/28TechAndEdu" target="_blank"><i class="fa-brands fa-facebook-f"></i></a></li><li><a href="https://tiktok.com/@28tech" target="_blank"><i class="fa-brands fa-tiktok"></i></a></li><li><a href="https://youtube.com/c/28tech_" target="_blank"><i class="fa-brands fa-youtube"></i></a></li></ul></div></div></div><div class="col-md-2 col-12"><div nh-block="4grv61w" nh-block-cache="true" class="mb-30">	<div class="footer-menu-section">
+	                <div class="title-footer">
+                Chủ Đề
+            </div>
+        		<ul class="list-unstyled">
+						
+								
+								
+				
+				<li>
+				    <a href="https://blog.28tech.com.vn/c" title="Lập Trình C">
+				        Lập Trình C				    </a>
+				</li>
+						
+								
+								
+				
+				<li>
+				    <a href="https://blog.28tech.com.vn/cplusplus" title="Lập Trình C++">
+				        Lập Trình C++				    </a>
+				</li>
+						
+								
+								
+				
+				<li>
+				    <a href="https://blog.28tech.com.vn/ctdl-giai-thuat" title="CTDL &amp; Giải Thuật">
+				        CTDL &amp; Giải Thuật				    </a>
+				</li>
+						
+																	
+																						
+				
+				<li>
+				    <a href="https://blog.28tech.com.vn/stl-cpp" title="STL C++">
+				        STL C++				    </a>
+				</li>
+						
+								
+								
+				
+				<li>
+				    <a href="https://blog.28tech.com.vn/vuejs" title="VueJS">
+				        VueJS				    </a>
+				</li>
+						
+								
+								
+				
+				<li>
+				    <a href="https://blog.28tech.com.vn/reactjs" title="ReactJS">
+				        ReactJS				    </a>
+				</li>
+						
+								
+								
+				
+				<li>
+				    <a href="https://blog.28tech.com.vn/sql" title="SQL">
+				        SQL				    </a>
+				</li>
+						
+								
+								
+				
+				<li>
+				    <a href="https://blog.28tech.com.vn/thanh-tich-hoc-vien-tai-28tech" title="Thành tích học viên 28Tech">
+				        Thành tích học viên 28Tech				    </a>
+				</li>
+					</ul>
+	</div>
+</div></div><div class="col-md-3 col-12"><div nh-block="3tvfxr1" nh-block-cache="true" class=""><div class="footer-menu-section"><div class="title-footer">Đăng Ký Tư Vấn</div><div class="footer-form"><form nh-form-contact="Z8LCI729JK" action="https://blog.28tech.com.vn/contact/send-info" method="POST" autocomplete="off" novalidate="novalidate"><div class="form-group mb-20"><input required="" maxlength="11" data-msg="Vui lòng nhập số điện thoại" data-rule-phonevn="" data-msg-phonevn="Số điện thoại chưa chính xác" name="phone" type="text" placeholder="Số điện thoại"></div><div class="form-group m-0"><span nh-btn-action="submit" class="button button-main d-block">Gửi</span></div></form></div></div></div></div><div class="col-md-3 col-12"><div nh-block="obh4ezp" nh-block-cache="true" class=""><div class="footer-menu-section"><div class="title-footer">Fanpage Facebook</div><iframe src="./[STL]. Vector Trong C++_files/page.html" width="270" height="130" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div></div></div></div></div></div><div nh-row="ow9q1yl" class=""><div class="row no-gutters"><div class="col-md-12 col-12"><div nh-block="awlj4fk" nh-block-cache="false" class=""></div></div></div></div><div nh-row="43ydpix" class=""><div class="container"><div class="row "><div class="col-md-12 col-12"><div nh-block="5pjvim3" nh-block-cache="true" class=""><div class="contact-fixed"><div class="contact-fixed__button show"><i class="iconsax isax-messages-15"></i>Liên hệ</div><div class="contact-fixed__close"><i class="iconsax isax-add"></i></div><div class="contact-fixed__pulsation"></div><div class="contact-fixed__pulsation"></div><div class="contact-fixed__list"><a class="contact-fixed__item" href="https://m.me/28TechAndEdu" target="_blank"><span class="contact-fixed__item-icon"><img nh-lazy="image" class="img-fluid" alt="" src="./[STL]. Vector Trong C++_files/messenger.svg" style=""></span><span class="contact-fixed__item-title">Messenger</span></a><a class="contact-fixed__item" href="tel:0965303260" target="_blank"><span class="contact-fixed__item-icon"><img nh-lazy="image" class="img-fluid" alt="" src="./[STL]. Vector Trong C++_files/phone.svg" style=""></span><span class="contact-fixed__item-title">Gọi Ngay</span></a></div></div></div></div></div></div></div></footer>
+    
+
+
+    
+<div id="login-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+        <div class="modal-content shadow-modal">
+			<div class="modal-header">
+				<h3 class="modal-title text-uppercase">
+					<b>Đăng nhập</b>
+				</h3>
+				<button type="button" class="close icon-close" data-dismiss="modal" aria-label="Close">
+					<i class="iconsax isax-add"></i>
+				</button>
+			</div>
+			<div class="modal-body">
+				
+<div class="session-login d-flex flex-column justify-content-between">
+    <form nh-form="member-login" action="https://blog.28tech.com.vn/member/ajax-login" method="post" autocomplete="off" novalidate="novalidate">
+        <span nh-btn-login-social="google" class="btn-login-gg d-block text-center mb-10 border color-main rounded w-100 fs-16 font-weight-bold">
+            <img nh-lazy="image" class="img-fluid" data-src="/templates/app01/assets/img/icon/google2x.png" alt="google" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==">
+            Đăng nhập google
+        </span>
+
+        <span nh-btn-login-social="facebook" class="btn-login-gg d-block text-center mb-10 border color-main rounded w-100 fs-16 font-weight-bold">
+            <img nh-lazy="image" class="img-fluid" data-src="/templates/app01/assets/img/icon/facebook.svg" alt="google" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==">
+            Đăng nhập facebook
+        </span>
+
+        <p class="or text-center position-relative mb-15">
+           <span class="px-5 bg-white position-relative"> Hoặc tài khoản</span>
+        </p>
+
+        <div class="form-group">
+            <label for="username" class="font-weight-normal color-main">
+                Tài khoản 
+                <span class="required">*</span>
+            </label>
+            <div class="input-login position-relative">
+                <input name="username" id="username" type="text" class="form-control rounded required">
+                <div class="icon-input">
+                    <i class="iconsax isax-lg isax-user"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="password" class="font-weight-normal color-main">
+                Mật khẩu
+                <span class="required">*</span>
+            </label>
+            <div class="input-login position-relative">
+                <input name="password" id="password" type="password" class="password form-control rounded required">
+                    <span class="show-btn" nh-show-password="">
+                        <i class="iconsax isax-lg isax-eye"></i>
+                    </span>
+                    <div class="icon-input">
+                        <i class="iconsax isax-lg isax-lock"></i>
+                    </div>
+            </div>
+        </div>
+
+        <button nh-btn-action="submit" class="btn btn-main btn-1a color-white bg-main w-100">
+            Đăng nhập
+        </button>
+
+        <a class="fs-14 d-block mt-5" href="https://blog.28tech.com.vn/member/forgot-password">
+            Quên mật khẩu ?
+        </a>
+  
+
+        <input type="hidden" name="redirect" value="">
+    </form>
+    <div class="d-flex justify-content-center flex-wrap fs-14 mt-10">
+        Bạn chưa có tài khoản?
+        <a href="https://blog.28tech.com.vn/member/register" class="color-main ml-5">
+            <strong>Đăng ký ngay</strong>
+        </a>
+    </div>
+</div>
+
+			</div>
+        </div>   
+    </div>
+</div>
+<div id="info-comment-modal" class="modal fade" role="dialog" aria-hidden="true"><div class="modal-dialog modal-md"><div class="modal-content"><div class="modal-body"><h3 class="modal-comment-title text-center"><b>Thông tin người gửi</b></h3><div class="modal-comment-content"><div class="text-center  mb-15">Để gửi bình luận bạn vui lòng cung cấp thêm thông tin liên hệ</div><form id="info-comment-form" method="POST" autocomplete="off" novalidate="novalidate"><div class="form-group"><label>Tên hiển thị:<span class="required">*</span></label><input name="full_name" class="form-control" type="text"></div><div class="form-group"><label>Email:<span class="required">*</span></label><input name="email" class="form-control" type="text"></div><div class="form-group"><label>Số điện thoại:<span class="required">*</span></label><input name="phone" class="form-control" type="text"></div></form></div></div><div class="modal-footer"><button id="btn-send-info" type="button" class="col-12 btn btn-primary">Cập nhật</button></div></div></div></div>
+
+	<div id="quick-view-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog modal-xl h-100 d-flex flex-column justify-content-center my-0"><div class="modal-content entire-quickview"></div></div></div>
+	<div nh-compare="modal" class="compare-modal"></div><div id="compare-search-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog modal-md"><div class="modal-content shadow-modal"><div class="modal-body"><form autocomplete="off" class="box-suggest"><div class="input-group"><input nh-auto-suggest="compare" name="keyword" placeholder="tim_kiem_san_pham" type="text" class="form-control"></div></form></div></div></div></div>
+	<div nh-mini-cart="sidebar" class="sidebar-mini-cart"><div class="title-top-cart d-flex  justify-content-between align-items-center  mx-md-30 mx-10"><div class="title-cart fs-md-24 fs-17 font-weight-bold">Giỏ hàng của bạn</div><div class="sidebar-header"><a href="javascript:;" nh-mini-cart="close" class="close-sidebar effect-rotate icon-close"><i class="iconsax isax-add"></i></a></div></div><div class="content-mini-cart"><div class="box-minicart" nh-total-quantity-cart="0"><ul class="cart-list list-unstyled mb-0"><li class="empty text-center py-30"><i class="iconsax isax-bag-cross-1"></i><div class="empty-cart">Chưa có sản phẩm nào trong giỏ hàng</div></li></ul></div></div></div>
+
+
+    <input id="nh-data-init" type="hidden" value="{&quot;device&quot;:0,&quot;member&quot;:null,&quot;social&quot;:null,&quot;template&quot;:{&quot;code&quot;:&quot;app01&quot;,&quot;url&quot;:&quot;\/templates\/app01\/&quot;},&quot;cdn_url&quot;:&quot;https:\/\/cdn-blog.28tech.com.vn&quot;,&quot;wishlist&quot;:null,&quot;recaptcha&quot;:null,&quot;embed_code&quot;:null,&quot;cart&quot;:null,&quot;product&quot;:{&quot;check_quantity&quot;:null}}">
+
+
+
+    
+
+	
+	
+
+	
+	<script type="application/ld+json">
+		{"@context":"https:\/\/schema.org","@type":"Organization","name":"28Tech Blog","legalName":"28Tech Blog","url":"https:\/\/blog.28tech.com.vn\/","logo":"https:\/\/cdn-blog.28tech.com.vn\/media\/core\/logo\/favicon.png"}
+	</script>
+
+    
+
+<script type="application/ld+json">
+    {"@context":"https:\/\/schema.org","@type":"WebSite","url":"https:\/\/blog.28tech.com.vn","potentialAction":{"@type":"SearchAction","target":"https:\/\/blog.28tech.com.vn\/tim-kiem?keyword={query}","query-input":"required name=query"}}
+</script>
+
+            			
+				
+		
+										
+	
+	<script type="application/ld+json">
+		{"@context":"https:\/\/schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https:\/\/blog.28tech.com.vn","name":"28Tech Blog"}},{"@type":"ListItem","position":2,"item":{"@id":"https:\/\/blog.28tech.com.vn\/stl-cpp","name":"STL C++"}},{"@type":"ListItem","position":3,"item":{"@id":"https:\/\/blog.28tech.com.vn\/vector-va-iterator","name":"Vector V\u00e0 Iterator"}},{"@type":"ListItem","position":4,"item":{"@id":"https:\/\/blog.28tech.com.vn\/stl-vector-trong-c","name":"[STL]. Vector Trong C++"}}]}
+	</script>
+
+    
+    
+                        
+                    
+                    
+                    
+    
+    <script type="application/ld+json">
+        {"@context":"https:\/\/schema.org","@type":"NewsArticle","headline":"[STL]. Vector Trong C++","image":"https:\/\/cdn-blog.28tech.com.vn\/media\/c%2B%2B%20tutorial\/stl\/vector.png","dateModified":"1970-01-01 08:00:01","datePublished":"1970-01-01 08:00:00","publisher":{"@type":"Organization","name":"28Tech Blog","logo":{"@type":"ImageObject","url":"https:\/\/cdn-blog.28tech.com.vn\/media\/core\/logo\/favicon.png"}},"author":"28Tech Blog","mainEntityOfPage":"https:\/\/blog.28tech.com.vn\/stl-vector-trong-c"}
+    </script>
+
+        
+
+    <script src="./[STL]. Vector Trong C++_files/constants.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/vi.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/jquery-3.5.1.min.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/jquery.lazy.min.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/jquery.lazy.plugins.min.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/lazy.js.download" type="text/javascript"></script>
+
+
+<script src="./[STL]. Vector Trong C++_files/jquery.validate.min.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/jquery.cookie.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/popper.min.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/bootstrap.min.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/bootstrap-select.min.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/bootstrap-datepicker.min.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/vi(1).js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/slick.min.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/lightgallery-all.min.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/jquery-ui.min.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/sweetalert2.min.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/tocbot.min.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/jquery.inputmask.min.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/main.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/menu.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/search.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/catalogue.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/product.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/order.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/wishlist.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/compare.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/member.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/contact.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/comment.js.download" type="text/javascript"></script>
+<script src="./[STL]. Vector Trong C++_files/custom.js.download" type="text/javascript"></script>
+
+
+
+    
+
+        
+        
+        
+    
+    
+
+
+
+
+</body></html>

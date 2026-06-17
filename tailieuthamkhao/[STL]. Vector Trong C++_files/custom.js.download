@@ -1,0 +1,198 @@
+// Contact Fixed
+$(document).ready(function() {
+    $('.contact-fixed').click(function() {
+        $('.contact-fixed__list').toggleClass('show');
+        $('.contact-fixed__close').toggleClass('show');
+        $('.contact-fixed__button').toggleClass('show');
+    });
+});
+// End Contact Fixed
+
+// Box Show More
+$(document).ready(function() {
+    $('.button-show-more').click(function() {
+        $('.box-show-more').toggleClass('show-all');
+        $(this).toggleClass('d-none');
+    });
+});
+// End Box Show More
+
+// Menu dọc
+$(document).ready(function() {
+    if($('.menu-cate-horizontal--custom')) {
+        let aActive = $('.menu-cate-horizontal--custom a.active');
+        if(aActive) {
+            let liActive = aActive.closest(".sub-menu").addClass("li-active");
+            
+            let childIndicator = $('.menu-cate-horizontal--custom ul li a.active .child-indicator');
+            if(childIndicator) {
+                $(childIndicator).click(function(event) {
+                    event.preventDefault();
+                    $(this).closest('li').toggleClass('active');
+                });
+            }
+        }
+    }
+});
+// Hết Menu dọc
+
+$(window).scroll(function(){
+  var sticky = $('.header-fixed'),
+      scroll = $(window).scrollTop();
+
+  if (scroll >= 150) sticky.addClass('fixed');
+  else sticky.removeClass('fixed');
+});
+
+$(document).ready(function() {
+    $('#categoryTopicButton').click(function() {
+        $('#categoryTopic').addClass('show');
+        $('#categoryTopicOverlay').addClass('show');
+    });
+    $('#categoryTopicOverlay').click(function() {
+        $('#categoryTopic').removeClass('show');
+        $('#categoryTopicOverlay').removeClass('show');
+    });
+});
+
+$(document).ready(function() {
+    $('#articleNext').click(function() {
+        const liNext = $('#categoryTopic a.active').parent().next().attr("data-url");
+        if(liNext) {
+            location.href = liNext;
+        } else {
+            const liNext2 = $('#categoryTopic a.active').parent().parent().parent().next().children("ul").children("li:first-child").attr("data-url");
+            if(liNext2) {
+                location.href = liNext2;
+            }
+        }
+    });
+    
+    $('#articlePrev').click(function() {
+        const liPrev = $('#categoryTopic a.active').parent().prev().attr("data-url");
+        if(liPrev) {
+            location.href = liPrev;
+        } else {
+            const liPrev2 = $('#categoryTopic a.active').parent().parent().parent().prev().children("ul").children("li:last-child").attr("data-url");
+            if(liPrev2) {
+                location.href = liPrev2;
+            }
+        }
+    });
+});
+
+// Fix iframe youtube
+const listLinkVideo = document.querySelectorAll("a[title='video']");
+if(listLinkVideo.length > 0) {
+    listLinkVideo.forEach(item => {
+        const parent = item.parentNode;
+        const newNode = document.createElement("iframe");
+        newNode.src = "https://www.youtube.com/embed/" + item.getAttribute("data-mce-href");
+        parent.insertBefore(newNode, item);
+        item.style.display = "none";
+    });
+}
+// End Fix iframe youtube
+
+// Fix image
+const listLinkImage = document.querySelectorAll("a[title='image']");
+if(listLinkImage.length > 0) {
+    listLinkImage.forEach(item => {
+        const parent = item.parentNode;
+        const newNode = document.createElement("img");
+        newNode.src = item.getAttribute("data-mce-href");
+        parent.insertBefore(newNode, item);
+        item.style.display = "none";
+    });
+}
+// End Fix image
+
+// Fix Tag
+const languageCpp = document.querySelectorAll(".language-cpp");
+if(languageCpp.length > 0) {
+    languageCpp.forEach(item => {
+        const htmlToText = item.outerHTML;
+        const newHTML = htmlToText
+            .replace(/"iostream"/g, '&lt;iostream&gt;')
+            .replace(/"iomanip"/g, '&lt;iomanip&gt;')
+            .replace(/"assert.h"/g, '&lt;assert.h&gt;')
+            .replace(/"ctype.h"/g, '&lt;ctype.h&gt;')
+            .replace(/"locale.h"/g, '&lt;locale.h&gt;')
+            .replace(/"math.h"/g, '&lt;math.h&gt;')
+            .replace(/"setjmp.h"/g, '&lt;setjmp.h&gt;')
+            .replace(/"signal.h"/g, '&lt;signal.h&gt;')
+            .replace(/"stdarg.h"/g, '&lt;stdarg.h&gt;')
+            .replace(/"stdio.h"/g, '&lt;stdio.h&gt;')
+            .replace(/"stdlib.h"/g, '&lt;stdlib.h&gt;')
+            .replace(/"string.h"/g, '&lt;string.h&gt;')
+            .replace(/"time.h"/g, '&lt;time.h&gt;')
+            .replace(/"errorno.h"/g, '&lt;errorno.h&gt;')
+            .replace(/"float.h"/g, '&lt;float.h&gt;')
+            .replace(/"limits.h"/g, '&lt;limits.h&gt;')
+            .replace(/"stddef.h"/g, '&lt;stddef.h&gt;')
+            .replace(/"conio.h"/g, '&lt;conio.h&gt;')
+            .replace(/"gtk\/gtk.h"/g, '&lt;gtk/gtk.h&gt;')
+            .replace(/"fstream"/g, '&lt;fstream&gt;')
+            .replace(/"algorithm"/g, '&lt;algorithm&gt;')
+            .replace(/"new"/g, '&lt;new&gt;')
+            .replace(/"vector"/g, '&lt;vector&gt;')
+            .replace(/"map"/g, '&lt;map&gt;')
+            .replace(/"set"/g, '&lt;set&gt;')
+            .replace(/"sstream"/g, '&lt;sstream&gt;')
+            .replace(/"queue"/g, '&lt;queue&gt;')
+            .replace(/"stack"/g, '&lt;stack&gt;')
+            .replace(/"unordered_map"/g, '&lt;unordered_map&gt;')
+            .replace(/"unordered_set"/g, '&lt;unordered_set&gt;')
+            .replace(/"iterator"/g, '&lt;iterator&gt;')
+            .replace(/"istream"/g, '&lt;istream&gt;')
+            .replace(/"ostream"/g, '&lt;ostream&gt;')
+            .replace(/"string"/g, '&lt;string&gt;')
+        ;
+        item.innerHTML = newHTML;
+    });
+}
+
+const languageC = document.querySelectorAll(".language-c");
+if(languageC.length > 0) {
+    languageC.forEach(item => {
+        const htmlToText = item.outerHTML;
+        const newHTML = htmlToText
+            .replace(/"iostream"/g, '&lt;iostream&gt;')
+            .replace(/"iomanip"/g, '&lt;iomanip&gt;')
+            .replace(/"assert.h"/g, '&lt;assert.h&gt;')
+            .replace(/"ctype.h"/g, '&lt;ctype.h&gt;')
+            .replace(/"locale.h"/g, '&lt;locale.h&gt;')
+            .replace(/"math.h"/g, '&lt;math.h&gt;')
+            .replace(/"setjmp.h"/g, '&lt;setjmp.h&gt;')
+            .replace(/"signal.h"/g, '&lt;signal.h&gt;')
+            .replace(/"stdarg.h"/g, '&lt;stdarg.h&gt;')
+            .replace(/"stdio.h"/g, '&lt;stdio.h&gt;')
+            .replace(/"stdlib.h"/g, '&lt;stdlib.h&gt;')
+            .replace(/"string.h"/g, '&lt;string.h&gt;')
+            .replace(/"time.h"/g, '&lt;time.h&gt;')
+            .replace(/"errorno.h"/g, '&lt;errorno.h&gt;')
+            .replace(/"float.h"/g, '&lt;float.h&gt;')
+            .replace(/"limits.h"/g, '&lt;limits.h&gt;')
+            .replace(/"stddef.h"/g, '&lt;stddef.h&gt;')
+            .replace(/"conio.h"/g, '&lt;conio.h&gt;')
+            .replace(/"gtk\/gtk.h"/g, '&lt;gtk/gtk.h&gt;')
+            .replace(/"fstream"/g, '&lt;fstream&gt;')
+            .replace(/"algorithm"/g, '&lt;algorithm&gt;')
+            .replace(/"new"/g, '&lt;new&gt;')
+            .replace(/"vector"/g, '&lt;vector&gt;')
+            .replace(/"map"/g, '&lt;map&gt;')
+            .replace(/"set"/g, '&lt;set&gt;')
+            .replace(/"sstream"/g, '&lt;sstream&gt;')
+            .replace(/"queue"/g, '&lt;queue&gt;')
+            .replace(/"stack"/g, '&lt;stack&gt;')
+            .replace(/"unordered_map"/g, '&lt;unordered_map&gt;')
+            .replace(/"unordered_set"/g, '&lt;unordered_set&gt;')
+            .replace(/"iterator"/g, '&lt;iterator&gt;')
+            .replace(/"istream"/g, '&lt;istream&gt;')
+            .replace(/"ostream"/g, '&lt;ostream&gt;')
+            .replace(/"string"/g, '&lt;string&gt;')
+        ;
+        item.innerHTML = newHTML;
+    });
+}
+// End Fix Tag
