@@ -1,9 +1,9 @@
-#include <bits/stdc++.h>
 #include <math.h>
 #include <fstream>
 #include <vector>
 #include <iostream>
 #include <chrono>
+#include <thread>
 #include <conio.h>
 #include <sstream> //để dùng stringstream
 #include <iomanip>  // Bắt buộc phải có cái này cho setw, setfill
