@@ -1279,7 +1279,6 @@ void quanlyBanAn(vector<BanAn> &banan){
                 
                 int GioMoCua = timeToMinutes("17:00");   
                 int GioDongCua = timeToMinutes("23:00"); 
-
                 for(auto it = banan.begin(); it != banan.end(); it++){
                     string tenBan = "Ban " + to_string(it->getSoBan()) + " (" + to_string(it->getSucChua()) + " Nguoi)";
                     cout << PAD << left << setw(22) << tenBan << "| ";
@@ -1290,7 +1289,10 @@ void quanlyBanAn(vector<BanAn> &banan){
                     });
 
                     int thoiGianHienTai = GioMoCua;
-
+                    if(it->getTrangThai() == BAOTRI){
+                        cout << RED << "[BAN DANG BAO TRI - KHONG THE DAT]" << RESET << endl;
+                        continue;
+                    }
                     if(DSdattruoc.empty()){
                         cout << GREEN << "[" << minutesToTime(GioMoCua) << " -> " << minutesToTime(GioDongCua) << "]" << RESET << endl;
                     }
@@ -1322,12 +1324,14 @@ void quanlyBanAn(vector<BanAn> &banan){
                     if(banChon == 0) break;
                     for(auto it = banan.begin(); it != banan.end(); it++){
                         if(it->getSoBan() == banChon){
-                            it_ban = it;
+                            if(it->getTrangThai() != BAOTRI){
+                                it_ban = it;
+                            }
                             break;
                         }
                     }
                     if(it_ban == banan.end()){
-                        cout << PAD << RED << "So ban khong ton tai! Vui long nhap lai!" << RESET << endl;
+                        cout << PAD << RED << "So ban khong ton tai hoac dang bao tri! Vui long nhap lai!" << RESET << endl;
                     }
                     else break;
                 }
@@ -1389,7 +1393,7 @@ void quanlyBanAn(vector<BanAn> &banan){
                 for(auto it = banan.begin(); it != banan.end(); it++){
                     if(it->getSoBan() == SoBan){
                         int trangthai;
-                        cout << PAD << "Trang thai moi Ban " << SoBan << " (1.Trong, 2.Co Khach, 0.Huy): "; cin >> trangthai;
+                        cout << PAD << "Trang thai moi Ban " << SoBan << " (1.Trong, 2.Co Khach, 3.Bao tri, 0.Huy): "; cin >> trangthai;
                         if(trangthai == 0){
                             cout << PAD << RED << "----- DA HUY THAO TAC! -----\n" << RESET;
                             check = true;
