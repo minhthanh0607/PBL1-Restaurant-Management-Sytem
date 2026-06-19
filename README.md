@@ -8,8 +8,8 @@
 
 | Tên thành viên | Mã số sinh viên | Mức độ đóng góp (%) |
 | :--- | :---: | :---: |
-| **Võ Quang Bách** | 106250325 | 50% |
-| **Nguyễn Minh Thành** | 106250375 | 50% |
+| **Võ Quang Bách** | 106250325 | 50 |
+| **Nguyễn Minh Thành** | 106250375 | 50 |
 
 ---
 
